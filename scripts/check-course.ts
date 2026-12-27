@@ -55,12 +55,15 @@ const course = read<{ id: string; topics: { id: string }[] }>("course.json");
 const rules = read<Rules>("rules.json");
 const sentences = read<Sentence[]>("sentences.json");
 const tests = read<Test[]>("tests.json");
+const speechTest = read<{ text: string; forms?: string[] }[]>("speech-test.json");
 const evidence = parse<Evidence>(`evidence/${folder}.json`);
 // A course may start without stories and without recorded voices.
 const at = `${root}/content/${folder}`;
 const stories = existsSync(`${at}/stories.json`) ? read<Story[]>("stories.json") : [];
 const sounds = existsSync(`${at}/sounds.json`) ? read<Sounds>("sounds.json") : null;
-const voices = sounds ? read<Record<string, { name: string; slower: number }>>("voices.json") : {};
+type Made = { model: string; speaker: number; language: string; slower: number };
+type Voices = Record<string, Made> & { only: Record<string, string> };
+const { only, ...voices }: Voices = sounds ? read<Voices>("voices.json") : ({ only: {} } as Voices);
 
 const problems: string[] = [];
 const fail = (id: string, text: string) => problems.push(`${id}  ${text}`);
@@ -230,7 +233,10 @@ if (sounds) {
 		`${createHash("sha256")
 			.update(
 				lines
-					.map(({ voice, text }) => `${voices[voice]?.name}\t${voices[voice]?.slower}\t${text}`)
+					.map(({ voice, text }) => {
+						const { model, speaker, language, slower } = voices[voice] ?? {};
+						return [model, speaker, language, slower, text].join("\t");
+					})
 					.join("\n"),
 			)
 			.digest("hex")
@@ -243,11 +249,17 @@ if (sounds) {
 			fail(id, "its sound was made from other words, or in another voice");
 		if (!made.has(file)) fail(id, `sounds/${file} is missing`);
 	};
-	for (const [text, files] of Object.entries(sounds.sentences))
-		for (const [voice, file] of Object.entries(files)) expect(text, file, [{ voice, text }]);
-	for (const s of sentences)
-		for (const text of s.forms ?? [s.text])
-			if (!Object.keys(sounds.sentences[text] ?? {}).length) fail(s.id, `no sound for "${text}"`);
+	const spoken = new Set([...sentences, ...speechTest].flatMap((s) => s.forms ?? [s.text]));
+	for (const text of spoken) {
+		const files: Record<string, string | undefined> = sounds.sentences[text] ?? {};
+		for (const voice of only[text] ? [only[text]] : Object.keys(voices)) {
+			const file = files[voice];
+			if (file) expect(text, file, [{ voice, text }]);
+			else fail(text, `no sound in the voice of the ${voice}`);
+		}
+	}
+	for (const text of Object.keys(only))
+		if (!spoken.has(text)) fail("voices", `"${text}" is no sentence`);
 	for (const { id, lines } of stories) {
 		const sound = sounds.stories[id];
 		if (!sound) fail(id, "no sound");

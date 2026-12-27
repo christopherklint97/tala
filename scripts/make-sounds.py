@@ -90,8 +90,9 @@ def save(sound, name):
 
 def name_of(*lines):
     """Changes with every word, and with the voice that says it."""
+    parts = ("model", "speaker", "language", "slower")
     text = "\n".join(
-        f"{voices[who]['name']}\t{voices[who]['slower']}\t{text}" for who, text in lines
+        "\t".join([*(str(voices[who][part]) for part in parts), text]) for who, text in lines
     )
     return f"{hashlib.sha256(text.encode()).hexdigest()[:12]}.mp3"
 

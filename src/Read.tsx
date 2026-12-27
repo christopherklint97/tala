@@ -40,31 +40,34 @@ export function Read({ course, p, story, add, onClose }: Props) {
 		onClose();
 	}
 
-	const inCourse = new Set(course.sentences.map(({ text }) => plain(text)));
+	const inCourse = new Set(course.sentences.flatMap((s) => s.forms ?? [s.text]).map(plain));
 	function practise(index: number) {
 		const chosen = lines[index];
 		if (!chosen || inCourse.has(plain(chosen.text))) return null;
-		// The same line may be in another story, or in the learner's own sentences.
-		const same = p.own.find(({ text }) => plain(text) === plain(chosen.text));
-		const sentence = same?.id ?? `${id}-${index + 1}`;
-		if (p.known.has(sentence)) return <p>In your practice.</p>;
-		if (p.sentences.has(sentence))
-			return (
-				<p className="flex flex-wrap items-center gap-x-4">
-					In your practice from tomorrow.
-					<TextButton onClick={() => add({ type: "out", sentence, out: true })}>Undo</TextButton>
-				</p>
-			);
+		const { en, text } = chosen;
+		// By its words: the same line may be in another story, or among the learner's own sentences.
+		const same = p.own.find((s) => plain(s.text) === plain(text));
+		const saved = same !== undefined && p.sentences.has(same.id);
+		const started = saved && p.known.has(same.id);
 		return (
-			<TextButton
-				onClick={() => {
-					const { en, text } = chosen;
-					if (same) add({ type: "out", sentence, out: false });
-					else add({ type: "own", sentence, en, text });
-				}}
-			>
-				Practise this
-			</TextButton>
+			<div className="flex flex-wrap items-center">
+				<p role="status" className={saved ? "mr-4" : ""}>
+					{saved && `In your practice${same.day === p.today ? " from tomorrow" : ""}.`}
+				</p>
+				{!started && (
+					<TextButton
+						onClick={() =>
+							add(
+								same
+									? { type: "out", sentence: same.id, out: saved }
+									: { type: "own", sentence: crypto.randomUUID(), en, text },
+							)
+						}
+					>
+						{saved ? "Undo" : "Practise this"}
+					</TextButton>
+				)}
+			</div>
 		);
 	}
 
@@ -91,14 +94,9 @@ export function Read({ course, p, story, add, onClose }: Props) {
 			)}
 
 			{hidden ? (
-				<div className="my-auto py-10 text-center">
-					<p className="text-xl">
-						{p.reads.has(id) && "You have read this one. "}Try to follow it by ear.
-					</p>
-					<TextButton className="mt-2 px-4" onClick={() => setHidden(false)}>
-						Show the text
-					</TextButton>
-				</div>
+				<p className="my-auto py-10 text-center text-xl">
+					{p.reads.has(id) && "You have read this one. "}Try to follow it by ear.
+				</p>
 			) : (
 				<ol className="mt-4 mb-6 space-y-1">
 					{lines.map(({ who, text, en }, i) => {
@@ -163,7 +161,9 @@ export function Read({ course, p, story, add, onClose }: Props) {
 					>
 						{slow ? "Normal speed" : "Slower"}
 					</TextButton>
-					{!hidden && <TextButton onClick={() => setHidden(true)}>Hide the text</TextButton>}
+					<TextButton onClick={() => setHidden(!hidden)}>
+						{hidden ? "Show the text" : "Hide the text"}
+					</TextButton>
 				</div>
 			</div>
 		</Screen>

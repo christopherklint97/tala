@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { OpenStory } from "./course.ts";
-import { start, stopPlaying } from "./playback.ts";
+import { goTo, start, stopPlaying } from "./playback.ts";
 
 /** Plays a story, or one line of it, and tells which line is heard. */
 export function useStory({ title, url, starts }: OpenStory) {
@@ -38,19 +38,29 @@ export function useStory({ title, url, starts }: OpenStory) {
 			// Nothing is drawn on a locked phone, but the sound goes on.
 			["timeupdate", () => !audio.paused && look()],
 			["pause", () => setPlaying(false)],
-			["ended", () => setLine(null)],
+			[
+				"ended",
+				() => {
+					cancelAnimationFrame(frame);
+					setLine(null);
+				},
+			],
 		];
 		for (const [name, listener] of events) audio.addEventListener(name, listener);
 		return () => {
 			for (const [name, listener] of events) audio.removeEventListener(name, listener);
 			cancelAnimationFrame(frame);
 			stopPlaying();
+			if (navigator.mediaSession) navigator.mediaSession.metadata = null;
 		};
 	}, [audio, starts]);
 
 	/** Straight from a tap. */
-	function play() {
+	function play(from?: number) {
 		setFailed(false);
+		// After a failure it needs to be fetched again.
+		if (audio.error) audio.load();
+		if (from !== undefined) goTo(audio, from);
 		// For the locked screen.
 		if (navigator.mediaSession)
 			navigator.mediaSession.metadata = new MediaMetadata({ title, artist: "Tala" });
@@ -70,14 +80,9 @@ export function useStory({ title, url, starts }: OpenStory) {
 			play();
 		},
 		playLine(index: number) {
-			const at = starts[index] ?? 0;
-			audio.currentTime = at;
-			// The iPhone loads nothing before the first tap, and then forgets where to begin.
-			if (!audio.readyState)
-				audio.addEventListener("loadedmetadata", () => (audio.currentTime = at), { once: true });
 			stopAt.current = starts[index + 1] ?? null;
 			setLine(index);
-			play();
+			play(starts[index] ?? 0);
 		},
 		setSlow(slow: boolean) {
 			audio.defaultPlaybackRate = audio.playbackRate = slow ? 0.75 : 1;

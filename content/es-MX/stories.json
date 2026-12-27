@@ -283,7 +283,7 @@
 				"who": "Ana",
 				"voice": "woman",
 				"text": "Carlos, ¿y mi pan?",
-				"en": "Carlos, where is my bread?"
+				"en": "Carlos, and my bread?"
 			},
 			{
 				"who": "Carlos",
@@ -891,13 +891,13 @@
 				"who": "Carlos",
 				"voice": "man",
 				"text": "Tengo muchos años, Sofía.",
-				"en": "I'm very old, Sofía."
+				"en": "I'm many years old, Sofía. (Very old.)"
 			},
 			{
 				"who": "Sofía",
 				"voice": "woman",
 				"text": "¿Muchos? ¿Cuántos?",
-				"en": "Very old? How old?"
+				"en": "Many? How many?"
 			},
 			{
 				"who": "Carlos",
@@ -1463,7 +1463,7 @@
 				"who": "Daniel",
 				"voice": "man",
 				"text": "Sí, gracias. ¿Y usted qué está viendo?",
-				"en": "Yes, thanks. And what are you watching?"
+				"en": "Yes, thanks. And what are you watching? (Polite.)"
 			},
 			{
 				"who": "Lupita",
@@ -1475,7 +1475,7 @@
 				"who": "Daniel",
 				"voice": "man",
 				"text": "¿Usted? ¿Español?",
-				"en": "You? Spanish?"
+				"en": "You? Spanish? (Polite.)"
 			},
 			{
 				"who": "Lupita",

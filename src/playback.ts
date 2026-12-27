@@ -20,12 +20,22 @@ export function start(audio: HTMLAudioElement): Promise<void> {
 	return audio.play();
 }
 
+/** Before `start`, in the same tap. */
+export function goTo(audio: HTMLAudioElement, at: number) {
+	audio.currentTime = at;
+	// The iPhone loads nothing before the first tap, and then forgets where to begin.
+	if (!audio.readyState)
+		audio.addEventListener("loadedmetadata", () => (audio.currentTime = at), { once: true });
+}
+
 /** False when it can't be played, such as without a network before it was ever fetched. */
 async function playClip({ url, from, to }: Clip): Promise<boolean> {
-	const audio = new Audio(from === undefined ? url : `${url}#t=${from}${to ? `,${to}` : ""}`);
-	// Not every browser stops at the end of the part by itself.
+	const audio = new Audio(url);
+	// Not with #t= in the address: WebKit then plays the beginning of the file.
+	if (from !== undefined) goTo(audio, from);
 	audio.ontimeupdate = () => {
-		if (to && audio.currentTime >= to) audio.pause();
+		// This comes up to a quarter of a second late, and every part ends with a longer silence.
+		if (to && audio.currentTime >= to - 0.3) audio.pause();
 	};
 	try {
 		await start(audio);

@@ -32,21 +32,28 @@ const worker = (version: string, files: string[]) => `const KEPT = "tala-${versi
 const FILES = ${JSON.stringify(files)};
 addEventListener("install", (event) => {
 	skipWaiting();
-	event.waitUntil(caches.open(KEPT).then((kept) => Promise.all(FILES.map((file) => keep(kept, file)))));
+	event.waitUntil(caches.open(KEPT).then(keepAll));
 });
 // A file in /assets/ has a new name when it changes, so an old copy is as good as a new one.
-async function keep(kept, file) {
-	const had = file.startsWith("/assets/") && (await caches.match(file));
-	return had ? kept.put(file, had) : kept.add(new Request(file, { cache: "no-cache" }));
+async function keepAll(kept) {
+	const old = await Promise.all(FILES.map((file) => file.startsWith("/assets/") && caches.match(file)));
+	// All of the new ones or nothing, and before the rest: when a fetch fails after something was
+	// kept, WebKit makes a mess of the next try.
+	const fresh = FILES.filter((_, i) => !old[i]);
+	await kept.addAll(fresh.map((file) => new Request(file, { cache: "no-cache" })));
+	await Promise.all(FILES.map((file, i) => old[i] && kept.put(file, old[i])));
 }
 // The iPhone asks for a sound in parts, and plays nothing when it gets the whole file.
 async function part(file, range) {
-	const [, from, to] = /^bytes=(\\d+)-(\\d*)$/.exec(range ?? "") ?? [];
-	if (from === undefined) return file;
+	const [, first, last] = /^bytes=(\\d*)-(\\d*)$/.exec(range ?? "") ?? [];
+	if (!first && !last) return file;
 	const all = await file.blob();
-	const end = Math.min(to ? Number(to) : all.size, all.size - 1);
-	if (Number(from) > end) return new Response(null, { status: 416 });
-	return new Response(all.slice(Number(from), end + 1), {
+	// Without a first byte, the number is how many to take from the end.
+	const from = first ? Number(first) : Math.max(0, all.size - Number(last));
+	const end = first && last ? Math.min(Number(last), all.size - 1) : all.size - 1;
+	if (from > end)
+		return new Response(null, { status: 416, headers: { "content-range": "bytes */" + all.size } });
+	return new Response(all.slice(from, end + 1), {
 		status: 206,
 		headers: {
 			"content-type": file.headers.get("content-type") ?? "",
