@@ -3,22 +3,31 @@ import type { Answers } from "./score.ts";
 
 /** What stays on the phone, so a reload doesn't lose the test. Never any sound. */
 export type Saved = { answers: Answers; checks: CheckResults; keep: boolean };
+/** With the sentences as they were, so an answer never moves to another sentence. */
+type Stored = Saved & { sentences?: string[] };
 
 const key = (course: string) => `speech-test:${course}`;
 
-export function load(course: string, total: number): Saved {
-	const empty: Saved = { answers: Array(total).fill(null), checks: {}, keep: false };
+export function restore(stored: Stored | null, sentences: string[]): Saved {
+	const { answers = [], checks = {}, keep = false, sentences: then = sentences } = stored ?? {};
+	return {
+		answers: sentences.map((text) => answers[then.indexOf(text)] ?? null),
+		checks,
+		keep,
+	};
+}
+
+export function load(course: string, sentences: string[]): Saved {
 	try {
-		const saved: Saved | null = JSON.parse(localStorage.getItem(key(course)) ?? "null");
-		return saved?.answers.length === total ? saved : empty;
+		return restore(JSON.parse(localStorage.getItem(key(course)) ?? "null"), sentences);
 	} catch {
-		return empty;
+		return restore(null, sentences);
 	}
 }
 
-export function save(course: string, saved: Saved) {
+export function save(course: string, sentences: string[], saved: Saved) {
 	try {
-		localStorage.setItem(key(course), JSON.stringify(saved));
+		localStorage.setItem(key(course), JSON.stringify({ ...saved, sentences } satisfies Stored));
 	} catch {
 		// Private browsing or a full phone: the test works, it just doesn't survive a reload.
 	}

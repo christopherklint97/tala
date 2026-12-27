@@ -12,14 +12,16 @@ import { type Takes, useKeeping } from "./useKeeping.ts";
 
 type Place = "start" | "test" | "checks";
 
+const sentences = (course: OpenCourse) => course.test.map(({ text }) => text);
+
 export function App({ course }: { course: OpenCourse }) {
 	const total = course.test.length;
-	const [saved, setSaved] = useState(() => load(course.id, total));
+	const [saved, setSaved] = useState(() => load(course.id, sentences(course)));
 	const [takes, setTakes] = useState<Takes>(new Map());
 	const [place, setPlace] = useState<Place>("start");
 	const top = useRef<HTMLDivElement>(null);
 
-	useEffect(() => save(course.id, saved), [course.id, saved]);
+	useEffect(() => save(course.id, sentences(course), saved), [course, saved]);
 	const setKeep = useCallback((keep: boolean) => setSaved((s) => ({ ...s, keep })), []);
 	const keeping = useKeeping(course.id, takes, saved.keep, setKeep);
 
@@ -97,8 +99,11 @@ export function App({ course }: { course: OpenCourse }) {
 							yourself.
 						</p>
 						<p className="mt-3 mb-6 text-quiet">
-							Your voice goes to your own home server, becomes text there and is thrown away. It
-							never goes anywhere else. This page remembers your recordings only until you close it.
+							Your voice goes to your own home server and becomes text there.{" "}
+							{saved.keep
+								? "The recordings stay there until you delete them."
+								: "Then it is thrown away. This page remembers your recordings only until you close it."}{" "}
+							It never goes anywhere else.
 						</p>
 						<KeepRecordings keeping={keeping} />
 						<div className="mt-auto space-y-3 pt-6">

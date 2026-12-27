@@ -44,6 +44,7 @@ export function SayIt({ course, sentence, onAnswer, onSkip }: Props) {
 	const recording = useRef<Recording | null>(null);
 	const tries = useRef(0);
 	const here = useRef(true);
+	const shown = useRef(performance.now());
 
 	useEffect(() => {
 		here.current = true;
@@ -202,7 +203,10 @@ export function SayIt({ course, sentence, onAnswer, onSkip }: Props) {
 					<TextButton
 						className="mt-4 px-4 text-center"
 						disabled={phase.at !== "ready"}
-						onClick={onSkip}
+						onClick={() => {
+							// The second tap of a double tap lands on the next sentence.
+							if (performance.now() - shown.current > 400) onSkip();
+						}}
 					>
 						Skip this one
 					</TextButton>

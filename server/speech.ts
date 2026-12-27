@@ -39,7 +39,8 @@ export function createSpeech({
 			stdout: "inherit",
 			stderr: "inherit",
 			serialization: "advanced",
-			ipc(message: { text: string }) {
+			ipc(message: { text: string }, sender) {
+				if (running?.process !== sender) return; // too late: this one was already stopped
 				waiting?.resolve(message.text);
 				waiting = null;
 			},

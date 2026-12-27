@@ -157,13 +157,15 @@ const WAYS = { "One beep": "Web Audio", "Two beeps": "sound file", "The voice": 
 
 function Silent({ course, done }: Check & { course: OpenCourse }) {
 	const [heard, setHeard] = useState<ReadonlySet<string>>(new Set());
-	const { state, run, problem } = useRun(async () => {
+	const [spoke, setSpoke] = useState(true);
+	const beeped = useRun(async () => {
 		await playDirect(beeps(1));
 		await wait(700);
 		await playFile(beeps(2));
-		await wait(700);
-		await sayAloud(course, course.test[0]?.text ?? "");
 	});
+	// The iPhone only lets the voice start straight from a tap, so it has its own button.
+	const voice = useRun(async () => setSpoke(await sayAloud(course, course.test[0]?.text ?? "")));
+	const sounds = SOUNDS.filter((sound) => spoke || sound !== "The voice");
 	function toggle(sound: string) {
 		const next = new Set(heard);
 		if (!next.delete(sound)) next.add(sound);
@@ -171,43 +173,58 @@ function Silent({ course, done }: Check & { course: OpenCourse }) {
 	}
 	function save() {
 		const list = (yes: boolean) =>
-			SOUNDS.filter((s) => heard.has(s) === yes)
+			sounds
+				.filter((s) => heard.has(s) === yes)
 				.map((s) => WAYS[s])
 				.join(", ") || "nothing";
-		done(`Heard: ${list(true)}. Not heard: ${list(false)}.`);
+		const silent = spoke ? "" : " The phone voice did not start.";
+		done(`Heard: ${list(true)}. Not heard: ${list(false)}.${silent}`);
 	}
 	return (
 		<>
 			<p>
-				Turn silent mode on and the volume halfway up. You should hear one beep, then two beeps,
-				then a voice.
+				Turn silent mode on and the volume halfway up. First you should hear one beep, then two
+				beeps. After that comes a voice.
 			</p>
-			{problem}
-			{state === "asked" ? (
-				<fieldset className="space-y-3">
-					<legend className="mb-3 font-semibold">Which did you hear?</legend>
-					{SOUNDS.map((sound) => (
-						<label
-							key={sound}
-							className="flex min-h-12 cursor-pointer items-center gap-3 rounded-2xl border-2 border-line px-4 has-checked:border-accent has-checked:bg-accent-soft"
-						>
-							<input
-								type="checkbox"
-								className="size-5 accent-accent"
-								checked={heard.has(sound)}
-								onChange={() => toggle(sound)}
-							/>
-							{sound}
-						</label>
-					))}
-					<Button look="other" onClick={save}>
-						{heard.size ? "Save" : "I heard nothing"}
-					</Button>
-				</fieldset>
-			) : (
-				<Button look="other" disabled={state === "running"} onClick={run}>
-					{state === "running" ? "Listen" : "Play the three sounds"}
+			{beeped.problem}
+			{voice.problem}
+			{beeped.state !== "asked" ? (
+				<Button look="other" disabled={beeped.state === "running"} onClick={beeped.run}>
+					{beeped.state === "running" ? "Listen" : "Play the beeps"}
 				</Button>
+			) : voice.state !== "asked" ? (
+				<Button look="other" disabled={voice.state === "running"} onClick={voice.run}>
+					{voice.state === "running" ? "Listen" : "Now play the voice"}
+				</Button>
+			) : (
+				<>
+					{!spoke && (
+						<>
+							<Problem>The voice did not start.</Problem>
+							<TextButton onClick={voice.run}>Try the voice again</TextButton>
+						</>
+					)}
+					<fieldset className="space-y-3">
+						<legend className="mb-3 font-semibold">Which did you hear?</legend>
+						{sounds.map((sound) => (
+							<label
+								key={sound}
+								className="flex min-h-12 cursor-pointer items-center gap-3 rounded-2xl border-2 border-line px-4 has-checked:border-accent has-checked:bg-accent-soft"
+							>
+								<input
+									type="checkbox"
+									className="size-5 accent-accent"
+									checked={heard.has(sound)}
+									onChange={() => toggle(sound)}
+								/>
+								{sound}
+							</label>
+						))}
+						<Button look="other" onClick={save}>
+							{heard.size ? "Save" : "I heard nothing"}
+						</Button>
+					</fieldset>
+				</>
 			)}
 		</>
 	);

@@ -21,6 +21,7 @@ docker exec "$container" bun -e '
 		const response = await fetch(`${at}/api/speech?course=${course}`, { method: "POST", headers, body });
 		const answer = await response.json();
 		console.log(course, response.status, answer);
-		if (answer.text !== "") process.exit(1);
+		// A course can come before its speech model; then the server says so.
+		if (answer.text !== "" && answer.error !== "no-speech-model") process.exit(1);
 	}
 '
