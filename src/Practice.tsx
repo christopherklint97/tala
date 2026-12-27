@@ -14,12 +14,12 @@ import {
 import type { Step } from "./learn/next.ts";
 import type { Progress } from "./learn/progress.ts";
 import { Mic, useMic } from "./Mic.tsx";
-import { playFile } from "./playback.ts";
+import { playFile, stopPlaying } from "./playback.ts";
 import { Button, Card, foreign, PlayButton, Screen, TextButton, Title } from "./ui.tsx";
 import type { Voice } from "./useVoice.ts";
 
-/** With the microphone, out loud without it, or in your head where you can't talk. */
-export type Way = "mic" | "aloud" | "silent";
+/** A whisper where you can't talk, or out loud: with the microphone, or without it. */
+export type Way = "quiet" | "mic" | "aloud";
 
 /** Somebody who puts the phone down in the middle of a sentence isn't practising. */
 const MOST_SECONDS = 60;
@@ -31,11 +31,15 @@ type Props = {
 	voice: Voice;
 	way: Way;
 	onWay(way: Way): void;
+	/** Whether the voice starts by itself. A tap on an arrow always plays. */
+	autoplay: boolean;
+	onAutoplay(on: boolean): void;
 	add(event: NewEvent, day: string): void;
 	onClose(): void;
 };
 
-export function Practice({ course, p, step, voice, way, onWay, add, onClose }: Props) {
+export function Practice(props: Props) {
+	const { course, p, step, voice, way, onWay, autoplay, onAutoplay, add, onClose } = props;
 	// They stay as they were at the start: what is said on the way changes the next step.
 	const [cards, setCards] = useState(() => (step.do === "say" ? cardsOf(step) : []));
 	const sitting = useRef<Sitting>({ day: p.today, at: Date.now() });
@@ -58,7 +62,7 @@ export function Practice({ course, p, step, voice, way, onWay, add, onClose }: P
 	function show(next: BlockCard[]) {
 		setCards(next);
 		setTurn((n) => n + 1);
-		if (next[0]?.hear && way !== "silent") voice.say(next[0].sentence.text);
+		if (next[0]?.hear && autoplay) voice.say(next[0].sentence.text);
 	}
 	function heard(seconds: number) {
 		if (!card) return;
@@ -74,7 +78,7 @@ export function Practice({ course, p, step, voice, way, onWay, add, onClose }: P
 			type: "say",
 			sentence: id,
 			got,
-			aloud: way !== "silent",
+			aloud: way !== "quiet",
 			seconds: Math.round(seconds + (heardFor.current.get(id) ?? 0)),
 		});
 		heardFor.current.delete(id);
@@ -102,7 +106,16 @@ export function Practice({ course, p, step, voice, way, onWay, add, onClose }: P
 				<TextButton className="text-left" onClick={onClose}>
 					Stop
 				</TextButton>
-				<p className="text-quiet tabular-nums">{cards.length} left</p>
+				<div className="flex items-center gap-3">
+					<p className="text-quiet tabular-nums">{cards.length} left</p>
+					<VoiceButton
+						on={autoplay}
+						onChange={(on) => {
+							if (!on) stopPlaying();
+							onAutoplay(on);
+						}}
+					/>
+				</div>
 			</div>
 			{takenOut && (
 				<div
@@ -116,7 +129,7 @@ export function Practice({ course, p, step, voice, way, onWay, add, onClose }: P
 			{card ? (
 				<OneCard
 					key={turn}
-					{...{ course, card, voice, way, onWay }}
+					{...{ course, card, voice, way, onWay, autoplay }}
 					onHeard={heard}
 					onAnswer={answer}
 					onSoundsWrong={soundsWrong}
@@ -130,7 +143,7 @@ export function Practice({ course, p, step, voice, way, onWay, add, onClose }: P
 	);
 }
 
-type CardProps = Pick<Props, "course" | "voice" | "way" | "onWay"> & {
+type CardProps = Pick<Props, "course" | "voice" | "way" | "onWay" | "autoplay"> & {
 	card: BlockCard;
 	onHeard(seconds: number): void;
 	onAnswer(got: boolean, seconds: number): void;
@@ -138,7 +151,7 @@ type CardProps = Pick<Props, "course" | "voice" | "way" | "onWay"> & {
 };
 
 function OneCard(props: CardProps) {
-	const { course, card, voice, way, onWay, onHeard, onAnswer, onSoundsWrong } = props;
+	const { course, card, voice, way, onWay, autoplay, onHeard, onAnswer, onSoundsWrong } = props;
 	const { sentence } = card;
 	const [shown, setShown] = useState(card.hear);
 	const [recording, setRecording] = useState<Int16Array | null>(null);
@@ -161,7 +174,7 @@ function OneCard(props: CardProps) {
 
 	const seconds = () => Math.min(MOST_SECONDS, (performance.now() - from.current) / 1000);
 	const [, english = sentence.en, hint] = sentence.en.match(/^(.*?)\s*\((.*)\)$/) ?? [];
-	const silent = way === "silent";
+	const quiet = way === "quiet";
 
 	if (!shown)
 		return (
@@ -176,14 +189,14 @@ function OneCard(props: CardProps) {
 						<Mic mic={mic} />
 					) : (
 						<p className="mb-3 text-center text-lg text-quiet">
-							{silent ? "Say it in your head." : "Say it out loud."}
+							{quiet ? "Whisper it, or just move your lips." : "Say it out loud."}
 						</p>
 					)}
 					<Button
 						look={way === "mic" ? "other" : "main"}
 						disabled={busy}
 						onClick={() => {
-							if (!silent) voice.say(sentence.text);
+							if (autoplay) voice.say(sentence.text);
 							setShown(true);
 						}}
 					>
@@ -198,9 +211,7 @@ function OneCard(props: CardProps) {
 		<>
 			<p className="text-lg text-quiet">
 				{card.hear
-					? silent
-						? "New. Read it, then say it in your head."
-						: "New. Listen, then say it out loud."
+					? `New. ${autoplay ? "Listen" : "Read it"}, then ${quiet ? "whisper it" : "say it out loud"}.`
 					: sentence.en}
 			</p>
 			<Card className="mt-3 space-y-3">
@@ -292,9 +303,9 @@ type WayProps = Pick<Props, "course" | "way" | "onWay"> & { disabled?: boolean }
 
 function WayButton({ course, way, onWay, disabled }: WayProps) {
 	const [label, next]: [string, Way] =
-		way === "silent"
-			? ["I can talk again", course.speechModel ? "mic" : "aloud"]
-			: ["I can’t talk now", "silent"];
+		way === "quiet"
+			? ["I can say it out loud now", course.speechModel ? "mic" : "aloud"]
+			: ["I can’t talk now", "quiet"];
 	return (
 		<>
 			{way === "aloud" && course.speechModel && (
@@ -307,5 +318,33 @@ function WayButton({ course, way, onWay, disabled }: WayProps) {
 				{label}
 			</TextButton>
 		</>
+	);
+}
+
+function VoiceButton({ on, onChange }: { on: boolean; onChange(on: boolean): void }) {
+	return (
+		<button
+			type="button"
+			aria-label="The voice starts by itself"
+			aria-pressed={on}
+			onClick={() => onChange(!on)}
+			className={`-mr-2 flex size-11 items-center justify-center rounded-full ${on ? "text-accent" : "text-quiet"}`}
+		>
+			<svg
+				viewBox="0 0 24 24"
+				className="size-7"
+				fill="none"
+				stroke="currentColor"
+				strokeWidth="2"
+				strokeLinecap="round"
+				strokeLinejoin="round"
+				aria-hidden="true"
+			>
+				<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor" />
+				<path
+					d={on ? "M15.5 9a4.2 4.2 0 0 1 0 6M18.3 6.5a8 8 0 0 1 0 11" : "m16 9.5 5 5m0-5-5 5"}
+				/>
+			</svg>
+		</button>
 	);
 }

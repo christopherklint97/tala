@@ -4,6 +4,7 @@ import type { NewEvent } from "../shared/event.ts";
 import type { OpenCourse } from "./course.ts";
 import { dayName } from "./learn/day.ts";
 import type { Progress } from "./learn/progress.ts";
+import { openStories, sentencesBefore } from "./learn/story.ts";
 import type { Snapshot } from "./store.ts";
 import { Card, foreign, PlayButton, Problem, Screen, TextButton, Title } from "./ui.tsx";
 import type { Voice } from "./useVoice.ts";
@@ -28,6 +29,10 @@ export function CoursePage({ course, p, saved, voice, add, onGo, onClose }: Prop
 	const topics = course.topics
 		.map(({ id, name }) => ({ id, name, all: started.filter(({ topic }) => topic === id) }))
 		.filter(({ all }) => all.length);
+
+	const stories = openStories(course, p);
+	const nextStory = course.stories.find((story) => !stories.includes(story));
+	const before = nextStory ? sentencesBefore(course, p, nextStory) : 0;
 
 	const row = (sentence: Sentence, more?: ReactNode) => (
 		<li
@@ -116,6 +121,40 @@ export function CoursePage({ course, p, saved, voice, add, onGo, onClose }: Prop
 					</Fold>
 				)}
 			</Section>
+
+			{course.stories.length > 0 && (
+				<Section title="Stories">
+					{stories.length > 0 && (
+						<Card className="py-0!">
+							<ul>
+								{stories.map(({ id, title, titleEn }) => (
+									<li key={id} className="border-t border-line first:border-t-0">
+										<button
+											type="button"
+											onClick={() => onGo(`story/${id}`)}
+											className="min-h-11 w-full py-3 text-left"
+										>
+											<span lang={course.id} className={`block text-lg ${foreign}`}>
+												{title}
+											</span>
+											<span className="text-quiet">
+												{titleEn}
+												{p.reads.has(id) ? "" : " · New"}
+											</span>
+										</button>
+									</li>
+								))}
+							</ul>
+						</Card>
+					)}
+					{nextStory && (
+						<p className="mt-3 text-quiet">
+							{stories.length ? "The next one" : "The first one"} opens after {before} more{" "}
+							{before === 1 ? "sentence" : "sentences"}.
+						</p>
+					)}
+				</Section>
+			)}
 
 			<Section title="Your talks">
 				{p.talks[0] && (

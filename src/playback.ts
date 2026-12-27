@@ -1,5 +1,6 @@
 import type { Course } from "../shared/course.ts";
 import { encodeWav, RATE } from "../shared/wav.ts";
+import type { Clip, OpenCourse } from "./course.ts";
 import { audioSession } from "./microphone.ts";
 
 let player: HTMLAudioElement | null = null;
@@ -9,6 +10,30 @@ export function stopPlaying() {
 	player?.pause();
 	player = null;
 	globalThis.speechSynthesis?.cancel();
+}
+
+/** Starts it, and stops whatever else is playing. On the iPhone only straight from a tap. */
+export function start(audio: HTMLAudioElement): Promise<void> {
+	if (player !== audio) stopPlaying();
+	audioSession("playback");
+	player = audio;
+	return audio.play();
+}
+
+/** False when it can't be played, such as without a network before it was ever fetched. */
+async function playClip({ url, from, to }: Clip): Promise<boolean> {
+	const audio = new Audio(from === undefined ? url : `${url}#t=${from}${to ? `,${to}` : ""}`);
+	// Not every browser stops at the end of the part by itself.
+	audio.ontimeupdate = () => {
+		if (to && audio.currentTime >= to) audio.pause();
+	};
+	try {
+		await start(audio);
+		return true;
+	} catch {
+		// Another sound took over, which is no problem.
+		return player !== audio;
+	}
 }
 
 /** Plays samples as an ordinary sound file. Resolves when it ends or is stopped. */
@@ -74,8 +99,20 @@ if (typeof speechSynthesis !== "undefined") speechSynthesis.getVoices();
 
 let speaking: SpeechSynthesisUtterance | null = null; // Safari forgets one nobody holds on to
 
+/** Which voice said a text the last time. The next time it is the other one. */
+const lastVoice = new Map<string, number>();
+
+/** Says it with one of the course's voices, or else the phone's. False when neither can. */
+export async function sayAloud(course: OpenCourse, text: string): Promise<boolean> {
+	const clips = course.clips.get(text) ?? [];
+	const turn = (lastVoice.get(text) ?? Math.floor(Math.random() * clips.length)) + 1;
+	lastVoice.set(text, turn);
+	const clip = clips[turn % clips.length];
+	return (clip && (await playClip(clip))) || sayWithPhone(course, text);
+}
+
 /** Says it with the phone's own voice. False when the phone has no voice for the course. */
-export async function sayAloud(course: Course, text: string): Promise<boolean> {
+export async function sayWithPhone(course: Course, text: string): Promise<boolean> {
 	if (typeof speechSynthesis === "undefined") return false;
 	stopPlaying();
 	audioSession("playback");

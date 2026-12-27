@@ -32,9 +32,29 @@ const worker = (version: string, files: string[]) => `const KEPT = "tala-${versi
 const FILES = ${JSON.stringify(files)};
 addEventListener("install", (event) => {
 	skipWaiting();
-	const requests = FILES.map((file) => new Request(file, { cache: "no-cache" }));
-	event.waitUntil(caches.open(KEPT).then((kept) => kept.addAll(requests)));
+	event.waitUntil(caches.open(KEPT).then((kept) => Promise.all(FILES.map((file) => keep(kept, file)))));
 });
+// A file in /assets/ has a new name when it changes, so an old copy is as good as a new one.
+async function keep(kept, file) {
+	const had = file.startsWith("/assets/") && (await caches.match(file));
+	return had ? kept.put(file, had) : kept.add(new Request(file, { cache: "no-cache" }));
+}
+// The iPhone asks for a sound in parts, and plays nothing when it gets the whole file.
+async function part(file, range) {
+	const [, from, to] = /^bytes=(\\d+)-(\\d*)$/.exec(range ?? "") ?? [];
+	if (from === undefined) return file;
+	const all = await file.blob();
+	const end = Math.min(to ? Number(to) : all.size, all.size - 1);
+	if (Number(from) > end) return new Response(null, { status: 416 });
+	return new Response(all.slice(Number(from), end + 1), {
+		status: 206,
+		headers: {
+			"content-type": file.headers.get("content-type") ?? "",
+			"content-range": "bytes " + from + "-" + end + "/" + all.size,
+			"accept-ranges": "bytes",
+		},
+	});
+}
 addEventListener("activate", (event) => {
 	event.waitUntil(
 		caches.keys()
@@ -49,7 +69,7 @@ addEventListener("fetch", (event) => {
 	event.respondWith(
 		caches.open(KEPT)
 			.then((kept) => kept.match(request.mode === "navigate" ? "/" : pathname))
-			.then((file) => file ?? fetch(request)),
+			.then((file) => (file ? part(file, request.headers.get("range")) : fetch(request))),
 	);
 });
 `;

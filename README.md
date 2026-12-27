@@ -1,13 +1,18 @@
 # Tala
 
-A small self-hosted app for learning to speak a language by saying whole sentences out loud. The
+A small self-hosted app for learning to speak a language by saying whole sentences, out loud or in
+a whisper. The
 first course is Mexican Spanish. _Tala_ is Swedish for "speak".
 
 - **Today** has one button for what is best to do next, and says when you have done about 25
   minutes. There are no points and no streaks.
-- **Say it:** you see a sentence in English, say it, and hear it said by your phone's own voice.
-  Then you decide: got it, or not yet. That decides when it comes back
-  ([FSRS](https://github.com/open-spaced-repetition/ts-fsrs)).
+- **Say it:** you see a sentence in English, say it, and hear it said by one of two voices. Then you
+  decide: got it, or not yet. That decides when it comes back
+  ([FSRS](https://github.com/open-spaced-repetition/ts-fsrs)). It begins in quiet mode, where you
+  whisper or only move your lips. One tap changes to out loud, with the microphone.
+- **Stories:** short ones to read and hear at the same time, in words you already know. Tap a line to
+  hear it alone and see what it means, and save the ones you want to be able to say. A story comes
+  back after a few days, to be followed by ear first.
 - **A talk:** three things to say and one to ask, all sentences you already know. Afterwards you
   write down what you couldn't say. Once somebody tells you the words, it becomes a sentence of
   your own.
@@ -15,8 +20,8 @@ first course is Mexican Spanish. _Tala_ is Swedish for "speak".
   [Language Transfer](https://www.languagetransfer.org). The app only links to it and remembers
   how far you are.
 
-A computer drafted the sentences and they were checked against films and interviews, but no native
-speaker has approved them. [How that was done](content/es-MX/README.md).
+A computer drafted the sentences and stories, and they were checked against films and interviews, but
+no native speaker has approved them. The voices are made by a computer too. [How that was done](content/es-MX/README.md).
 
 With a microphone, Tala also shows what a small speech model on your own server heard. That is a
 mirror, not a grade: it can be wrong when you are right, and everything works without it. A speech
@@ -103,6 +108,20 @@ bun run dev       # the page, in a second terminal
 long their days get. Without the speech
 library, or on another kind of computer, everything works except the text.
 
+### Make the sound files
+
+Every sentence and story in a course has its sound in `content/<course>/sounds/`. After you change a
+text, make the new ones:
+
+```sh
+python3 -m venv voices && voices/bin/pip install sherpa-onnx numpy
+voices/bin/python scripts/make-sounds.py es-MX <folder with the voice models>
+```
+
+`content/<course>/voices.json` says which voices to download. Only what is new is made, and
+`bun run check:content` tells you if something was forgotten. Listen to what you made: a computer
+voice sometimes says a short sentence badly.
+
 ## How it is put together
 
 | Folder       | Holds                                                                 |
@@ -115,12 +134,13 @@ library, or on another kind of computer, everything works except the text.
 | `shared/`    | The sound format, the course and the events, used by both             |
 | `speech/`    | Which speech library and models to download, with checksums           |
 
-**A language is data, not code.** A course folder holds its name, its sentences and topics, the
-language codes for the phone's voice, which accents count as small differences, and the speech
+**A language is data, not code.** A course folder holds its name, its sentences, stories and topics,
+the sound files, the language codes for the phone's voice (used for what has no sound file, such as
+your own sentences), which accents count as small differences, and the speech
 model to use. To add a speech model, list its files in `speech/models/<name>.txt`.
 
 ## Licence
 
 [AGPL-3.0](LICENSE) for the code, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) for
-the sentences in `content/`. The speech library and model are [Moonshine](https://github.com/moonshine-ai/moonshine),
+the sentences, stories and sound files in `content/`. The speech library and model are [Moonshine](https://github.com/moonshine-ai/moonshine),
 under the MIT licence. All third-party notices are in [public/notices.txt](public/notices.txt).

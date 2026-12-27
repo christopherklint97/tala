@@ -1,0 +1,1506 @@
+[
+	{
+		"id": "story-01",
+		"title": "Nada, nada",
+		"titleEn": "Nothing, nothing",
+		"after": "s012",
+		"words": [
+			{
+				"text": "nada",
+				"en": "nothing"
+			},
+			{
+				"text": "mi",
+				"en": "my"
+			},
+			{
+				"text": "chocolate",
+				"en": "chocolate"
+			}
+		],
+		"lines": [
+			{
+				"who": "Daniel",
+				"voice": "man",
+				"text": "Hola, Sofía. ¿Cómo estás?",
+				"en": "Hi, Sofía. How are you?"
+			},
+			{
+				"who": "Sofía",
+				"voice": "woman",
+				"text": "Bien, gracias. ¿Y tú?",
+				"en": "Fine, thanks. And you?"
+			},
+			{
+				"who": "Daniel",
+				"voice": "man",
+				"text": "Bien. ¿Qué haces?",
+				"en": "Fine. What are you doing?"
+			},
+			{
+				"who": "Sofía",
+				"voice": "woman",
+				"text": "Nada, nada.",
+				"en": "Nothing, nothing."
+			},
+			{
+				"who": "Daniel",
+				"voice": "man",
+				"text": "¿Nada? ¿Y mi chocolate?",
+				"en": "Nothing? And my chocolate?"
+			},
+			{
+				"who": "Sofía",
+				"voice": "woman",
+				"text": "¿Mande? No entiendo.",
+				"en": "Sorry? I don't understand."
+			},
+			{
+				"who": "Daniel",
+				"voice": "man",
+				"text": "Mi chocolate, Sofía.",
+				"en": "My chocolate, Sofía."
+			},
+			{
+				"who": "Sofía",
+				"voice": "woman",
+				"text": "Perdón, Daniel. Y gracias.",
+				"en": "Sorry, Daniel. And thank you."
+			}
+		]
+	},
+	{
+		"id": "story-02",
+		"title": "Tacos en español",
+		"titleEn": "Tacos in Spanish",
+		"after": "s019",
+		"words": [
+			{
+				"text": "tacos",
+				"en": "tacos"
+			},
+			{
+				"text": "pero",
+				"en": "but"
+			}
+		],
+		"lines": [
+			{
+				"who": "Lupita",
+				"voice": "woman",
+				"text": "Hola, Daniel. ¿Cómo estás?",
+				"en": "Hi, Daniel. How are you?"
+			},
+			{
+				"who": "Daniel",
+				"voice": "man",
+				"text": "Bien, pero tengo hambre.",
+				"en": "Fine, but I'm hungry."
+			},
+			{
+				"who": "Lupita",
+				"voice": "woman",
+				"text": "¿Tacos, Daniel?",
+				"en": "Tacos, Daniel?"
+			},
+			{
+				"who": "Daniel",
+				"voice": "man",
+				"text": "Perdón, ¿cómo se dice tacos en español?",
+				"en": "Sorry, how do you say \"tacos\" in Spanish?"
+			},
+			{
+				"who": "Lupita",
+				"voice": "woman",
+				"text": "Se dice tacos.",
+				"en": "You say \"tacos\"."
+			},
+			{
+				"who": "Daniel",
+				"voice": "man",
+				"text": "¿Tacos? ¿En español?",
+				"en": "Tacos? In Spanish?"
+			},
+			{
+				"who": "Lupita",
+				"voice": "woman",
+				"text": "Sí, Daniel. ¿Estás bien?",
+				"en": "Yes, Daniel. Are you okay?"
+			},
+			{
+				"who": "Daniel",
+				"voice": "man",
+				"text": "Sí, pero tengo hambre. Tacos en español, por favor.",
+				"en": "Yes, but I'm hungry. Tacos in Spanish, please."
+			}
+		]
+	},
+	{
+		"id": "story-03",
+		"title": "¿Qué es esto?",
+		"titleEn": "What is this?",
+		"after": "s027",
+		"words": [
+			{
+				"text": "perro",
+				"en": "dog"
+			},
+			{
+				"text": "gato",
+				"en": "cat"
+			},
+			{
+				"text": "un",
+				"en": "a"
+			}
+		],
+		"lines": [
+			{
+				"who": "Carlos",
+				"voice": "man",
+				"text": "Hola, Sofía. ¿Qué haces?",
+				"en": "Hi, Sofía. What are you doing?"
+			},
+			{
+				"who": "Sofía",
+				"voice": "woman",
+				"text": "Estoy trabajando.",
+				"en": "I'm working."
+			},
+			{
+				"who": "Carlos",
+				"voice": "man",
+				"text": "¿Y qué es esto? ¿Es un perro?",
+				"en": "And what is this? Is it a dog?"
+			},
+			{
+				"who": "Sofía",
+				"voice": "woman",
+				"text": "No, no es un perro.",
+				"en": "No, it's not a dog."
+			},
+			{
+				"who": "Carlos",
+				"voice": "man",
+				"text": "Perdón. ¿Es un gato?",
+				"en": "Sorry. Is it a cat?"
+			},
+			{
+				"who": "Sofía",
+				"voice": "woman",
+				"text": "No, no es un gato.",
+				"en": "No, it's not a cat."
+			},
+			{
+				"who": "Carlos",
+				"voice": "man",
+				"text": "No sé. ¿Qué es?",
+				"en": "I don't know. What is it?"
+			},
+			{
+				"who": "Sofía",
+				"voice": "woman",
+				"text": "Es mi mamá.",
+				"en": "It's my mom."
+			}
+		]
+	},
+	{
+		"id": "story-04",
+		"title": "¿Quién es?",
+		"titleEn": "Who is it?",
+		"after": "s036",
+		"words": [
+			{
+				"text": "señora",
+				"en": "ma'am"
+			},
+			{
+				"text": "traigo",
+				"en": "I bring"
+			},
+			{
+				"text": "pan",
+				"en": "bread"
+			}
+		],
+		"lines": [
+			{
+				"who": "Ana",
+				"voice": "woman",
+				"text": "Carlos, ¿quién es?",
+				"en": "Carlos, who's at the door?"
+			},
+			{
+				"who": "Carlos",
+				"voice": "man",
+				"text": "No sé. Tengo sueño.",
+				"en": "I don't know. I'm sleepy."
+			},
+			{
+				"who": "Ana",
+				"voice": "woman",
+				"text": "Carlos, por favor.",
+				"en": "Carlos, please."
+			},
+			{
+				"who": "Carlos",
+				"voice": "man",
+				"text": "Ya voy, ya voy.",
+				"en": "I'm going, I'm going."
+			},
+			{
+				"who": "Carlos",
+				"voice": "man",
+				"text": "Ana, es tu mamá.",
+				"en": "Ana, it's your mom."
+			},
+			{
+				"who": "Ana",
+				"voice": "woman",
+				"text": "¿Mi mamá? ¿Otra vez?",
+				"en": "My mom? Again?"
+			},
+			{
+				"who": "Carlos",
+				"voice": "man",
+				"text": "Buenos días, señora. ¿Cómo está?",
+				"en": "Good morning, ma'am. How are you?"
+			},
+			{
+				"who": "Lupita",
+				"voice": "woman",
+				"text": "Muy bien, gracias. Traigo pan.",
+				"en": "Very well, thanks. I've brought bread."
+			},
+			{
+				"who": "Carlos",
+				"voice": "man",
+				"text": "¿Pan? Gracias, señora.",
+				"en": "Bread? Thank you, ma'am."
+			},
+			{
+				"who": "Ana",
+				"voice": "woman",
+				"text": "Carlos, ¿y mi pan?",
+				"en": "Carlos, where is my bread?"
+			},
+			{
+				"who": "Carlos",
+				"voice": "man",
+				"text": "¿Qué pan?",
+				"en": "What bread?"
+			},
+			{
+				"who": "Lupita",
+				"voice": "woman",
+				"text": "Está bien, Ana. Traigo más pan.",
+				"en": "It's okay, Ana. I've brought more bread."
+			}
+		]
+	},
+	{
+		"id": "story-05",
+		"title": "Tengo mucho sueño",
+		"titleEn": "I'm very sleepy",
+		"after": "s042",
+		"words": [
+			{
+				"text": "hoy",
+				"en": "today"
+			},
+			{
+				"text": "hay",
+				"en": "there is, there are"
+			},
+			{
+				"text": "clases",
+				"en": "classes"
+			}
+		],
+		"lines": [
+			{
+				"who": "Carlos",
+				"voice": "man",
+				"text": "Buenos días, Sofía. ¿Cómo estás?",
+				"en": "Good morning, Sofía. How are you?"
+			},
+			{
+				"who": "Sofía",
+				"voice": "woman",
+				"text": "Más o menos, papá.",
+				"en": "So-so, Dad."
+			},
+			{
+				"who": "Carlos",
+				"voice": "man",
+				"text": "¿Qué tienes?",
+				"en": "What's wrong?"
+			},
+			{
+				"who": "Sofía",
+				"voice": "woman",
+				"text": "Estoy muy cansada.",
+				"en": "I'm very tired."
+			},
+			{
+				"who": "Carlos",
+				"voice": "man",
+				"text": "¿Tienes hambre?",
+				"en": "Are you hungry?"
+			},
+			{
+				"who": "Sofía",
+				"voice": "woman",
+				"text": "No, tengo mucho sueño. ¿Hoy hay clases?",
+				"en": "No, I'm very sleepy. Is there school today?"
+			},
+			{
+				"who": "Carlos",
+				"voice": "man",
+				"text": "No, Sofía. Hoy no hay clases.",
+				"en": "No, Sofía. There's no school today."
+			},
+			{
+				"who": "Sofía",
+				"voice": "woman",
+				"text": "¿No hay clases?",
+				"en": "There's no school?"
+			},
+			{
+				"who": "Carlos",
+				"voice": "man",
+				"text": "No, hoy no.",
+				"en": "No, not today."
+			},
+			{
+				"who": "Sofía",
+				"voice": "woman",
+				"text": "Ya estoy bien, papá.",
+				"en": "I'm fine now, Dad."
+			}
+		]
+	},
+	{
+		"id": "story-06",
+		"title": "Mucho gusto",
+		"titleEn": "Nice to meet you",
+		"after": "s049",
+		"words": [
+			{
+				"text": "perico",
+				"en": "parrot"
+			}
+		],
+		"lines": [
+			{
+				"who": "Daniel",
+				"voice": "man",
+				"text": "Hola, buenos días.",
+				"en": "Hi, good morning."
+			},
+			{
+				"who": "Lupita",
+				"voice": "woman",
+				"text": "Hola, buenos días.",
+				"en": "Hi, good morning."
+			},
+			{
+				"who": "Daniel",
+				"voice": "man",
+				"text": "Mucho gusto, me llamo Daniel.",
+				"en": "Nice to meet you, my name is Daniel."
+			},
+			{
+				"who": "Lupita",
+				"voice": "woman",
+				"text": "Mucho gusto, me llamo Lupita.",
+				"en": "Nice to meet you, my name is Lupita."
+			},
+			{
+				"who": "Daniel",
+				"voice": "man",
+				"text": "¿Cómo estás, Lupita?",
+				"en": "How are you, Lupita?"
+			},
+			{
+				"who": "Lupita",
+				"voice": "woman",
+				"text": "Tengo hambre. Tengo mucha hambre.",
+				"en": "I'm hungry. I'm very hungry."
+			},
+			{
+				"who": "Daniel",
+				"voice": "man",
+				"text": "¿Mande? ¿Estás bien?",
+				"en": "Sorry? Are you okay?"
+			},
+			{
+				"who": "Lupita",
+				"voice": "woman",
+				"text": "Tengo hambre. Tengo mucha hambre.",
+				"en": "I'm hungry. I'm very hungry."
+			},
+			{
+				"who": "Ana",
+				"voice": "woman",
+				"text": "Hola, Daniel. ¿Todo bien?",
+				"en": "Hi, Daniel. Everything okay?"
+			},
+			{
+				"who": "Daniel",
+				"voice": "man",
+				"text": "Ana, ¿quién es Lupita? ¿Es tu hermana?",
+				"en": "Ana, who is Lupita? Is she your sister?"
+			},
+			{
+				"who": "Ana",
+				"voice": "woman",
+				"text": "No, Daniel. Lupita es mi perico.",
+				"en": "No, Daniel. Lupita is my parrot."
+			},
+			{
+				"who": "Daniel",
+				"voice": "man",
+				"text": "¿Tu perico?",
+				"en": "Your parrot?"
+			},
+			{
+				"who": "Lupita",
+				"voice": "woman",
+				"text": "Mucho gusto, Daniel.",
+				"en": "Nice to meet you, Daniel."
+			}
+		]
+	},
+	{
+		"id": "story-07",
+		"title": "¿Dónde estás?",
+		"titleEn": "Where are you?",
+		"after": "s057",
+		"words": [
+			{
+				"text": "el",
+				"en": "the"
+			},
+			{
+				"text": "mercado",
+				"en": "market"
+			},
+			{
+				"text": "tacos",
+				"en": "tacos"
+			}
+		],
+		"lines": [
+			{
+				"who": "Ana",
+				"voice": "woman",
+				"text": "Carlos, ¿me oyes? ¿Dónde estás?",
+				"en": "Carlos, can you hear me? Where are you?"
+			},
+			{
+				"who": "Carlos",
+				"voice": "man",
+				"text": "¿Mande? No te oigo.",
+				"en": "Sorry? I can't hear you."
+			},
+			{
+				"who": "Ana",
+				"voice": "woman",
+				"text": "¿Dónde estás?",
+				"en": "Where are you?"
+			},
+			{
+				"who": "Carlos",
+				"voice": "man",
+				"text": "Estoy trabajando.",
+				"en": "I'm working."
+			},
+			{
+				"who": "Ana",
+				"voice": "woman",
+				"text": "¿No estás en el mercado?",
+				"en": "You're not at the market?"
+			},
+			{
+				"who": "Carlos",
+				"voice": "man",
+				"text": "¿En el mercado? No, Ana. Estoy trabajando.",
+				"en": "At the market? No, Ana. I'm working."
+			},
+			{
+				"who": "Ana",
+				"voice": "woman",
+				"text": "¿Tienes hambre?",
+				"en": "Are you hungry?"
+			},
+			{
+				"who": "Carlos",
+				"voice": "man",
+				"text": "No, no tengo hambre.",
+				"en": "No, I'm not hungry."
+			},
+			{
+				"who": "Ana",
+				"voice": "woman",
+				"text": "Ya entendí. ¿Más tacos, Carlos?",
+				"en": "I get it. More tacos, Carlos?"
+			},
+			{
+				"who": "Carlos",
+				"voice": "man",
+				"text": "¿Qué tacos? Ana, ¿dónde estás?",
+				"en": "What tacos? Ana, where are you?"
+			},
+			{
+				"who": "Ana",
+				"voice": "woman",
+				"text": "Aquí estoy, Carlos. En el mercado.",
+				"en": "I'm right here, Carlos. At the market."
+			}
+		]
+	},
+	{
+		"id": "story-08",
+		"title": "Un poquito",
+		"titleEn": "A little",
+		"after": "s064",
+		"words": [
+			{
+				"text": "abuela",
+				"en": "grandma"
+			},
+			{
+				"text": "sopa",
+				"en": "soup"
+			},
+			{
+				"text": "rica",
+				"en": "delicious"
+			}
+		],
+		"lines": [
+			{
+				"who": "Lupita",
+				"voice": "woman",
+				"text": "Daniel, ¿quieres sopa?",
+				"en": "Daniel, do you want some soup?"
+			},
+			{
+				"who": "Daniel",
+				"voice": "man",
+				"text": "Sí, abuela. Tengo mucha hambre.",
+				"en": "Yes, Grandma. I'm very hungry."
+			},
+			{
+				"who": "Lupita",
+				"voice": "woman",
+				"text": "Aquí está tu sopa.",
+				"en": "Here is your soup."
+			},
+			{
+				"who": "Daniel",
+				"voice": "man",
+				"text": "Gracias, abuela. Está muy rica.",
+				"en": "Thanks, Grandma. It's delicious."
+			},
+			{
+				"who": "Lupita",
+				"voice": "woman",
+				"text": "¿Quieres más?",
+				"en": "Do you want more?"
+			},
+			{
+				"who": "Daniel",
+				"voice": "man",
+				"text": "Un poquito, por favor.",
+				"en": "A little, please."
+			},
+			{
+				"who": "Lupita",
+				"voice": "woman",
+				"text": "Aquí está. Un poquito.",
+				"en": "Here you go. A little."
+			},
+			{
+				"who": "Daniel",
+				"voice": "man",
+				"text": "¿Un poquito? Abuela, es mucha sopa.",
+				"en": "A little? Grandma, that's a lot of soup."
+			},
+			{
+				"who": "Lupita",
+				"voice": "woman",
+				"text": "Está rica, ¿no?",
+				"en": "It's tasty, isn't it?"
+			},
+			{
+				"who": "Daniel",
+				"voice": "man",
+				"text": "Sí, muy rica. Gracias, abuela.",
+				"en": "Yes, delicious. Thank you, Grandma."
+			},
+			{
+				"who": "Lupita",
+				"voice": "woman",
+				"text": "¿Quieres más?",
+				"en": "Do you want more?"
+			},
+			{
+				"who": "Daniel",
+				"voice": "man",
+				"text": "Espérame tantito, abuela.",
+				"en": "Give me a second, Grandma."
+			}
+		]
+	},
+	{
+		"id": "story-09",
+		"title": "¿Te ayudo?",
+		"titleEn": "Can I help you?",
+		"after": "s070",
+		"words": [
+			{
+				"text": "con",
+				"en": "with"
+			},
+			{
+				"text": "los",
+				"en": "the"
+			},
+			{
+				"text": "trastes",
+				"en": "dishes"
+			}
+		],
+		"lines": [
+			{
+				"who": "Ana",
+				"voice": "woman",
+				"text": "Pásale, Daniel. ¿Cómo estás?",
+				"en": "Come in, Daniel. How are you?"
+			},
+			{
+				"who": "Daniel",
+				"voice": "man",
+				"text": "Muy bien, gracias. ¿Te ayudo?",
+				"en": "Very well, thanks. Can I help you?"
+			},
+			{
+				"who": "Ana",
+				"voice": "woman",
+				"text": "No, no te preocupes. Siéntate.",
+				"en": "No, don't worry. Sit down."
+			},
+			{
+				"who": "Daniel",
+				"voice": "man",
+				"text": "¿Te ayudo con los trastes?",
+				"en": "Can I help you with the dishes?"
+			},
+			{
+				"who": "Ana",
+				"voice": "woman",
+				"text": "No, gracias. ¿Quieres un café?",
+				"en": "No, thanks. Do you want a coffee?"
+			},
+			{
+				"who": "Daniel",
+				"voice": "man",
+				"text": "Sí, por favor. ¿Te ayudo?",
+				"en": "Yes, please. Can I help you?"
+			},
+			{
+				"who": "Ana",
+				"voice": "woman",
+				"text": "Daniel, siéntate, por favor.",
+				"en": "Daniel, sit down, please."
+			},
+			{
+				"who": "Daniel",
+				"voice": "man",
+				"text": "Está bien, está bien.",
+				"en": "Okay, okay."
+			},
+			{
+				"who": "Ana",
+				"voice": "woman",
+				"text": "Aquí está tu café.",
+				"en": "Here is your coffee."
+			},
+			{
+				"who": "Daniel",
+				"voice": "man",
+				"text": "Gracias. ¿Me das un poquito más?",
+				"en": "Thanks. Can I have a little more?"
+			},
+			{
+				"who": "Ana",
+				"voice": "woman",
+				"text": "Claro que sí. ¿Me ayudas con los trastes?",
+				"en": "Of course. Can you help me with the dishes?"
+			},
+			{
+				"who": "Daniel",
+				"voice": "man",
+				"text": "Espérame tantito. Estoy muy cansado.",
+				"en": "Give me a second. I'm very tired."
+			}
+		]
+	},
+	{
+		"id": "story-10",
+		"title": "No oigo nada",
+		"titleEn": "I can't hear a thing",
+		"after": "s076",
+		"words": [
+			{
+				"text": "con",
+				"en": "with"
+			},
+			{
+				"text": "perro",
+				"en": "dog"
+			},
+			{
+				"text": "tenemos",
+				"en": "we have"
+			}
+		],
+		"lines": [
+			{
+				"who": "Ana",
+				"voice": "woman",
+				"text": "Provecho, Carlos.",
+				"en": "Enjoy your meal, Carlos."
+			},
+			{
+				"who": "Carlos",
+				"voice": "man",
+				"text": "Gracias. ¿Dónde están los niños?",
+				"en": "Thanks. Where are the kids?"
+			},
+			{
+				"who": "Ana",
+				"voice": "woman",
+				"text": "Están jugando. No te preocupes.",
+				"en": "They're playing. Don't worry."
+			},
+			{
+				"who": "Carlos",
+				"voice": "man",
+				"text": "No oigo nada, Ana.",
+				"en": "I can't hear a thing, Ana."
+			},
+			{
+				"who": "Ana",
+				"voice": "woman",
+				"text": "Qué bueno. ¿Quieres más café?",
+				"en": "Good. Do you want more coffee?"
+			},
+			{
+				"who": "Carlos",
+				"voice": "man",
+				"text": "Espérame tantito. Sofía, ¿todo bien?",
+				"en": "Give me a second. Sofía, is everything okay?"
+			},
+			{
+				"who": "Sofía",
+				"voice": "woman",
+				"text": "Sí, papá. Estamos jugando con un perro.",
+				"en": "Yes, Dad. We're playing with a dog."
+			},
+			{
+				"who": "Carlos",
+				"voice": "man",
+				"text": "¿Con un perro? Qué bueno.",
+				"en": "With a dog? How nice."
+			},
+			{
+				"who": "Ana",
+				"voice": "woman",
+				"text": "Carlos, no tenemos perro.",
+				"en": "Carlos, we don't have a dog."
+			},
+			{
+				"who": "Carlos",
+				"voice": "man",
+				"text": "Sofía, no tenemos perro.",
+				"en": "Sofía, we don't have a dog."
+			},
+			{
+				"who": "Sofía",
+				"voice": "woman",
+				"text": "Ya tenemos perro, papá.",
+				"en": "We have a dog now, Dad."
+			}
+		]
+	},
+	{
+		"id": "story-11",
+		"title": "¿Cuántos años tienes?",
+		"titleEn": "How old are you?",
+		"after": "s084",
+		"words": [
+			{
+				"text": "abuelo",
+				"en": "grandpa"
+			},
+			{
+				"text": "muchos",
+				"en": "many"
+			},
+			{
+				"text": "setenta",
+				"en": "seventy"
+			}
+		],
+		"lines": [
+			{
+				"who": "Sofía",
+				"voice": "woman",
+				"text": "Abuelo, ¿me oyes?",
+				"en": "Grandpa, can you hear me?"
+			},
+			{
+				"who": "Carlos",
+				"voice": "man",
+				"text": "Sí, te oigo. ¿Qué pasó?",
+				"en": "Yes, I can hear you. What is it?"
+			},
+			{
+				"who": "Sofía",
+				"voice": "woman",
+				"text": "Ya tengo tres años.",
+				"en": "I'm three now."
+			},
+			{
+				"who": "Carlos",
+				"voice": "man",
+				"text": "¿Ya tienes tres años? Qué bueno.",
+				"en": "You're three already? That's great."
+			},
+			{
+				"who": "Sofía",
+				"voice": "woman",
+				"text": "Abuelo, ¿y tú cuántos años tienes?",
+				"en": "Grandpa, and how old are you?"
+			},
+			{
+				"who": "Carlos",
+				"voice": "man",
+				"text": "Tengo muchos años, Sofía.",
+				"en": "I'm very old, Sofía."
+			},
+			{
+				"who": "Sofía",
+				"voice": "woman",
+				"text": "¿Muchos? ¿Cuántos?",
+				"en": "Very old? How old?"
+			},
+			{
+				"who": "Carlos",
+				"voice": "man",
+				"text": "Tengo setenta años.",
+				"en": "I'm seventy."
+			},
+			{
+				"who": "Sofía",
+				"voice": "woman",
+				"text": "¿Setenta? ¿Más de tres?",
+				"en": "Seventy? More than three?"
+			},
+			{
+				"who": "Carlos",
+				"voice": "man",
+				"text": "Sí, un poquito más.",
+				"en": "Yes, a little more."
+			}
+		]
+	},
+	{
+		"id": "story-12",
+		"title": "La foto",
+		"titleEn": "The photo",
+		"after": "s091",
+		"words": [
+			{
+				"text": "foto",
+				"en": "photo"
+			},
+			{
+				"text": "boda",
+				"en": "wedding"
+			},
+			{
+				"text": "yo",
+				"en": "I"
+			}
+		],
+		"lines": [
+			{
+				"who": "Sofía",
+				"voice": "woman",
+				"text": "Papá, ¿qué es esto?",
+				"en": "Dad, what is this?"
+			},
+			{
+				"who": "Carlos",
+				"voice": "man",
+				"text": "Es una foto de mi boda.",
+				"en": "It's a photo of my wedding."
+			},
+			{
+				"who": "Sofía",
+				"voice": "woman",
+				"text": "¿Y quién es ella?",
+				"en": "And who is she?"
+			},
+			{
+				"who": "Carlos",
+				"voice": "man",
+				"text": "Es mi esposa. Es tu mamá.",
+				"en": "She's my wife. She's your mom."
+			},
+			{
+				"who": "Sofía",
+				"voice": "woman",
+				"text": "¿Mi mamá? ¿Y quién es él?",
+				"en": "My mom? And who is he?"
+			},
+			{
+				"who": "Carlos",
+				"voice": "man",
+				"text": "Es el hermano de tu mamá.",
+				"en": "He's your mom's brother."
+			},
+			{
+				"who": "Sofía",
+				"voice": "woman",
+				"text": "¿Y yo? ¿Dónde estoy yo?",
+				"en": "And me? Where am I?"
+			},
+			{
+				"who": "Carlos",
+				"voice": "man",
+				"text": "Tú no estás en la foto, Sofía.",
+				"en": "You're not in the photo, Sofía."
+			},
+			{
+				"who": "Sofía",
+				"voice": "woman",
+				"text": "¿Por qué no?",
+				"en": "Why not?"
+			},
+			{
+				"who": "Carlos",
+				"voice": "man",
+				"text": "Es mi boda, Sofía.",
+				"en": "It's my wedding, Sofía."
+			},
+			{
+				"who": "Sofía",
+				"voice": "woman",
+				"text": "Sí, papá. Y la boda de mi mamá.",
+				"en": "Yes, Dad. And my mom's wedding."
+			}
+		]
+	},
+	{
+		"id": "story-13",
+		"title": "¿Quién canta?",
+		"titleEn": "Who's singing?",
+		"after": "s098",
+		"words": [
+			{
+				"text": "canta",
+				"en": "sings"
+			},
+			{
+				"text": "noche",
+				"en": "night"
+			},
+			{
+				"text": "mal",
+				"en": "badly"
+			}
+		],
+		"lines": [
+			{
+				"who": "Ana",
+				"voice": "woman",
+				"text": "Con permiso. Buenas noches.",
+				"en": "Excuse me. Good evening."
+			},
+			{
+				"who": "Daniel",
+				"voice": "man",
+				"text": "Buenas noches. ¿Vives aquí?",
+				"en": "Good evening. Do you live here?"
+			},
+			{
+				"who": "Ana",
+				"voice": "woman",
+				"text": "Sí, vivo aquí. Me llamo Ana.",
+				"en": "Yes, I live here. My name is Ana."
+			},
+			{
+				"who": "Daniel",
+				"voice": "man",
+				"text": "Mucho gusto, Ana. Me llamo Daniel.",
+				"en": "Nice to meet you, Ana. My name is Daniel."
+			},
+			{
+				"who": "Ana",
+				"voice": "woman",
+				"text": "¿Y con quién vives, Daniel?",
+				"en": "And who do you live with, Daniel?"
+			},
+			{
+				"who": "Daniel",
+				"voice": "man",
+				"text": "Con mis papás y mi hermana. ¿Y tú?",
+				"en": "With my parents and my sister. And you?"
+			},
+			{
+				"who": "Ana",
+				"voice": "woman",
+				"text": "Con mi esposo y mis hijos.",
+				"en": "With my husband and my kids."
+			},
+			{
+				"who": "Daniel",
+				"voice": "man",
+				"text": "Ana, ¿quién canta en la noche?",
+				"en": "Ana, who is it that sings at night?"
+			},
+			{
+				"who": "Ana",
+				"voice": "woman",
+				"text": "¿En la noche? ¿Canta bien?",
+				"en": "At night? Does he sing well?"
+			},
+			{
+				"who": "Daniel",
+				"voice": "man",
+				"text": "No. Canta muy mal.",
+				"en": "No. He sings very badly."
+			},
+			{
+				"who": "Ana",
+				"voice": "woman",
+				"text": "Ya entendí. Es mi esposo.",
+				"en": "I get it. That's my husband."
+			},
+			{
+				"who": "Daniel",
+				"voice": "man",
+				"text": "Perdón, Ana. Canta muy bien.",
+				"en": "I'm sorry, Ana. He sings very well."
+			},
+			{
+				"who": "Ana",
+				"voice": "woman",
+				"text": "No te preocupes. Canta muy mal.",
+				"en": "Don't worry. He sings very badly."
+			}
+		]
+	},
+	{
+		"id": "story-14",
+		"title": "Ahorita voy",
+		"titleEn": "I'll be right there",
+		"after": "s105",
+		"words": [
+			{
+				"text": "partido",
+				"en": "game, match"
+			}
+		],
+		"lines": [
+			{
+				"who": null,
+				"voice": "woman",
+				"text": "Ana está en la cocina.",
+				"en": "Ana is in the kitchen."
+			},
+			{
+				"who": null,
+				"voice": "woman",
+				"text": "Carlos está viendo la tele.",
+				"en": "Carlos is watching TV."
+			},
+			{
+				"who": "Ana",
+				"voice": "woman",
+				"text": "Carlos, ¿me ayudas en la cocina?",
+				"en": "Carlos, can you help me in the kitchen?"
+			},
+			{
+				"who": "Carlos",
+				"voice": "man",
+				"text": "Ahorita voy. Estoy viendo el partido.",
+				"en": "I'll be right there. I'm watching the game."
+			},
+			{
+				"who": "Ana",
+				"voice": "woman",
+				"text": "¿Ahorita, Carlos?",
+				"en": "Right now, Carlos?"
+			},
+			{
+				"who": "Carlos",
+				"voice": "man",
+				"text": "Sí, ahorita. Espérame tantito.",
+				"en": "Yes, right now. Give me a second."
+			},
+			{
+				"who": "Ana",
+				"voice": "woman",
+				"text": "Carlos, ¿qué pasó?",
+				"en": "Carlos, what happened?"
+			},
+			{
+				"who": "Carlos",
+				"voice": "man",
+				"text": "Ya voy, ya voy. No te preocupes.",
+				"en": "I'm coming, I'm coming. Don't worry."
+			},
+			{
+				"who": "Ana",
+				"voice": "woman",
+				"text": "Está bien. Ahorita vengo.",
+				"en": "Okay. I'll be right back."
+			},
+			{
+				"who": "Carlos",
+				"voice": "man",
+				"text": "Ana, ya estoy en la cocina. ¿Dónde estás?",
+				"en": "Ana, I'm in the kitchen now. Where are you?"
+			},
+			{
+				"who": "Ana",
+				"voice": "woman",
+				"text": "Aquí, viendo el partido.",
+				"en": "In here, watching the game."
+			},
+			{
+				"who": "Carlos",
+				"voice": "man",
+				"text": "Tengo mucha hambre. ¿Me ayudas?",
+				"en": "I'm very hungry. Can you help me?"
+			},
+			{
+				"who": "Ana",
+				"voice": "woman",
+				"text": "Ahorita voy. Espérame tantito.",
+				"en": "I'll be right there. Give me a second."
+			}
+		]
+	},
+	{
+		"id": "story-15",
+		"title": "Mi celular",
+		"titleEn": "My phone",
+		"after": "s113",
+		"words": [
+			{
+				"text": "cama",
+				"en": "bed"
+			},
+			{
+				"text": "hablando",
+				"en": "talking"
+			}
+		],
+		"lines": [
+			{
+				"who": null,
+				"voice": "man",
+				"text": "Daniel está platicando con Lupita.",
+				"en": "Daniel is chatting with Lupita."
+			},
+			{
+				"who": "Lupita",
+				"voice": "woman",
+				"text": "Hola, Daniel. ¿Qué haces?",
+				"en": "Hi, Daniel. What are you doing?"
+			},
+			{
+				"who": "Daniel",
+				"voice": "man",
+				"text": "Estoy buscando mi celular.",
+				"en": "I'm looking for my phone."
+			},
+			{
+				"who": "Lupita",
+				"voice": "woman",
+				"text": "¿No está en la cocina?",
+				"en": "Isn't it in the kitchen?"
+			},
+			{
+				"who": "Daniel",
+				"voice": "man",
+				"text": "No, no está en la cocina.",
+				"en": "No, it's not in the kitchen."
+			},
+			{
+				"who": "Lupita",
+				"voice": "woman",
+				"text": "¿Y en tu cama?",
+				"en": "And on your bed?"
+			},
+			{
+				"who": "Daniel",
+				"voice": "man",
+				"text": "No, no está en mi cama.",
+				"en": "No, it's not on my bed."
+			},
+			{
+				"who": "Lupita",
+				"voice": "woman",
+				"text": "¿Ya comiste?",
+				"en": "Have you eaten?"
+			},
+			{
+				"who": "Daniel",
+				"voice": "man",
+				"text": "Todavía no. Estoy buscando mi celular.",
+				"en": "Not yet. I'm looking for my phone."
+			},
+			{
+				"who": "Lupita",
+				"voice": "woman",
+				"text": "Daniel, ¿me oyes?",
+				"en": "Daniel, can you hear me?"
+			},
+			{
+				"who": "Daniel",
+				"voice": "man",
+				"text": "Sí, te oigo. ¿Por qué?",
+				"en": "Yes, I can hear you. Why?"
+			},
+			{
+				"who": "Lupita",
+				"voice": "woman",
+				"text": "Estamos hablando por celular, Daniel.",
+				"en": "We're talking on the phone, Daniel."
+			},
+			{
+				"who": "Daniel",
+				"voice": "man",
+				"text": "¿Hablando por celular?",
+				"en": "Talking on the phone?"
+			},
+			{
+				"who": "Daniel",
+				"voice": "man",
+				"text": "Ya entendí. Aquí está mi celular.",
+				"en": "I get it. Here is my phone."
+			}
+		]
+	},
+	{
+		"id": "story-16",
+		"title": "Te extraño",
+		"titleEn": "I miss you",
+		"after": "s117",
+		"words": [
+			{
+				"text": "puerta",
+				"en": "door"
+			},
+			{
+				"text": "soy",
+				"en": "I am"
+			}
+		],
+		"lines": [
+			{
+				"who": "Ana",
+				"voice": "woman",
+				"text": "Hola, Carlos. ¿Cómo estás?",
+				"en": "Hi, Carlos. How are you?"
+			},
+			{
+				"who": "Carlos",
+				"voice": "man",
+				"text": "Estoy cansado. Te extraño mucho.",
+				"en": "I'm tired. I miss you a lot."
+			},
+			{
+				"who": "Ana",
+				"voice": "woman",
+				"text": "Yo también te extraño.",
+				"en": "I miss you too."
+			},
+			{
+				"who": "Carlos",
+				"voice": "man",
+				"text": "¿Y los niños?",
+				"en": "And the kids?"
+			},
+			{
+				"who": "Ana",
+				"voice": "woman",
+				"text": "Están bien. Daniel ya está dormido.",
+				"en": "They're fine. Daniel is already asleep."
+			},
+			{
+				"who": "Carlos",
+				"voice": "man",
+				"text": "¿Ya comiste?",
+				"en": "Have you eaten?"
+			},
+			{
+				"who": "Ana",
+				"voice": "woman",
+				"text": "Todavía no. ¿Y tú?",
+				"en": "Not yet. And you?"
+			},
+			{
+				"who": "Carlos",
+				"voice": "man",
+				"text": "No, y tengo hambre. ¿Vamos a comer?",
+				"en": "No, and I'm hungry. Shall we eat?"
+			},
+			{
+				"who": "Ana",
+				"voice": "woman",
+				"text": "¿Vamos? Nos vemos mañana, ¿no?",
+				"en": "We? I'm seeing you tomorrow, right?"
+			},
+			{
+				"who": "Carlos",
+				"voice": "man",
+				"text": "Espérame tantito. ¿Oyes la puerta?",
+				"en": "Hold on a second. Can you hear the door?"
+			},
+			{
+				"who": "Ana",
+				"voice": "woman",
+				"text": "¿La puerta? ¿Quién es?",
+				"en": "The door? Who is it?"
+			},
+			{
+				"who": "Carlos",
+				"voice": "man",
+				"text": "Soy yo, Ana. Soy yo.",
+				"en": "It's me, Ana. It's me."
+			},
+			{
+				"who": "Ana",
+				"voice": "woman",
+				"text": "Pásale, Carlos. Estás en tu casa.",
+				"en": "Come in, Carlos. Make yourself at home."
+			}
+		]
+	},
+	{
+		"id": "story-17",
+		"title": "Todavía estoy aprendiendo",
+		"titleEn": "I'm still learning",
+		"after": "s120",
+		"words": [
+			{
+				"text": "señora",
+				"en": "ma'am"
+			},
+			{
+				"text": "usted",
+				"en": "you (polite)"
+			},
+			{
+				"text": "inglés",
+				"en": "English"
+			}
+		],
+		"lines": [
+			{
+				"who": "Daniel",
+				"voice": "man",
+				"text": "Buenos días, señora. ¿Cómo está?",
+				"en": "Good morning, ma'am. How are you?"
+			},
+			{
+				"who": "Lupita",
+				"voice": "woman",
+				"text": "Muy bien, gracias. ¿De dónde eres?",
+				"en": "Very well, thanks. Where are you from?"
+			},
+			{
+				"who": "Daniel",
+				"voice": "man",
+				"text": "Perdón, señora. Más despacio, por favor.",
+				"en": "Sorry, ma'am. Slower, please."
+			},
+			{
+				"who": "Daniel",
+				"voice": "man",
+				"text": "Todavía estoy aprendiendo español.",
+				"en": "I'm still learning Spanish."
+			},
+			{
+				"who": "Lupita",
+				"voice": "woman",
+				"text": "No te preocupes. ¿De dónde eres?",
+				"en": "Don't worry. Where are you from?"
+			},
+			{
+				"who": "Daniel",
+				"voice": "man",
+				"text": "Mi esposa es de aquí. Yo no.",
+				"en": "My wife is from here. I'm not."
+			},
+			{
+				"who": "Lupita",
+				"voice": "woman",
+				"text": "Qué bueno. ¿Quieres un café?",
+				"en": "How nice. Do you want a coffee?"
+			},
+			{
+				"who": "Daniel",
+				"voice": "man",
+				"text": "Sí, gracias. ¿Y usted qué está viendo?",
+				"en": "Yes, thanks. And what are you watching?"
+			},
+			{
+				"who": "Lupita",
+				"voice": "woman",
+				"text": "Yo también estoy aprendiendo.",
+				"en": "I'm learning too."
+			},
+			{
+				"who": "Daniel",
+				"voice": "man",
+				"text": "¿Usted? ¿Español?",
+				"en": "You? Spanish?"
+			},
+			{
+				"who": "Lupita",
+				"voice": "woman",
+				"text": "No, inglés. Con la tele.",
+				"en": "No, English. With the TV."
+			},
+			{
+				"who": "Daniel",
+				"voice": "man",
+				"text": "¿Y cómo se dice café en inglés?",
+				"en": "And how do you say \"café\" in English?"
+			},
+			{
+				"who": "Lupita",
+				"voice": "woman",
+				"text": "Más despacio, por favor.",
+				"en": "Slower, please."
+			},
+			{
+				"who": "Lupita",
+				"voice": "woman",
+				"text": "Todavía estoy aprendiendo.",
+				"en": "I'm still learning."
+			}
+		]
+	}
+]

@@ -154,3 +154,17 @@ test("what is not events is refused whole", async () => {
 	expect((await sync({ last: null, events: [event(1)] }, "text/plain")).status).toBe(415);
 	expect(events.sync(null, []).events).toEqual([]);
 });
+
+test("a part of a file, as the iPhone asks for a sound", async () => {
+	const whole = await Bun.file(import.meta.path).text();
+	const part = (range: string) => ask("/", { headers: { range } });
+	const first = await part("bytes=0-1");
+	expect(first.status).toBe(206);
+	expect(first.headers.get("content-range")).toBe(`bytes 0-1/${whole.length}`);
+	expect(await first.text()).toBe(whole.slice(0, 2));
+	expect(await (await part("bytes=10-")).text()).toBe(whole.slice(10));
+	expect(await (await part(`bytes=10-${whole.length + 5}`)).text()).toBe(whole.slice(10));
+	expect((await part(`bytes=${whole.length}-`)).status).toBe(416);
+	expect((await part("bytes=5-2")).status).toBe(416);
+	expect((await part("lines=1-2")).status).toBe(200);
+});

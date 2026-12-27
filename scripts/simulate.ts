@@ -3,14 +3,15 @@
  *
  *   bun scripts/simulate.ts es-MX [days]
  */
-import type { Course, Sentence } from "../shared/course.ts";
+import type { Course, Sentence, Story } from "../shared/course.ts";
 import { type Learner, simulate } from "../src/learn/simulate.ts";
 
 const [, , id = "", length = "60"] = process.argv;
 const read = (file: string) => Bun.file(`${import.meta.dir}/../content/${id}/${file}`).json();
 const course: Course = await read("course.json");
 const sentences: Sentence[] = await read("sentences.json");
-const path = { ...course, sentences };
+const stories: Story[] = await read("stories.json");
+const path = { ...course, sentences, stories };
 
 const usual = { days: Number(length), memory: 1, talks: 0.6, tracks: 1 };
 const learners: Record<string, Learner> = {

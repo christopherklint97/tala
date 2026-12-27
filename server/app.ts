@@ -27,6 +27,24 @@ const reply = (body: unknown, status = 200) =>
 	Response.json(body, { status, headers: { ...SECURITY, "cache-control": "no-store" } });
 const refuse = (status: number, error: string) => reply({ error }, status);
 
+/** The iPhone plays no sound from a server that can't send a part of a file. */
+function sendFile(file: Bun.BunFile, headers: Record<string, string>, range: string | null) {
+	const [, from, to] = range?.match(/^bytes=(\d{1,12})-(\d{0,12})$/) ?? [];
+	const all = { ...headers, "accept-ranges": "bytes", "content-type": file.type };
+	if (from === undefined) return new Response(file, { headers: all });
+	const start = Number(from);
+	const end = Math.min(to ? Number(to) : file.size, file.size - 1);
+	if (start > end)
+		return new Response(null, {
+			status: 416,
+			headers: { ...headers, "content-range": `bytes */${file.size}` },
+		});
+	return new Response(file.slice(start, end + 1), {
+		status: 206,
+		headers: { ...all, "content-range": `bytes ${start}-${end}/${file.size}` },
+	});
+}
+
 export function createApp({ courses, speech, recordings, events, files }: Parts) {
 	/** The sound in the request, or the answer that refuses it. */
 	async function readSound(request: Request): Promise<ArrayBuffer | Response> {
@@ -54,7 +72,8 @@ export function createApp({ courses, speech, recordings, events, files }: Parts)
 			const cache = path.startsWith("/assets/")
 				? "public, max-age=31536000, immutable"
 				: "no-cache";
-			return new Response(Bun.file(file), { headers: { ...SECURITY, "cache-control": cache } });
+			const headers = { ...SECURITY, "cache-control": cache };
+			return sendFile(Bun.file(file), headers, request.headers.get("range"));
 		}
 
 		if (path === "/api/sync" && method === "POST") {

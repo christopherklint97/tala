@@ -4,7 +4,6 @@ import { cardsOf } from "./learn/block.ts";
 import { dayName, momentOf } from "./learn/day.ts";
 import { GOAL_MINUTES, goalReached, type Say, type Step } from "./learn/next.ts";
 import { type Progress, TALK_MINUTES } from "./learn/progress.ts";
-import type { Way } from "./Practice.tsx";
 import type { Snapshot } from "./store.ts";
 import { Button, Card, Problem, Screen, TextButton, Title } from "./ui.tsx";
 import type { Voice } from "./useVoice.ts";
@@ -15,7 +14,8 @@ type Props = {
 	step: Step;
 	saved: Snapshot;
 	voice: Voice;
-	way: Way;
+	/** Whether the voice starts by itself. */
+	autoplay: boolean;
 	add(event: NewEvent): void;
 	onGo(place: string): void;
 };
@@ -29,6 +29,7 @@ function did(p: Progress): string {
 	const talks = p.talks.filter((talk) => talk.day >= p.today).length;
 	return list([
 		said > 0 && count(said, "sentence") + (p.newToday ? ` (${p.newToday} new)` : ""),
+		p.readsToday > 0 && count(p.readsToday, "story", "stories"),
 		p.tracksToday > 0 && count(p.tracksToday, "track"),
 		talks > 0 && count(talks, "talk"),
 	]);
@@ -39,13 +40,16 @@ function sayCard({ why, review, fresh }: Say): { title: string; line: string } {
 	const again = review.length > 0 && count(review.length, "sentence");
 	switch (why) {
 		case "first":
-			return { title: "Your first sentences", line: "Hear them, then say them out loud." };
+			return {
+				title: "Your first sentences",
+				line: "Hear them, then say them. A whisper is enough.",
+			};
 		case "back":
 			return { title: "Good to see you", line: `Start with ${again} you knew.` };
 		case "own":
 			return {
-				title: "What you wanted to say",
-				line: list([`${count(fresh.length, "sentence")} of your own`, again && `${again} again`]),
+				title: "Your own sentences",
+				line: list([`${fresh.length} you saved`, again && `${again} again`]),
 			};
 		case "due":
 			return {
@@ -62,7 +66,7 @@ function sayCard({ why, review, fresh }: Say): { title: string; line: string } {
 /** A card takes about fifteen seconds. */
 const minutesOf = (say: Say) => Math.max(1, Math.round(cardsOf(say).length / 4));
 
-export function Today({ course, p, step, saved, voice, way, add, onGo }: Props) {
+export function Today({ course, p, step, saved, voice, autoplay, add, onGo }: Props) {
 	const done = did(p);
 	const enough = goalReached(p);
 	const start = enough || done ? "Keep going" : "Start";
@@ -102,12 +106,12 @@ export function Today({ course, p, step, saved, voice, way, add, onGo }: Props) 
 			<div className="mt-auto pt-8">
 				<Card className="py-6">
 					{step.do === "say" && (
-						<NextUp {...sayCard(step)} minutes={minutesOf(step)}>
+						<NextUp {...sayCard(step)} minutes={minutesOf(step)} sound={autoplay}>
 							<Button
 								onClick={() => {
 									onGo("practice");
 									const first = cardsOf(step)[0];
-									if (first?.hear && way !== "silent") voice.say(first.sentence.text);
+									if (first?.hear && autoplay) voice.say(first.sentence.text);
 								}}
 							>
 								{start}
@@ -123,11 +127,29 @@ export function Today({ course, p, step, saved, voice, way, add, onGo }: Props) 
 							<Button onClick={() => onGo(`note/${step.note.id}`)}>{start}</Button>
 						</NextUp>
 					)}
+					{step.do === "read" && (
+						<NextUp
+							title={`A story: ${step.story.titleEn}`}
+							line={
+								step.again
+									? "You have read it. Now try to follow it by ear."
+									: "Read it and hear it at the same time."
+							}
+							minutes={Math.max(1, Math.round(step.story.lines.length / 5))}
+							sound
+						>
+							<Button onClick={() => onGo(`story/${step.story.id}`)}>{start}</Button>
+							<TextButton className="w-full" onClick={() => add({ type: "later", what: "story" })}>
+								Something else instead
+							</TextButton>
+						</NextUp>
+					)}
 					{step.do === "track" && outside && (
 						<NextUp
 							title={`${outside.name}, track ${step.number}`}
 							line={`A free course that explains ${course.language}. Listen there, then come back.`}
 							minutes={outside.minutes}
+							sound
 						>
 							<a
 								href={outside.link}
@@ -177,14 +199,24 @@ export function Today({ course, p, step, saved, voice, way, add, onGo }: Props) 
 	);
 }
 
-type NextProps = { title: string; line: string; minutes: number; children: React.ReactNode };
+type NextProps = {
+	title: string;
+	line: string;
+	minutes: number;
+	/** Something will sound, so this is the moment to find the headphones. */
+	sound?: boolean;
+	children: React.ReactNode;
+};
 
-function NextUp({ title, line, minutes, children }: NextProps) {
+function NextUp({ title, line, minutes, sound, children }: NextProps) {
 	return (
 		<>
 			<h2 className="text-2xl font-bold text-balance">{title}</h2>
 			<p className="mt-1 text-lg text-quiet">{line}</p>
-			<p className="text-lg text-quiet">About {count(minutes, "minute")}</p>
+			<p className="text-lg text-quiet">
+				About {count(minutes, "minute")}
+				{sound && ", with headphones if somebody is near"}
+			</p>
 			<div className="mt-5 space-y-3">{children}</div>
 		</>
 	);

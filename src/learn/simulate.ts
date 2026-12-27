@@ -80,6 +80,12 @@ export function simulate(path: Path, learner: Learner, seed = 7): SimulatedDay[]
 				} else add({ type: "later", what: "track" });
 				continue;
 			}
+			if (step.do === "read") {
+				const seconds = 12 * step.story.lines.length;
+				add({ type: "read", story: step.story.id, seconds }, seconds);
+				steps.push(step.again ? "story again" : "story");
+				continue;
+			}
 			if (step.do === "talk") {
 				if (chance() < learner.talks) {
 					const ready = prepareTalk(path, p, step.topic);

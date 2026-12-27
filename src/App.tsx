@@ -8,7 +8,9 @@ import { nextStep } from "./learn/next.ts";
 import { progress } from "./learn/progress.ts";
 import { Practice, type Way } from "./Practice.tsx";
 import { stopPlaying } from "./playback.ts";
+import { Read } from "./Read.tsx";
 import { SpeechTest } from "./SpeechTest.tsx";
+import { useChoice } from "./settings.ts";
 import type { Snapshot, Store } from "./store.ts";
 import { Talk } from "./Talk.tsx";
 import { Talked } from "./Talked.tsx";
@@ -72,7 +74,17 @@ function Opened({ course, store, saved }: OpenedProps) {
 	const today = useToday();
 	const place = usePlace();
 	const voice = useVoice(course);
-	const [way, setWay] = useState<Way>(course.speechModel ? "mic" : "aloud");
+	// Most of the time there is somebody around, so a whisper is what it begins with.
+	const [talk, setTalk] = useChoice("tala:talk", ["quiet", "loud"], "quiet");
+	const [voiceStarts, setVoiceStarts] = useChoice("tala:voice", ["on", "off"], "on");
+	const autoplay = voiceStarts === "on";
+	/** The phone may refuse the microphone. That is not a choice to remember. */
+	const [mic, setMic] = useState(course.speechModel !== null);
+	const way: Way = talk === "quiet" ? "quiet" : mic ? "mic" : "aloud";
+	function setWay(next: Way) {
+		setTalk(next === "quiet" ? "quiet" : "loud");
+		if (next !== "quiet") setMic(next === "mic");
+	}
 	const p = useMemo(() => progress(course, saved.events, today), [course, saved.events, today]);
 	const step = useMemo(() => nextStep(course, p), [course, p]);
 	const add = (event: NewEvent, day = today) => store.add(course.id, event, day);
@@ -81,7 +93,19 @@ function Opened({ course, store, saved }: OpenedProps) {
 	const all = { course, p, voice, add };
 	switch (page) {
 		case "practice":
-			return <Practice {...all} step={step} way={way} onWay={setWay} onClose={() => finish()} />;
+			return (
+				<Practice
+					{...{ ...all, step, way, autoplay }}
+					onWay={setWay}
+					onAutoplay={(on) => setVoiceStarts(on ? "on" : "off")}
+					onClose={() => finish()}
+				/>
+			);
+		case "story": {
+			const story = course.stories.find((story) => story.id === id);
+			if (story) return <Read key={id} {...{ course, p, story, add }} onClose={() => finish()} />;
+			break;
+		}
 		case "talk":
 			return <Talk {...all} onClose={() => finish()} onTalked={() => finish("talked")} />;
 		case "talked":
@@ -95,6 +119,11 @@ function Opened({ course, store, saved }: OpenedProps) {
 			return <SpeechTest course={course} onClose={() => finish("course")} />;
 	}
 	// Another step is a new screen, also when a tap on this one brought it.
-	const key = step.do === "track" ? `track-${step.number}` : step.do;
-	return <Today {...all} key={key} step={step} saved={saved} way={way} onGo={go} />;
+	const key =
+		step.do === "track"
+			? `track-${step.number}`
+			: step.do === "read"
+				? `story-${step.story.id}`
+				: step.do;
+	return <Today {...{ ...all, step, saved, autoplay }} key={key} onGo={go} />;
 }

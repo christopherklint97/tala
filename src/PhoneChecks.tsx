@@ -3,7 +3,7 @@ import { CHECKS, type CheckId, type CheckResults } from "./checks.ts";
 import type { OpenCourse } from "./course.ts";
 import { MIC_PROBLEMS } from "./Mic.tsx";
 import { MicError, record } from "./microphone.ts";
-import { beeps, playDirect, playFile, sayAloud } from "./playback.ts";
+import { beeps, playDirect, playFile, sayWithPhone } from "./playback.ts";
 import { Button, Card, Problem, TextButton } from "./ui.tsx";
 
 const wait = (ms: number) => new Promise((done) => setTimeout(done, ms));
@@ -164,7 +164,9 @@ function Silent({ course, done }: Check & { course: OpenCourse }) {
 		await playFile(beeps(2));
 	});
 	// The iPhone only lets the voice start straight from a tap, so it has its own button.
-	const voice = useRun(async () => setSpoke(await sayAloud(course, course.test[0]?.text ?? "")));
+	const voice = useRun(async () =>
+		setSpoke(await sayWithPhone(course, course.test[0]?.text ?? "")),
+	);
 	const sounds = SOUNDS.filter((sound) => spoke || sound !== "The voice");
 	function toggle(sound: string) {
 		const next = new Set(heard);

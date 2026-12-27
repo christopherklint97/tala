@@ -117,3 +117,11 @@ test("a day that doesn't exist is passed over", () => {
 	const right = progress(path, log.events, "2027-01-06");
 	expect(progress(path, [...wrong, ...log.events], "2027-01-06")).toEqual(right);
 });
+
+test("a story counts its minutes, and one day however often it is read", () => {
+	const log = makeLog().on("2027-01-04").read("a", "a", "b").on("2027-01-07").read("a");
+	const p = progress(path, log.events, "2027-01-07");
+	expect(p).toMatchObject({ minutesToday: 3, readsToday: 1, lastDay: "2027-01-04" });
+	expect(p.reads.get("a")).toEqual({ days: 2, lastDay: "2027-01-07" });
+	expect(p.reads.get("b")).toEqual({ days: 1, lastDay: "2027-01-04" });
+});
