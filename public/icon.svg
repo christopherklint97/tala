@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+	<title>Tala</title>
+	<rect width="512" height="512" fill="#1d6b55" />
+	<path d="M136 128h240a56 56 0 0 1 56 56v112a56 56 0 0 1-56 56H252l-84 72v-72h-32a56 56 0 0 1-56-56V184a56 56 0 0 1 56-56z" fill="#faf6ee" />
+	<path d="M176 216v48M229 184v112M283 204v72M336 224v32" stroke="#1d6b55" stroke-width="26" stroke-linecap="round" />
+</svg>

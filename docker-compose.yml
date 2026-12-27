@@ -1,0 +1,28 @@
+services:
+  app:
+    # scripts/deploy.sh pulls the CI-built ghcr.io/<owner>/tala:sha-<commit> image and tags it
+    # tala:latest. Nothing is built on the server.
+    image: tala:latest
+    pull_policy: never
+    container_name: tala
+    restart: unless-stopped
+    # This computer only. `tailscale serve` puts it on your own network with HTTPS (see README).
+    ports:
+      - "127.0.0.1:3330:3330"
+    volumes:
+      # Recordings the owner chose to keep. Owned by user 1000, the user inside the image.
+      - ./data:/data
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    # The server uses about 35 MB, and 155 MB more while the speech model is loaded.
+    mem_limit: 300m
+    memswap_limit: 300m
+    cpus: "1.5"
+    pids_limit: 128
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
