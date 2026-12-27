@@ -1,0 +1,9 @@
+.git
+.github
+node_modules
+dist
+vendor
+data
+.env*
+*.md
+**/*.test.ts
