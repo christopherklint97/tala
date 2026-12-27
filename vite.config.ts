@@ -1,9 +1,10 @@
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
+import { keepOffline } from "./scripts/keep-offline.ts";
 
 export default defineConfig({
-	plugins: [react(), tailwindcss()],
+	plugins: [react(), tailwindcss(), keepOffline()],
 	// Files stay files: the page may not load fonts from data: addresses.
 	build: { assetsInlineLimit: 0 },
 	server: {

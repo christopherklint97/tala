@@ -8,8 +8,9 @@
 #
 # Steps: git pull → find ghcr.io/<owner>/<repo>:sha-<HEAD> (CI publishes it only when lint,
 # typecheck, unit tests and the speech smoke test passed) → pull it → tag the running image
-# tala:rollback-deploy-<time> → tag the new one tala:latest → docker compose up -d → wait for
-# /api/health. There is no database, so nothing needs a snapshot.
+# tala:rollback-deploy-<time> → copy the database to data/backups/deploy-<time>.db → tag the new
+# image tala:latest → docker compose up -d → wait for /api/health. A rollback leaves the database
+# as it is; the README says how to put a copy back.
 # One-time: `docker login ghcr.io`.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -33,7 +34,7 @@ while [ $# -gt 0 ]; do
 		rollback=latest-rollback
 		case "${2:-}" in "" | -*) ;; *) rollback=$2; shift ;; esac
 		;;
-	-h | --help) sed -n '2,14p' "$0"; exit 0 ;;
+	-h | --help) sed -n '2,15p' "$0"; exit 0 ;;
 	*) echo "unknown option: $1" >&2; exit 2 ;;
 	esac
 	shift
@@ -114,6 +115,13 @@ if [ -n "$running" ]; then
 	say "rollback tag tala:rollback-deploy-$stamp"
 	docker tag "$running" "tala:rollback-deploy-$stamp"
 	rollback_tags | tail -n +$((KEEP_ROLLBACKS + 1)) | sed 's/^/tala:/' | xargs -r docker image rm -f >/dev/null
+fi
+
+if [ -f data/tala.db ]; then
+	say "copy the database"
+	# With the new image, since the running one may be from before there was a database.
+	docker run --rm --network none --read-only --tmpfs /tmp --cap-drop ALL --memory 300m \
+		-v "$PWD/data:/data" "$remote" bun server/backup.ts "deploy-$stamp" || die "no backup, so nothing was changed"
 fi
 
 docker tag "$remote" "$LOCAL"

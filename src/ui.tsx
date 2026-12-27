@@ -1,9 +1,21 @@
-import type { ComponentProps, ReactNode } from "react";
+import { type ComponentProps, type ReactNode, useEffect, useRef } from "react";
+import { MAX_TEXT } from "../shared/event.ts";
+
+/** The second tap of a double tap lands on what came after the first, and must do nothing. */
+const DOUBLE_TAP = 400;
+let newSince = Number.NEGATIVE_INFINITY;
 
 /** One screen: fills the phone, and leaves room for the notch and the home bar. */
 export function Screen({ children }: { children: ReactNode }) {
 	return (
-		<main className="mx-auto flex min-h-dvh max-w-md flex-col px-5 pt-[max(1.25rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))]">
+		<main
+			onClickCapture={(event) => {
+				if (performance.now() - newSince > DOUBLE_TAP) return;
+				event.stopPropagation();
+				event.preventDefault();
+			}}
+			className="mx-auto flex min-h-dvh max-w-md flex-col px-[min(1.25rem,6vw)] pt-[max(1.25rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))]"
+		>
 			{children}
 		</main>
 	);
@@ -32,7 +44,7 @@ export function TextButton(props: ComponentProps<"button">) {
 		<button
 			type="button"
 			{...props}
-			className={`min-h-11 font-semibold text-accent disabled:opacity-50 ${props.className ?? ""}`}
+			className={`min-h-11 min-w-11 font-semibold text-accent disabled:opacity-50 ${props.className ?? ""}`}
 		/>
 	);
 }
@@ -63,7 +75,9 @@ export function PlayButton({ label, caption, onClick }: PlayProps) {
 
 export function Card({ children, className = "" }: { children: ReactNode; className?: string }) {
 	return (
-		<div className={`rounded-3xl border border-line bg-card px-5 py-4 ${className}`}>
+		<div
+			className={`rounded-3xl border border-line bg-card px-[min(1.25rem,6vw)] py-4 ${className}`}
+		>
 			{children}
 		</div>
 	);
@@ -74,5 +88,47 @@ export function Problem({ children }: { children: ReactNode }) {
 		<p role="alert" className="font-medium text-problem">
 			{children}
 		</p>
+	);
+}
+
+/** The heading of what is new on the screen: a screen reader starts here. */
+export function Title({ className = "", ...rest }: ComponentProps<"h1">) {
+	const title = useRef<HTMLHeadingElement>(null);
+	useEffect(() => {
+		newSince = performance.now();
+		window.scrollTo(0, 0);
+		title.current?.focus({ preventScroll: true });
+	}, []);
+	return (
+		<h1
+			ref={title}
+			tabIndex={-1}
+			{...rest}
+			className={`text-balance outline-none! ${className || "text-3xl font-bold"}`}
+		/>
+	);
+}
+
+/** A sentence in the language that is learned. */
+export const foreign = "font-serif font-semibold text-foreign";
+
+type TextAreaProps = { label: string; lang?: string; value: string; onText(text: string): void };
+
+export function TextArea({ label, lang, value, onText }: TextAreaProps) {
+	return (
+		<label className="block font-semibold">
+			{label}
+			<textarea
+				lang={lang}
+				value={value}
+				maxLength={MAX_TEXT}
+				rows={2}
+				// Without spell checking the words of the other language get no red lines.
+				spellCheck={!lang}
+				autoCorrect={lang ? "off" : undefined}
+				onChange={(event) => onText(event.target.value)}
+				className="mt-2 block field-sizing-content min-h-20 w-full rounded-2xl border-2 border-line bg-card px-4 py-3 text-lg font-normal"
+			/>
+		</label>
 	);
 }

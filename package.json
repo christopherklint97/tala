@@ -12,11 +12,14 @@
 		"speech": "scripts/fetch-speech.sh vendor/speech",
 		"lint": "biome check --error-on-warnings .",
 		"typecheck": "tsc --noEmit",
-		"test": "bun test src server shared"
+		"test": "bun test src server shared",
+		"check:content": "bun scripts/check-course.ts"
 	},
 	"dependencies": {
+		"idb": "8.0.4",
 		"react": "19.3.1",
-		"react-dom": "19.3.1"
+		"react-dom": "19.3.1",
+		"ts-fsrs": "6.0.1"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "2.6.12",

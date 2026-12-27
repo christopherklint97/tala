@@ -1,0 +1,322 @@
+[
+	{
+		"id": "t001",
+		"topic": "how-are-you",
+		"en": "How are the kids?",
+		"text": "¿Cómo están los niños?",
+		"accept": [],
+		"sounds": []
+	},
+	{
+		"id": "t002",
+		"topic": "how-are-you",
+		"en": "My dad is very tired.",
+		"text": "Mi papá está muy cansado.",
+		"accept": [],
+		"sounds": []
+	},
+	{
+		"id": "t003",
+		"topic": "right-now",
+		"en": "Do you want to eat?",
+		"text": "¿Quieres comer?",
+		"accept": ["¿Quieres comer algo?"],
+		"sounds": []
+	},
+	{
+		"id": "t004",
+		"topic": "right-now",
+		"en": "Can I have more coffee?",
+		"text": "¿Me das más café?",
+		"accept": [],
+		"sounds": []
+	},
+	{
+		"id": "t005",
+		"topic": "right-now",
+		"en": "Where is my mom?",
+		"text": "¿Dónde está mi mamá?",
+		"accept": [],
+		"sounds": []
+	},
+	{
+		"id": "t006",
+		"topic": "right-now",
+		"en": "Your phone is in the kitchen.",
+		"text": "Tu celular está en la cocina.",
+		"accept": [],
+		"sounds": []
+	},
+	{
+		"id": "t007",
+		"topic": "who-is-who",
+		"en": "What's your daughter's name?",
+		"text": "¿Cómo se llama tu hija?",
+		"accept": [],
+		"sounds": []
+	},
+	{
+		"id": "t008",
+		"topic": "who-is-who",
+		"en": "My sister has three kids.",
+		"text": "Mi hermana tiene tres hijos.",
+		"accept": [],
+		"sounds": []
+	},
+	{
+		"id": "t009",
+		"topic": "right-now",
+		"en": "My wife is chatting with my mom.",
+		"text": "Mi esposa está platicando con mi mamá.",
+		"accept": [],
+		"sounds": []
+	},
+	{
+		"id": "t010",
+		"topic": "right-now",
+		"en": "What are you watching?",
+		"text": "¿Qué estás viendo?",
+		"accept": [],
+		"sounds": []
+	},
+	{
+		"id": "t011",
+		"topic": "right-now",
+		"en": "I'm watching TV.",
+		"text": "Estoy viendo la tele.",
+		"accept": ["Estoy viendo la televisión."],
+		"sounds": []
+	},
+	{
+		"id": "t012",
+		"topic": "how-are-you",
+		"en": "I'm not hungry, thanks.",
+		"text": "No tengo hambre, gracias.",
+		"accept": [],
+		"sounds": []
+	},
+	{
+		"id": "t013",
+		"topic": "right-now",
+		"en": "Wait for me, I'm coming.",
+		"text": "Espérame, ya voy.",
+		"accept": ["Espérame, ahí voy."],
+		"sounds": []
+	},
+	{
+		"id": "t014",
+		"topic": "right-now",
+		"en": "Who are you chatting with?",
+		"text": "¿Con quién estás platicando?",
+		"accept": [],
+		"sounds": []
+	},
+	{
+		"id": "t015",
+		"topic": "how-are-you",
+		"en": "I'm still hungry.",
+		"text": "Todavía tengo hambre.",
+		"accept": [],
+		"sounds": []
+	},
+	{
+		"id": "t016",
+		"topic": "who-is-who",
+		"en": "I don't know who it is.",
+		"text": "No sé quién es.",
+		"accept": [],
+		"sounds": []
+	},
+	{
+		"id": "t017",
+		"topic": "right-now",
+		"en": "I don't know where my phone is.",
+		"text": "No sé dónde está mi celular.",
+		"accept": [],
+		"sounds": []
+	},
+	{
+		"id": "t018",
+		"topic": "who-is-who",
+		"en": "It's my dad's phone.",
+		"text": "Es el celular de mi papá.",
+		"accept": [],
+		"sounds": []
+	},
+	{
+		"id": "t019",
+		"topic": "who-is-who",
+		"en": "Where are your brothers? (Or brothers and sisters.)",
+		"text": "¿Dónde están tus hermanos?",
+		"accept": [],
+		"sounds": []
+	},
+	{
+		"id": "t020",
+		"topic": "who-is-who",
+		"en": "I live with my parents.",
+		"text": "Vivo con mis papás.",
+		"accept": [],
+		"sounds": []
+	},
+	{
+		"id": "t021",
+		"topic": "who-is-who",
+		"en": "Do you have brothers or sisters?",
+		"text": "¿Tienes hermanos?",
+		"accept": [],
+		"sounds": []
+	},
+	{
+		"id": "t022",
+		"topic": "who-is-who",
+		"en": "I don't have kids.",
+		"text": "No tengo hijos.",
+		"accept": [],
+		"sounds": []
+	},
+	{
+		"id": "t023",
+		"topic": "right-now",
+		"en": "I'm working right now.",
+		"text": "Ahorita estoy trabajando.",
+		"accept": [],
+		"sounds": []
+	},
+	{
+		"id": "t024",
+		"topic": "how-are-you",
+		"en": "I'm sleepy too.",
+		"text": "Yo también tengo sueño.",
+		"accept": [],
+		"sounds": []
+	},
+	{
+		"id": "t025",
+		"topic": "how-are-you",
+		"en": "I love you too. (To family.)",
+		"text": "Yo también te quiero.",
+		"accept": ["También te quiero."],
+		"sounds": []
+	},
+	{
+		"id": "t026",
+		"topic": "right-now",
+		"en": "Do you want a little more?",
+		"text": "¿Quieres un poquito más?",
+		"accept": ["¿Quieres un poco más?"],
+		"sounds": []
+	},
+	{
+		"id": "t027",
+		"topic": "right-now",
+		"en": "What are we going to eat?",
+		"text": "¿Qué vamos a comer?",
+		"accept": [],
+		"sounds": []
+	},
+	{
+		"id": "t028",
+		"topic": "right-now",
+		"en": "We're in the kitchen.",
+		"text": "Estamos en la cocina.",
+		"accept": [],
+		"sounds": []
+	},
+	{
+		"id": "t029",
+		"topic": "who-is-who",
+		"en": "How many kids do you have?",
+		"text": "¿Cuántos hijos tienes?",
+		"accept": [],
+		"sounds": []
+	},
+	{
+		"id": "t030",
+		"topic": "who-is-who",
+		"en": "How old is your daughter?",
+		"text": "¿Cuántos años tiene tu hija?",
+		"accept": [],
+		"sounds": []
+	},
+	{
+		"id": "t031",
+		"topic": "right-now",
+		"en": "My husband is asleep.",
+		"text": "Mi esposo está dormido.",
+		"accept": [],
+		"sounds": []
+	},
+	{
+		"id": "t032",
+		"topic": "right-now",
+		"en": "He is with my mom. (Or she.)",
+		"text": "Está con mi mamá.",
+		"accept": [],
+		"sounds": []
+	},
+	{
+		"id": "t033",
+		"topic": "right-now",
+		"en": "Are you at home?",
+		"text": "¿Estás en tu casa?",
+		"accept": ["¿Estás en casa?"],
+		"sounds": []
+	},
+	{
+		"id": "t034",
+		"topic": "who-is-who",
+		"en": "He is my sister's husband.",
+		"text": "Es el esposo de mi hermana.",
+		"accept": ["Él es el esposo de mi hermana."],
+		"sounds": []
+	},
+	{
+		"id": "t035",
+		"topic": "right-now",
+		"en": "Here is your phone.",
+		"text": "Aquí está tu celular.",
+		"accept": [],
+		"sounds": []
+	},
+	{
+		"id": "t036",
+		"topic": "right-now",
+		"en": "He is still asleep.",
+		"text": "Todavía está dormido.",
+		"accept": ["Todavía está durmiendo."],
+		"sounds": []
+	},
+	{
+		"id": "t037",
+		"topic": "rescue",
+		"en": "What is this called?",
+		"text": "¿Cómo se llama esto?",
+		"accept": [],
+		"sounds": []
+	},
+	{
+		"id": "t038",
+		"topic": "how-are-you",
+		"en": "I love you, Mom.",
+		"text": "Te quiero, mamá.",
+		"accept": [],
+		"sounds": []
+	},
+	{
+		"id": "t039",
+		"topic": "how-are-you",
+		"en": "I'm very well, thanks.",
+		"text": "Estoy muy bien, gracias.",
+		"accept": [],
+		"sounds": []
+	},
+	{
+		"id": "t040",
+		"topic": "how-are-you",
+		"en": "Is your mom okay?",
+		"text": "¿Tu mamá está bien?",
+		"accept": ["¿Está bien tu mamá?"],
+		"sounds": []
+	}
+]

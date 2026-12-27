@@ -1,124 +1,86 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { CHECKS, type CheckId } from "./checks.ts";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import type { NewEvent } from "../shared/event.ts";
+import { CoursePage } from "./CoursePage.tsx";
 import type { OpenCourse } from "./course.ts";
-import { KeepRecordings } from "./KeepRecordings.tsx";
-import { PhoneChecks } from "./PhoneChecks.tsx";
-import { Results } from "./Results.tsx";
-import { SayIt } from "./SayIt.tsx";
-import { load, save } from "./saved.ts";
-import { type Answer, score } from "./score.ts";
-import { Button, Screen, TextButton } from "./ui.tsx";
-import { type Takes, useKeeping } from "./useKeeping.ts";
+import { dayOf } from "./learn/day.ts";
+import { nextStep } from "./learn/next.ts";
+import { progress } from "./learn/progress.ts";
+import { Practice, type Way } from "./Practice.tsx";
+import { stopPlaying } from "./playback.ts";
+import { SpeechTest } from "./SpeechTest.tsx";
+import type { Store } from "./store.ts";
+import { Talk } from "./Talk.tsx";
+import { Talked } from "./Talked.tsx";
+import { Today } from "./Today.tsx";
+import { useVoice } from "./useVoice.ts";
+import { Write } from "./Write.tsx";
 
-type Place = "start" | "test" | "checks";
-
-const sentences = (course: OpenCourse) => course.test.map(({ text }) => text);
-
-export function App({ course }: { course: OpenCourse }) {
-	const total = course.test.length;
-	const [saved, setSaved] = useState(() => load(course.id, sentences(course)));
-	const [takes, setTakes] = useState<Takes>(new Map());
-	const [place, setPlace] = useState<Place>("start");
-	const top = useRef<HTMLDivElement>(null);
-
-	useEffect(() => save(course.id, sentences(course), saved), [course, saved]);
-	const setKeep = useCallback((keep: boolean) => setSaved((s) => ({ ...s, keep })), []);
-	const keeping = useKeeping(course.id, takes, saved.keep, setKeep);
-
-	const { answers, checks } = saved;
-	const index = answers.indexOf(null);
-	const finished = index === -1;
-	const result = useMemo(() => score(answers, course.test, course), [answers, course]);
-	const sentence = course.test[index];
-
-	// A new screen starts at its top, for the eyes and for a screen reader.
-	const screen = `${place}-${index}`;
+/** Today's date, also when the app stays open over midnight or wakes up the next morning. */
+function useToday() {
+	const [today, setToday] = useState(() => dayOf(new Date()));
 	useEffect(() => {
-		if (!screen) return;
-		window.scrollTo(0, 0);
-		top.current?.focus({ preventScroll: true });
-	}, [screen]);
+		const look = () => setToday(dayOf(new Date()));
+		const timer = setInterval(look, 20_000);
+		document.addEventListener("visibilitychange", look);
+		return () => {
+			clearInterval(timer);
+			document.removeEventListener("visibilitychange", look);
+		};
+	}, []);
+	return today;
+}
 
-	function answer(value: Answer | "skipped", samples?: Int16Array) {
-		setSaved((s) => ({ ...s, answers: s.answers.with(index, value) }));
-		if (value === "skipped" || !samples) return;
-		setTakes((old) => new Map(old).set(index + 1, { said: value.said, samples }));
-	}
-	function restart() {
-		setSaved((s) => ({ ...s, answers: Array(total).fill(null) }));
-		setTakes(new Map());
-		setPlace("start");
-	}
-	function check(id: CheckId, found: string | undefined) {
-		setSaved((s) => ({ ...s, checks: { ...s.checks, [id]: found } }));
-	}
+const placeNow = () => location.hash.slice(1);
 
-	return (
-		<Screen>
-			<div ref={top} tabIndex={-1} className="flex flex-1 flex-col outline-none!">
-				{place === "checks" ? (
-					<PhoneChecks
-						course={course}
-						results={checks}
-						onResult={check}
-						onClose={() => setPlace("start")}
-					/>
-				) : finished ? (
-					<Results
-						{...{ course, total, score: result, checks, takes, keeping }}
-						onChecks={() => setPlace("checks")}
-						onRestart={restart}
-					/>
-				) : place === "test" && sentence ? (
-					<>
-						<div className="flex items-center justify-between">
-							<TextButton onClick={() => setPlace("start")}>Stop</TextButton>
-							<p className="text-quiet">
-								{index + 1} of {total}
-							</p>
-						</div>
-						<SayIt
-							key={index}
-							course={course}
-							sentence={sentence}
-							onAnswer={answer}
-							onSkip={() => answer("skipped")}
-						/>
-					</>
-				) : (
-					<>
-						<p className="font-semibold text-quiet">Tala, {course.name}</p>
-						<h1 className="mt-2 font-serif text-4xl font-semibold">Can it hear you?</h1>
-						<p className="mt-4 text-lg">
-							Say {total} short sentences. After each one you see what the machine heard, and you
-							decide if you said it well.
-						</p>
-						<p className="mt-3 text-quiet">
-							This shows if speech recognition is useful for your voice. It doesn’t measure your
-							pronunciation: nobody who grew up with the language is listening, and you mark
-							yourself.
-						</p>
-						<p className="mt-3 mb-6 text-quiet">
-							Your voice goes to your own home server and becomes text there.{" "}
-							{saved.keep
-								? "The recordings stay there until you delete them."
-								: "Then it is thrown away. This page remembers your recordings only until you close it."}{" "}
-							It never goes anywhere else.
-						</p>
-						<KeepRecordings keeping={keeping} />
-						<div className="mt-auto space-y-3 pt-6">
-							<Button onClick={() => setPlace("test")}>
-								{index === 0 ? "Start" : `Go on with sentence ${index + 1}`}
-							</Button>
-							<Button look="other" onClick={() => setPlace("checks")}>
-								Four questions about this phone
-								{Object.values(checks).some(Boolean) &&
-									`, ${Object.values(checks).filter(Boolean).length} of ${CHECKS.length} done`}
-							</Button>
-						</div>
-					</>
-				)}
-			</div>
-		</Screen>
-	);
+/** The place is in the address, so the phone's own way back works. */
+function usePlace() {
+	const [place, setPlace] = useState(placeNow);
+	useEffect(() => {
+		const moved = () => {
+			// A new sentence starts to sound on the tap that leads here.
+			if (placeNow() !== "practice") stopPlaying();
+			setPlace(placeNow());
+		};
+		window.addEventListener("hashchange", moved);
+		return () => window.removeEventListener("hashchange", moved);
+	}, []);
+	return place;
+}
+const go = (place: string) => {
+	location.hash = place;
+};
+/** When something is finished, the way back doesn't lead into it again. */
+const finish = (place = "") => location.replace(`#${place}`);
+
+export function App({ course, store }: { course: OpenCourse; store: Store }) {
+	const saved = useSyncExternalStore(store.subscribe, store.get);
+	const today = useToday();
+	const place = usePlace();
+	const voice = useVoice(course);
+	const [way, setWay] = useState<Way>(course.speechModel ? "mic" : "aloud");
+	const p = useMemo(() => progress(course, saved.events, today), [course, saved.events, today]);
+	const step = useMemo(() => nextStep(course, p), [course, p]);
+	const add = (event: NewEvent, day = today) => store.add(event, day);
+
+	if (!saved.ready) return null;
+	const [page, id = ""] = place.split("/");
+	const all = { course, p, voice, add };
+	switch (page) {
+		case "practice":
+			return <Practice {...all} step={step} way={way} onWay={setWay} onClose={() => finish()} />;
+		case "talk":
+			return <Talk {...all} onClose={() => finish()} onTalked={() => finish("talked")} />;
+		case "talked":
+			return <Talked {...all} onClose={() => finish()} />;
+		case "note":
+		case "write":
+			return <Write {...all} id={id} onClose={() => finish(page === "write" ? "course" : "")} />;
+		case "course":
+			return <CoursePage {...all} saved={saved} onGo={go} onClose={() => finish()} />;
+		case "speech-test":
+			return <SpeechTest course={course} onClose={() => finish("course")} />;
+	}
+	// Another step is a new screen, also when a tap on this one brought it.
+	const key = step.do === "track" ? `track-${step.number}` : step.do;
+	return <Today {...all} key={key} step={step} saved={saved} way={way} onGo={go} />;
 }
