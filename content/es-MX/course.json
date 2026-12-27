@@ -1,7 +1,22 @@
 {
 	"id": "es-MX",
 	"name": "Mexican Spanish",
+	"language": "Spanish",
 	"voices": ["es-MX", "es-US", "es-419", "es"],
 	"speechModel": "tiny-streaming-es",
-	"sameLetters": { "á": "a", "é": "e", "í": "i", "ó": "o", "ú": "u", "ü": "u" }
+	"sameLetters": { "á": "a", "é": "e", "í": "i", "ó": "o", "ú": "u", "ü": "u" },
+	"topics": [
+		{ "id": "how-are-you", "name": "How are you" },
+		{ "id": "who-is-who", "name": "Who is who" },
+		{ "id": "right-now", "name": "What we are doing now" },
+		{ "id": "rescue", "name": "When you get stuck", "rescue": true }
+	],
+	"outsideCourse": {
+		"name": "Language Transfer",
+		"link": "https://www.languagetransfer.org/complete-spanish",
+		"tracks": 90,
+		"minutes": 10
+	},
+	"about": "A computer drafted these sentences. Each one was then checked against how people in Mexico speak in films and interviews. No native speaker has approved them. If someone tells you another way to say it, trust them.",
+	"licence": "CC BY-SA 4.0"
 }

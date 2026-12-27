@@ -1,9 +1,9 @@
 import { type ReactNode, useState } from "react";
 import { CHECKS, type CheckId, type CheckResults } from "./checks.ts";
 import type { OpenCourse } from "./course.ts";
+import { MIC_PROBLEMS } from "./Mic.tsx";
 import { MicError, record } from "./microphone.ts";
 import { beeps, playDirect, playFile, sayAloud } from "./playback.ts";
-import { MIC_PROBLEMS } from "./SayIt.tsx";
 import { Button, Card, Problem, TextButton } from "./ui.tsx";
 
 const wait = (ms: number) => new Promise((done) => setTimeout(done, ms));
@@ -42,7 +42,7 @@ export function PhoneChecks({ course, results, onResult, onClose }: Props) {
 	};
 	return (
 		<>
-			<TextButton className="self-start" onClick={onClose}>
+			<TextButton className="self-start text-left" onClick={onClose}>
 				Back
 			</TextButton>
 			<h1 className="mt-3 font-serif text-3xl font-semibold">Four questions about this phone</h1>

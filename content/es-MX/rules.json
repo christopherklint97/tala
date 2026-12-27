@@ -1,0 +1,129 @@
+{
+	"about": "What check.ts needs to know about this language. All searches ignore capitals.",
+	"maxWords": 7,
+	"letters": "a-záéíóúüñ",
+	"punctuation": " .,;:!?¡¿",
+	"opening": "¡¿",
+	"names": ["daniel", "ana", "sofía", "carlos", "lupita"],
+	"families": [
+		["estoy", "estás", "está", "están", "estamos"],
+		["tengo", "tienes", "tiene"],
+		["hija", "hijos"],
+		["hermano", "hermana", "hermanos"],
+		["ayudo", "ayudas"],
+		["comiste", "comí", "comer"],
+		["quiero", "quieres"],
+		["vivo", "vives"],
+		["entiendo", "entendí"],
+		["oyes", "oigo"],
+		["mucho", "mucha"],
+		["bueno", "buenos", "buenas"],
+		["eres", "es", "son"],
+		["voy", "vamos"],
+		["un", "una"],
+		["mi", "mis"],
+		["tu", "tus"],
+		["llamas", "llamo", "llama"],
+		["papá", "papás"],
+		["esposo", "esposa"],
+		["el", "la", "los"]
+	],
+	"notReused": {
+		"haces": "Part of a set phrase.",
+		"días": "Part of a set phrase.",
+		"nada": "Part of a set phrase.",
+		"todo": "Part of a set phrase.",
+		"o": "Part of a set phrase.",
+		"menos": "Part of a set phrase.",
+		"pasó": "Part of a set phrase.",
+		"claro": "Part of a set phrase.",
+		"que": "Part of a set phrase.",
+		"provecho": "Part of a set phrase.",
+		"permiso": "Part of a set phrase.",
+		"cansado": "Comes back in a test sentence.",
+		"das": "Comes back in a test sentence.",
+		"viendo": "Comes back in a test sentence.",
+		"tele": "Comes back in a test sentence.",
+		"platicando": "Comes back in a test sentence.",
+		"dormido": "Comes back in a test sentence.",
+		"mañana": "Should come back in the next part of the course, with plans.",
+		"jugando": "Should come back in the next part of the course.",
+		"vengo": "Taught near the end. Should come back in the next part of the course.",
+		"buscando": "Taught near the end. Should come back in the next part of the course.",
+		"extraño": "Taught near the end. Should come back in the next part of the course."
+	},
+	"banned": [
+		{
+			"find": "\\b(vosotros|vosotras|os|vuestr[oa]s?)\\b",
+			"why": "Spain only. Mexico says ustedes."
+		},
+		{
+			"find": "(áis|éis)\\b",
+			"why": "Spain only verb ending."
+		},
+		{
+			"find": "\\b(sois|venid|sentaos|comed|esperad)\\b",
+			"why": "Spain only verb form."
+		},
+		{
+			"find": "\\b(móvil|ordenador|zumo|patatas?|gafas|coger|cojo|coges|guay|chaval|melocotón)\\b",
+			"why": "Spain word, or it means something else in Mexico."
+		},
+		{
+			"find": "\\becho de menos\\b",
+			"why": "Mexico says te extraño."
+		},
+		{
+			"find": "\\bya (has|ha|he|han|hemos) \\S+(ado|ido)\\b",
+			"why": "For something just finished Mexico mostly uses the simple past: ya comí."
+		},
+		{
+			"find": "\\b(vos|tenés|querés|sos)\\b",
+			"why": "Not Mexican."
+		},
+		{
+			"find": "\\bde el\\b",
+			"why": "Must be del."
+		},
+		{
+			"find": "\\ba el\\b",
+			"why": "Must be al."
+		},
+		{
+			"find": "^[^¿]*\\?",
+			"why": "A question needs ¿ before ?."
+		},
+		{
+			"find": "^[^¡]*!",
+			"why": "An exclamation needs ¡ before !."
+		},
+		{
+			"find": "¿[^?]*$",
+			"why": "¿ without ?."
+		},
+		{
+			"find": "¡[^!]*$",
+			"why": "¡ without !."
+		},
+		{
+			"find": "¿([^?]*, )?(con |de )?(que|como|donde|quien|quienes|cuantos|cuantas|cuando)\\b",
+			"why": "A question word needs its accent."
+		},
+		{
+			"find": "\\b(mama|papa|esta bien|estas|estan|tambien|aqui|perdon|adios|dias|asi|todavia|ahi|cafe|espanol|manana|sueno|ninos|anos)\\b",
+			"why": "Accent or ñ missing."
+		},
+		{
+			"find": "\\bno se\\b(?! (dice|llama|preocupe))",
+			"why": "I don't know is no sé."
+		},
+		{
+			"find": "\\b(tu|el) (tambien|también|tienes|eres|es|está)\\b",
+			"why": "You and he are tú and él."
+		},
+		{
+			"find": "\\b(tú|él|mí) (mamá|papá|hermano|hermana|hijo|hija|casa|celular)\\b",
+			"why": "Your, the and my have no accent."
+		}
+	]
+}

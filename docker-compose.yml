@@ -10,7 +10,7 @@ services:
     ports:
       - "127.0.0.1:3330:3330"
     volumes:
-      # Recordings the owner chose to keep. Owned by user 1000, the user inside the image.
+      # The database, its backups, and recordings the owner chose to keep. Owned by user 1000, the user inside the image.
       - ./data:/data
     read_only: true
     tmpfs: [/tmp]

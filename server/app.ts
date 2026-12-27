@@ -1,5 +1,7 @@
 import { decodeWav, MAX_WAV_BYTES } from "../shared/wav.ts";
 import type { InstalledCourse } from "./courses.ts";
+import type { EventStore } from "./database.ts";
+import { readSync } from "./events.ts";
 import type { createRecordings } from "./recordings.ts";
 import { type Speech, SpeechError } from "./speech.ts";
 
@@ -7,6 +9,7 @@ type Parts = {
 	courses: Map<string, InstalledCourse>;
 	speech: Pick<Speech, "hear">;
 	recordings: ReturnType<typeof createRecordings>;
+	events: Pick<EventStore, "sync">;
 	/** The built page: path to file. */
 	files: Map<string, string>;
 };
@@ -24,7 +27,7 @@ const reply = (body: unknown, status = 200) =>
 	Response.json(body, { status, headers: { ...SECURITY, "cache-control": "no-store" } });
 const refuse = (status: number, error: string) => reply({ error }, status);
 
-export function createApp({ courses, speech, recordings, files }: Parts) {
+export function createApp({ courses, speech, recordings, events, files }: Parts) {
 	/** The sound in the request, or the answer that refuses it. */
 	async function readSound(request: Request): Promise<ArrayBuffer | Response> {
 		// Another website can't send this type without asking first, and nothing here says yes.
@@ -52,6 +55,14 @@ export function createApp({ courses, speech, recordings, files }: Parts) {
 				? "public, max-age=31536000, immutable"
 				: "no-cache";
 			return new Response(Bun.file(file), { headers: { ...SECURITY, "cache-control": cache } });
+		}
+
+		if (path === "/api/sync" && method === "POST") {
+			// As with sound: no other website can send this type.
+			if (request.headers.get("content-type") !== "application/json")
+				return refuse(415, "not-json");
+			const wanted = readSync(await request.json().catch(() => null));
+			return wanted ? reply(events.sync(wanted.last, wanted.events)) : refuse(400, "not-events");
 		}
 
 		const course = courses.get(searchParams.get("course") ?? "");

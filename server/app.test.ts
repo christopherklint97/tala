@@ -4,6 +4,7 @@ import { tmpdir } from "node:os";
 import { encodeWav, MAX_WAV_BYTES } from "../shared/wav.ts";
 import { createApp } from "./app.ts";
 import { loadCourses } from "./courses.ts";
+import { type EventStore, openDatabase } from "./database.ts";
 import { createRecordings } from "./recordings.ts";
 import { SpeechError } from "./speech.ts";
 
@@ -12,18 +13,24 @@ const id = [...courses.keys()][0] as string;
 const sound = encodeWav(new Int16Array(1600));
 
 let dir: string;
+let events: EventStore;
 let hear: (model: string, samples: Int16Array) => Promise<string>;
 beforeEach(async () => {
 	dir = await mkdtemp(`${tmpdir()}/tala-`);
+	events = openDatabase(":memory:");
 	hear = async (model, samples) => `${model} ${samples.length}`;
 });
-afterEach(() => rm(dir, { recursive: true }));
+afterEach(() => {
+	events.close();
+	return rm(dir, { recursive: true });
+});
 
 function ask(path: string, { headers, ...init }: RequestInit = {}) {
 	const app = createApp({
 		courses,
 		speech: { hear: (model, samples) => hear(model, samples) },
 		recordings: createRecordings(dir),
+		events,
 		files: new Map([["/index.html", import.meta.path]]),
 	});
 	const all = { "tailscale-user-login": "someone", "content-type": "audio/wav", ...headers };
@@ -90,4 +97,60 @@ test("recordings are kept, replaced and deleted", async () => {
 	const gone = await ask(`/api/recordings?course=${id}`, { method: "DELETE" });
 	expect(await gone.json()).toEqual({ count: 0 });
 	expect(await readdir(dir)).toEqual([]);
+});
+
+const event = (number: number, more = {}) => ({
+	id: `e${number}`,
+	course: id,
+	at: 1_800_000_000_000 + number,
+	day: "2027-01-15",
+	type: "track",
+	number,
+	done: true,
+	...more,
+});
+const sync = (body: unknown, type = "application/json") =>
+	ask("/api/sync", {
+		method: "POST",
+		body: JSON.stringify(body),
+		headers: { "content-type": type },
+	});
+
+test("events go in once, and come back out for another phone", async () => {
+	const first = await sync({ last: null, events: [event(1), event(2)] });
+	const last = { seq: 2, id: "e2" };
+	expect(await first.json()).toEqual({ events: [event(1), event(2)], last, more: false });
+	const again = await sync({ last, events: [event(2), event(3)] });
+	expect((await again.json()).events).toEqual([event(3)]);
+	const other = await sync({ last: null, events: [] });
+	expect((await other.json()).events).toHaveLength(3);
+});
+
+test("an event from a newer app is kept as it is", async () => {
+	const strange = event(1, { type: "dance", course: "yy-YY", steps: [1, 2] });
+	await sync({ last: null, events: [strange] });
+	expect((await (await sync({ last: null, events: [] })).json()).events).toEqual([strange]);
+});
+
+test("a day that doesn't exist is taken in, so that it can't hold up the others", async () => {
+	const answer = await sync({ last: null, events: [event(1, { day: "9999-99-99" }), event(2)] });
+	expect((await answer.json()).events).toHaveLength(2);
+});
+
+test("what is not events is refused whole", async () => {
+	for (const wrong of [
+		null,
+		{ last: 3, events: [] },
+		{ last: { seq: -1, id: "e1" }, events: [] },
+		{ events: [] },
+		{ last: null },
+		{ last: null, events: [event(1), event(2, { id: "" })] },
+		{ last: null, events: [event(1, { day: "yesterday" })] },
+		{ last: null, events: [event(1, { at: "now" })] },
+		{ last: null, events: [event(1, { en: "x".repeat(5000) })] },
+		{ last: null, events: Array.from({ length: 501 }, (_, i) => event(i)) },
+	])
+		expect((await sync(wrong)).status).toBe(400);
+	expect((await sync({ last: null, events: [event(1)] }, "text/plain")).status).toBe(415);
+	expect(events.sync(null, []).events).toEqual([]);
 });

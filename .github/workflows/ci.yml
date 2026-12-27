@@ -72,6 +72,8 @@ jobs:
       - if: steps.plan.outputs.code == 'true'
         run: bun run typecheck
       - if: steps.plan.outputs.code == 'true'
+        run: bun run check:content
+      - if: steps.plan.outputs.code == 'true'
         run: bun run test
       - if: steps.plan.outputs.code == 'true'
         run: bun run build

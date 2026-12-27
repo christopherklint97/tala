@@ -4,6 +4,7 @@ node_modules
 dist
 vendor
 data
+evidence
 .env*
 *.md
 **/*.test.ts

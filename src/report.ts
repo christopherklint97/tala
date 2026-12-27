@@ -15,7 +15,13 @@ function line({ number, sentence, answer, match }: Line): string {
 }
 
 /** The result as plain text, to paste into a message. */
-export function report(course: Course, total: number, s: Score, checks: CheckResults, day: string) {
+export function report(
+	course: Pick<Course, "name" | "speechModel">,
+	total: number,
+	s: Score,
+	checks: CheckResults,
+	day: string,
+) {
 	const group = (title: string, lines: Line[]) =>
 		lines.length ? ["", `${title}:`, ...lines.map(line)] : [];
 	const well = s.lines.filter((l) => l.answer.said === "well");
