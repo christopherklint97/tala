@@ -1,0 +1,66 @@
+@import "tailwindcss";
+@import "@fontsource-variable/figtree/wght.css";
+@import "@fontsource-variable/fraunces/wght.css";
+
+:root {
+	color-scheme: light dark;
+	--page: #faf6ee;
+	--card: #fffdf8;
+	--line: #dcd2c0;
+	--ink: #2c251d;
+	--quiet: #6b6053;
+	--accent: #1d6b55;
+	--accent-ink: #ffffff;
+	--accent-soft: #e3efe8;
+	--foreign: #174f40;
+	--problem: #9c351d;
+}
+@media (prefers-color-scheme: dark) {
+	:root {
+		--page: #191612;
+		--card: #24201a;
+		--line: #433b30;
+		--ink: #f3ebdd;
+		--quiet: #b8ab98;
+		--accent: #7fc9ac;
+		--accent-ink: #0f241c;
+		--accent-soft: #22382f;
+		--foreign: #a9dcc7;
+		--problem: #f2a08a;
+	}
+}
+
+@theme inline {
+	--color-page: var(--page);
+	--color-card: var(--card);
+	--color-line: var(--line);
+	--color-ink: var(--ink);
+	--color-quiet: var(--quiet);
+	--color-accent: var(--accent);
+	--color-accent-ink: var(--accent-ink);
+	--color-accent-soft: var(--accent-soft);
+	--color-foreign: var(--foreign);
+	--color-problem: var(--problem);
+	--font-sans: "Figtree Variable", system-ui, sans-serif;
+	--font-serif: "Fraunces Variable", Georgia, serif;
+}
+
+@layer base {
+	html {
+		background: var(--page);
+		color: var(--ink);
+		-webkit-text-size-adjust: 100%;
+		-webkit-tap-highlight-color: transparent;
+	}
+	button {
+		cursor: pointer;
+		touch-action: manipulation;
+	}
+	:focus-visible {
+		outline: 3px solid var(--accent);
+		outline-offset: 3px;
+	}
+	h1:focus-visible {
+		outline: none;
+	}
+}
