@@ -1,0 +1,8 @@
+2efd97cd2ee7d89578dd1d429a849be9fe37ac81dd9c4e1d31c8a2e7f85d43e6 https://download.moonshine.ai/model/tiny-streaming-es/quantized_26_08_24/adapter.ort
+9e268b1b3bb0f9ff79bca6e76055d41298de0a5ba52505ee04907a2642efa3ae https://download.moonshine.ai/model/tiny-streaming-es/quantized_26_08_24/cross_kv.ort
+7adf56b982df98e385d71823b9a40cf9296ae3a746efcf03f3d7bb4604032db0 https://download.moonshine.ai/model/tiny-streaming-es/quantized_26_08_24/decoder_kv.ort
+ec9eb43a01fbfe242a2c6a86050cffe4a31050e1c9f084e98560d6c100004505 https://download.moonshine.ai/model/tiny-streaming-es/quantized_26_08_24/encoder.ort
+9d19434b861de0c1d2aff52556911ae565cf3212ebe6d7f797c76c5c5066c2fc https://download.moonshine.ai/model/tiny-streaming-es/quantized_26_08_24/frontend.model.ort
+5e4d5471cd5d984d4b94a603d861539ebf1dc72de11b0cf13f38316725d5ce48 https://download.moonshine.ai/model/tiny-streaming-es/quantized_26_08_24/frontend.weights.ort
+d31afd7c2dd5ee9ae3fa232312c5b42cb3e4fe1c6e9c53d885f2bea63023790a https://download.moonshine.ai/model/tiny-streaming-es/quantized_26_08_24/streaming_config.json
+5fbb7d4314dcb18e03c5f975609e4a4cd572b22b01d2b2accb1b3e6830696f36 https://download.moonshine.ai/model/tiny-streaming-es/quantized_26_08_24/tokenizer.bin

@@ -1,0 +1,7 @@
+{
+	"id": "es-MX",
+	"name": "Mexican Spanish",
+	"voices": ["es-MX", "es-US", "es-419", "es"],
+	"speechModel": "tiny-streaming-es",
+	"sameLetters": { "á": "a", "é": "e", "í": "i", "ó": "o", "ú": "u", "ü": "u" }
+}

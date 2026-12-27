@@ -1,0 +1,22 @@
+[
+	{ "text": "Hola, ¿cómo estás?", "en": "Hi, how are you?" },
+	{ "text": "Mucho gusto.", "en": "Nice to meet you." },
+	{ "text": "¿Cómo te llamas?", "en": "What’s your name?" },
+	{ "text": "No soy de aquí.", "en": "I’m not from here." },
+	{ "text": "Estoy aprendiendo español.", "en": "I’m learning Spanish." },
+	{ "text": "Perdón, no entendí.", "en": "Sorry, I didn’t understand." },
+	{ "text": "Más despacio, por favor.", "en": "Slower, please." },
+	{ "text": "Tengo mucha hambre.", "en": "I’m very hungry." },
+	{ "text": "Quiero un café con leche.", "en": "I want a coffee with milk." },
+	{ "text": "¿Cuánto cuesta?", "en": "How much is it?" },
+	{ "text": "La cuenta, por favor.", "en": "The bill, please." },
+	{ "text": "¿Dónde está el baño?", "en": "Where is the bathroom?" },
+	{ "text": "Mi hermana vive en Puebla.", "en": "My sister lives in Puebla." },
+	{ "text": "Tengo dos hijos.", "en": "I have two children." },
+	{ "text": "Vamos a comer tacos.", "en": "We’re going to eat tacos." },
+	{ "text": "Me gusta el jugo de naranja.", "en": "I like orange juice." },
+	{ "text": "No encuentro mi celular.", "en": "I can’t find my phone." },
+	{ "text": "El perro es muy grande.", "en": "The dog is very big." },
+	{ "text": "Hoy hace mucho calor.", "en": "It’s very hot today." },
+	{ "text": "Nos vemos mañana.", "en": "See you tomorrow." }
+]
