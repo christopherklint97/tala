@@ -4,7 +4,9 @@
  *
  *   bun scripts/check-course.ts [es-MX]     without a name: every course
  */
-import { readdirSync, readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import type { Sounds, Story } from "../shared/course.ts";
 
 type Sentence = {
 	id: string;
@@ -31,7 +33,10 @@ type Rules = {
 	notReused: Record<string, string>;
 	banned: { find: string; why: string }[];
 };
-type Evidence = Record<"sentences" | "tests", { id: string; text: string; verdict: string }[]>;
+type Checked = { text: string; verdict: string };
+type Evidence = Record<"sentences" | "tests", (Checked & { id: string })[]> & {
+	stories?: { id: string; lines: Checked[] }[];
+};
 
 const root = `${import.meta.dir}/..`;
 const folder = process.argv[2] ?? "";
@@ -50,7 +55,15 @@ const course = read<{ id: string; topics: { id: string }[] }>("course.json");
 const rules = read<Rules>("rules.json");
 const sentences = read<Sentence[]>("sentences.json");
 const tests = read<Test[]>("tests.json");
+const speechTest = read<{ text: string; forms?: string[] }[]>("speech-test.json");
 const evidence = parse<Evidence>(`evidence/${folder}.json`);
+// A course may start without stories and without recorded voices.
+const at = `${root}/content/${folder}`;
+const stories = existsSync(`${at}/stories.json`) ? read<Story[]>("stories.json") : [];
+const sounds = existsSync(`${at}/sounds.json`) ? read<Sounds>("sounds.json") : null;
+type Made = { model: string; speaker: number; language: string; slower: number };
+type Voices = Record<string, Made> & { only: Record<string, string> };
+const { only, ...voices }: Voices = sounds ? read<Voices>("voices.json") : ({ only: {} } as Voices);
 
 const problems: string[] = [];
 const fail = (id: string, text: string) => problems.push(`${id}  ${text}`);
@@ -71,6 +84,12 @@ const letters = new RegExp(`^[${rules.letters}${rules.punctuation}]+$`, "iu");
 
 if (course.id !== folder) fail("course", `is called ${course.id} but sits in ${folder}`);
 
+function checkSpelling(id: string, text: string) {
+	if (!letters.test(text)) fail(id, `odd character in "${text}"`);
+	if (!start.test(text) || !/[.?!]$/.test(text)) fail(id, `no capital or end mark: "${text}"`);
+	for (const { regex, why } of banned) if (regex.test(text)) fail(id, `"${text}": ${why}`);
+}
+
 // Every sentence and every test: complete, short, spelled right, no forms from elsewhere.
 const topics = new Set(course.topics.map((topic) => topic.id));
 const ids = new Set<string>();
@@ -83,11 +102,7 @@ for (const s of [...sentences, ...tests]) {
 	if (wordsIn(s.text).length > rules.maxWords) fail(s.id, `longer than ${rules.maxWords} words`);
 	if (s.forms && (s.forms.length < 2 || !s.forms.includes(s.text)))
 		fail(s.id, "forms must hold the sentence itself and at least one more");
-	for (const text of [s.text, ...s.accept, ...(s.forms ?? [])]) {
-		if (!letters.test(text)) fail(s.id, `odd character in "${text}"`);
-		if (!start.test(text) || !/[.?!]$/.test(text)) fail(s.id, `no capital or end mark: "${text}"`);
-		for (const { regex, why } of banned) if (regex.test(text)) fail(s.id, `"${text}": ${why}`);
-	}
+	for (const text of [s.text, ...s.accept, ...(s.forms ?? [])]) checkSpelling(s.id, text);
 }
 
 // One new thing per sentence.
@@ -168,8 +183,97 @@ for (const [list, checked] of [
 	}
 }
 
+// Stories: only words that are taught by then, or explained above the story.
+const MOST_WORDS_IN_LINE = 10;
+const holds = (text: string, part: string) => ` ${plain(text)} `.includes(` ${plain(part)} `);
+let opensAfter = 0;
+for (const story of stories) {
+	const { id, title, titleEn, after, words, lines } = story;
+	if (ids.has(id) || !/^[a-z0-9-]{1,50}$/.test(id)) fail(id, "id used twice, or an odd one");
+	ids.add(id);
+	const place = sentences.findIndex((s) => s.id === after) + 1;
+	if (!place) fail(id, `no sentence ${after}`);
+	if (place < opensAfter) fail(id, "opens before the story above it");
+	opensAfter = place;
+	const allowed = new Set([
+		...names,
+		...words.flatMap(({ text }) => wordsIn(text)),
+		...sentences.slice(0, place).flatMap((s) => [s.text, ...(s.forms ?? [])].flatMap(wordsIn)),
+	]);
+	const said = lines.flatMap(({ text }) => wordsIn(text));
+	const strange = [...new Set([...wordsIn(title), ...said])].filter((word) => !allowed.has(word));
+	if (strange.length) fail(id, `not taught yet: ${strange.join(", ")}`);
+	for (const { text, en } of words)
+		if (!en || !wordsIn(text).every((word) => said.includes(word))) fail(id, `${text} isn't used`);
+	if (!titleEn || !lines.length) fail(id, "a field is missing");
+
+	const voiceOf = new Map<string, string>();
+	const checked = evidence.stories?.find((entry) => entry.id === id)?.lines ?? [];
+	lines.forEach(({ who, voice, text, en }, i) => {
+		const line = `${id} line ${i + 1}`;
+		checkSpelling(line, text);
+		if (!en) fail(line, "no English");
+		if (wordsIn(text).length > MOST_WORDS_IN_LINE) fail(line, "too long");
+		if (voice !== "man" && voice !== "woman") fail(line, `no such voice: ${voice}`);
+		if (who && (voiceOf.get(who) ?? voice) !== voice) fail(line, `${who} changes voice`);
+		if (who) voiceOf.set(who, voice);
+		// A line that a taught sentence already holds gives nothing away.
+		const shows = tests.find((t) => holds(text, t.text));
+		if (shows && !sentences.some((s) => holds(s.text, shows.text)))
+			fail(line, `shows the test sentence ${shows.id}`);
+		const { verdict } = checked.find((entry) => entry.text === text) ?? {};
+		if (verdict !== "strong" && verdict !== "fair")
+			fail(line, `verdict is ${verdict ?? "missing"}`);
+	});
+}
+
+// Every sentence and story has its sound, made from exactly these words, and no file is left over.
+if (sounds) {
+	const nameOf = (lines: { voice: string; text: string }[]) =>
+		`${createHash("sha256")
+			.update(
+				lines
+					.map(({ voice, text }) => {
+						const { model, speaker, language, slower } = voices[voice] ?? {};
+						return [model, speaker, language, slower, text].join("\t");
+					})
+					.join("\n"),
+			)
+			.digest("hex")
+			.slice(0, 12)}.mp3`;
+	const used = new Set<string>();
+	const made = new Set(readdirSync(`${at}/sounds`));
+	const expect = (id: string, file: string, lines: { voice: string; text: string }[]) => {
+		used.add(file);
+		if (file !== nameOf(lines))
+			fail(id, "its sound was made from other words, or in another voice");
+		if (!made.has(file)) fail(id, `sounds/${file} is missing`);
+	};
+	const spoken = new Set([...sentences, ...speechTest].flatMap((s) => s.forms ?? [s.text]));
+	for (const text of spoken) {
+		const files: Record<string, string | undefined> = sounds.sentences[text] ?? {};
+		for (const voice of only[text] ? [only[text]] : Object.keys(voices)) {
+			const file = files[voice];
+			if (file) expect(text, file, [{ voice, text }]);
+			else fail(text, `no sound in the voice of the ${voice}`);
+		}
+	}
+	for (const text of Object.keys(only))
+		if (!spoken.has(text)) fail("voices", `"${text}" is no sentence`);
+	for (const { id, lines } of stories) {
+		const sound = sounds.stories[id];
+		if (!sound) fail(id, "no sound");
+		else {
+			expect(id, sound.file, lines);
+			if (sound.starts.length !== lines.length)
+				fail(id, "not every line has its place in the sound");
+		}
+	}
+	for (const file of made) if (!used.has(file)) fail("sounds", `${file} belongs to nothing`);
+}
+
 console.log(
-	`${sentences.length} sentences, ${tests.length} tests, ${known.size} words, ${patterns.size} patterns`,
+	`${stories.length} stories, ${sentences.length} sentences, ${tests.length} tests, ${known.size} words, ${patterns.size} patterns`,
 );
 console.log(`Not reused later (${once.length}):`);
 for (const [word, [id]] of once)

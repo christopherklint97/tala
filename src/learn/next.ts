@@ -1,6 +1,7 @@
-import type { Sentence } from "../../shared/course.ts";
+import type { Sentence, Story } from "../../shared/course.ts";
 import { addDays, daysBetween } from "./day.ts";
 import { type Note, OWN, type Path, type Progress, strength } from "./progress.ts";
+import { nextStory } from "./story.ts";
 import { talkTopic } from "./talk.ts";
 
 /** At least this much a day. More is welcome. */
@@ -20,6 +21,7 @@ const NEW = 3;
 /** A long day may bring a second set of new ones. */
 const MOST_NEW = 6;
 const AHEAD = 10;
+const MOST_STORIES = 3;
 
 export type Say = {
 	do: "say";
@@ -30,6 +32,8 @@ export type Say = {
 export type Step =
 	| Say
 	| { do: "note"; note: Note }
+	/** `again`: they have read it before, so now they can listen first. */
+	| { do: "read"; story: Story; again: boolean }
 	| { do: "track"; number: number }
 	| { do: "talk"; topic: string }
 	| { do: "nothing" };
@@ -71,14 +75,18 @@ export function nextStep(path: Path, p: Progress): Step {
 		if (knew.length) return say("back", knew);
 	}
 
-	// The last talk: what you couldn't say.
-	if (ownNew.length) return say("own", portion, ownNew.slice(0, NEW));
+	// The last talk and the last story: what you couldn't say, and what you want to be able to say.
+	if (ownNew.length && p.newToday < MOST_NEW) return say("own", portion, ownNew.slice(0, NEW));
 	// Asked about once. After that it waits on the course page and in the next talk.
 	const lastTalk = p.talks.find((t) => t.day < today);
 	const note = p.notes.find((n) => n.day === lastTalk?.day && !p.later.has(n.id));
 	if (note) return { do: "note", note };
 
 	if (portion.length && (due.length >= ENOUGH_DUE || reviewed > 0)) return say("due", portion);
+
+	const story = p.later.get("story") === today ? null : nextStory(path, p);
+	const read: Step | null = story && { do: "read", story, again: p.reads.has(story.id) };
+	if (read && p.readsToday === 0) return read;
 
 	const course = path.outsideCourse;
 	const track: Step | null =
@@ -103,6 +111,7 @@ export function nextStep(path: Path, p: Progress): Step {
 		return { do: "talk", topic };
 
 	// The round is done. The rest fills the day, and is there for whoever wants more.
+	if (read && p.readsToday < MOST_STORIES) return read;
 	const ahead = strongest.toReversed().slice(0, Math.max(0, AHEAD - p.aheadToday));
 	if (fresh(MOST_NEW).length) return say("new", ahead, fresh(MOST_NEW));
 	if (ahead.length) return say("ahead", ahead);

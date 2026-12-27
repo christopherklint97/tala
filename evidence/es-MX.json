@@ -8991,5 +8991,7223 @@
 		"Mi esposo está durmiendo.",
 		"Sigue dormido.",
 		"¿Esto cómo se llama?"
+	],
+	"stories": [
+		{
+			"id": "story-01",
+			"lines": [
+				{
+					"text": "Hola, Sofía. ¿Cómo estás?",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "hola sofía cómo estás",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "^ hola $",
+							"films": [494, 105],
+							"interviews": [27, 12],
+							"web": [297, 112]
+						},
+						{
+							"search": "cómo estás",
+							"films": [181, 72],
+							"interviews": [19, 13],
+							"web": [22, 15]
+						}
+					]
+				},
+				{
+					"text": "Bien, gracias. ¿Y tú?",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "bien gracias y tú",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "^ bien $",
+							"films": [349, 112],
+							"interviews": [44, 32],
+							"web": [20, 20]
+						},
+						{
+							"search": "^ gracias $",
+							"films": [855, 159],
+							"interviews": [55, 31],
+							"web": [292, 246]
+						},
+						{
+							"search": "y tú",
+							"films": [504, 143],
+							"interviews": [269, 79],
+							"web": [56, 53]
+						}
+					]
+				},
+				{
+					"text": "Bien. ¿Qué haces?",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "bien qué haces",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "^ bien $",
+							"films": [349, 112],
+							"interviews": [44, 32],
+							"web": [20, 20]
+						},
+						{
+							"search": "qué haces",
+							"films": [286, 103],
+							"interviews": [45, 36],
+							"web": [2, 2]
+						}
+					]
+				},
+				{
+					"text": "Nada, nada.",
+					"verdict": "strong",
+					"why": "the whole sentence is common in speech",
+					"whole": {
+						"search": "nada nada",
+						"films": [21, 18],
+						"interviews": [49, 28],
+						"web": [3, 3]
+					},
+					"alone": {
+						"films": [10, 9],
+						"interviews": [1, 1],
+						"web": [0, 0]
+					},
+					"examples": {
+						"of": "nada nada",
+						"found": [
+							{
+								"source": "films",
+								"link": "https://www.imdb.com/title/tt0032186/"
+							},
+							{
+								"source": "films",
+								"link": "https://www.imdb.com/title/tt0040928/"
+							},
+							{
+								"source": "interviews",
+								"interview": "102_ME-314-13H-07",
+								"link": "https://lef.colmex.mx/investigaciones/corpus-sociolinguistico/"
+							},
+							{
+								"source": "interviews",
+								"interview": "104_ME-191-13M-01",
+								"link": "https://lef.colmex.mx/investigaciones/corpus-sociolinguistico/"
+							}
+						]
+					}
+				},
+				{
+					"text": "¿Nada? ¿Y mi chocolate?",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together; some pairs are common only with a similar word swapped in (see frames)",
+					"whole": {
+						"search": "nada y mi chocolate",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"frames": [
+						{
+							"search": "mi {chocolate,café,pan,comida,cerveza,dinero,cena,desayuno,leche,agua}",
+							"films": [60, 32],
+							"interviews": [20, 15],
+							"web": [22, 17]
+						}
+					],
+					"parts": [
+						{
+							"search": "^ nada $",
+							"films": [240, 102],
+							"interviews": [49, 33],
+							"web": [23, 20]
+						},
+						{
+							"search": "y mi",
+							"films": [143, 78],
+							"interviews": [402, 79],
+							"web": [187, 155]
+						},
+						{
+							"search": "mi chocolate",
+							"films": [1, 1],
+							"interviews": [0, 0],
+							"web": [0, 0]
+						}
+					]
+				},
+				{
+					"text": "¿Mande? No entiendo.",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "mande no entiendo",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "^ mande $",
+							"films": [6, 5],
+							"interviews": [58, 22],
+							"web": [0, 0]
+						},
+						{
+							"search": "no entiendo",
+							"films": [85, 58],
+							"interviews": [28, 18],
+							"web": [42, 39]
+						}
+					]
+				},
+				{
+					"text": "Mi chocolate, Sofía.",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together; some pairs are common only with a similar word swapped in (see frames)",
+					"whole": {
+						"search": "mi chocolate sofía",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"frames": [
+						{
+							"search": "mi {chocolate,café,pan,comida,cerveza,dinero,cena,desayuno,leche,agua}",
+							"films": [60, 32],
+							"interviews": [20, 15],
+							"web": [22, 17]
+						}
+					],
+					"parts": [
+						{
+							"search": "mi chocolate",
+							"films": [1, 1],
+							"interviews": [0, 0],
+							"web": [0, 0]
+						}
+					]
+				},
+				{
+					"text": "Perdón, Daniel. Y gracias.",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "perdón daniel y gracias",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "^ perdón $",
+							"films": [175, 71],
+							"interviews": [22, 19],
+							"web": [4, 4]
+						},
+						{
+							"search": "y gracias",
+							"films": [18, 15],
+							"interviews": [17, 13],
+							"web": [135, 110]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "story-02",
+			"lines": [
+				{
+					"text": "Hola, Daniel. ¿Cómo estás?",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "hola daniel cómo estás",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "^ hola $",
+							"films": [494, 105],
+							"interviews": [27, 12],
+							"web": [297, 112]
+						},
+						{
+							"search": "cómo estás",
+							"films": [181, 72],
+							"interviews": [19, 13],
+							"web": [22, 15]
+						}
+					]
+				},
+				{
+					"text": "Bien, pero tengo hambre.",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "bien pero tengo hambre",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"frames": [
+						{
+							"search": "tengo {hambre,sueño,sed,frío,calor,miedo}",
+							"films": [122, 75],
+							"interviews": [16, 12],
+							"web": [23, 20]
+						}
+					],
+					"parts": [
+						{
+							"search": "^ bien $",
+							"films": [349, 112],
+							"interviews": [44, 32],
+							"web": [20, 20]
+						},
+						{
+							"search": "pero tengo",
+							"films": [39, 35],
+							"interviews": [15, 13],
+							"web": [30, 29]
+						},
+						{
+							"search": "tengo hambre",
+							"films": [30, 24],
+							"interviews": [3, 3],
+							"web": [4, 4]
+						}
+					]
+				},
+				{
+					"text": "¿Tacos, Daniel?",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "tacos daniel",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "^ tacos $",
+							"films": [1, 1],
+							"interviews": [1, 1],
+							"web": [1, 1]
+						}
+					]
+				},
+				{
+					"text": "Perdón, ¿cómo se dice tacos en español?",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together; some pairs are common only with a similar word swapped in (see frames)",
+					"whole": {
+						"search": "perdón cómo se dice tacos en español",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"frames": [
+						{
+							"search": "se dice *",
+							"films": [35, 29],
+							"interviews": [32, 20],
+							"web": [213, 188]
+						},
+						{
+							"search": "* en {español,inglés}",
+							"films": [38, 17],
+							"interviews": [38, 18],
+							"web": [1634, 729]
+						}
+					],
+					"parts": [
+						{
+							"search": "^ perdón $",
+							"films": [175, 71],
+							"interviews": [22, 19],
+							"web": [4, 4]
+						},
+						{
+							"search": "cómo se",
+							"films": [259, 111],
+							"interviews": [611, 104],
+							"web": [438, 378]
+						},
+						{
+							"search": "se dice",
+							"films": [59, 44],
+							"interviews": [75, 38],
+							"web": [234, 205]
+						},
+						{
+							"search": "dice tacos",
+							"films": [0, 0],
+							"interviews": [0, 0],
+							"web": [0, 0]
+						},
+						{
+							"search": "tacos en",
+							"films": [1, 1],
+							"interviews": [0, 0],
+							"web": [5, 5]
+						},
+						{
+							"search": "en español",
+							"films": [12, 8],
+							"interviews": [15, 9],
+							"web": [952, 433]
+						}
+					]
+				},
+				{
+					"text": "Se dice tacos.",
+					"verdict": "strong",
+					"why": "same sentence with one word swapped: se dice *",
+					"whole": {
+						"search": "se dice tacos",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"frames": [
+						{
+							"search": "se dice *",
+							"films": [35, 29],
+							"interviews": [32, 20],
+							"web": [213, 188]
+						}
+					],
+					"examples": {
+						"of": "se dice *",
+						"found": [
+							{
+								"source": "films",
+								"link": "https://www.imdb.com/title/tt0032186/"
+							},
+							{
+								"source": "films",
+								"link": "https://www.imdb.com/title/tt0036877/"
+							},
+							{
+								"source": "interviews",
+								"interview": "100_ME-309-13H-07",
+								"link": "https://lef.colmex.mx/investigaciones/corpus-sociolinguistico/"
+							},
+							{
+								"source": "interviews",
+								"interview": "102_ME-314-13H-07",
+								"link": "https://lef.colmex.mx/investigaciones/corpus-sociolinguistico/"
+							}
+						]
+					}
+				},
+				{
+					"text": "¿Tacos? ¿En español?",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "tacos en español",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "^ tacos $",
+							"films": [1, 1],
+							"interviews": [1, 1],
+							"web": [1, 1]
+						},
+						{
+							"search": "en español",
+							"films": [12, 8],
+							"interviews": [15, 9],
+							"web": [952, 433]
+						}
+					]
+				},
+				{
+					"text": "Sí, Daniel. ¿Estás bien?",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "sí daniel estás bien",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "^ sí $",
+							"films": [2611, 171],
+							"interviews": [5416, 108],
+							"web": [67, 62]
+						},
+						{
+							"search": "estás bien",
+							"films": [187, 73],
+							"interviews": [22, 15],
+							"web": [3, 3]
+						}
+					]
+				},
+				{
+					"text": "Sí, pero tengo hambre. Tacos en español, por favor.",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together; some pairs are common only with a similar word swapped in (see frames)",
+					"whole": {
+						"search": "sí pero tengo hambre tacos en español por favor",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"frames": [
+						{
+							"search": "tengo {hambre,sueño,sed,frío,calor,miedo}",
+							"films": [122, 75],
+							"interviews": [16, 12],
+							"web": [23, 20]
+						},
+						{
+							"search": "* en {español,inglés}",
+							"films": [38, 17],
+							"interviews": [38, 18],
+							"web": [1634, 729]
+						}
+					],
+					"parts": [
+						{
+							"search": "^ sí $",
+							"films": [2611, 171],
+							"interviews": [5416, 108],
+							"web": [67, 62]
+						},
+						{
+							"search": "pero tengo",
+							"films": [39, 35],
+							"interviews": [15, 13],
+							"web": [30, 29]
+						},
+						{
+							"search": "tengo hambre",
+							"films": [30, 24],
+							"interviews": [3, 3],
+							"web": [4, 4]
+						},
+						{
+							"search": "tacos en",
+							"films": [1, 1],
+							"interviews": [0, 0],
+							"web": [5, 5]
+						},
+						{
+							"search": "en español",
+							"films": [12, 8],
+							"interviews": [15, 9],
+							"web": [952, 433]
+						},
+						{
+							"search": "por favor",
+							"films": [1452, 177],
+							"interviews": [88, 36],
+							"web": [813, 656]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "story-03",
+			"lines": [
+				{
+					"text": "Hola, Sofía. ¿Qué haces?",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "hola sofía qué haces",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "^ hola $",
+							"films": [494, 105],
+							"interviews": [27, 12],
+							"web": [297, 112]
+						},
+						{
+							"search": "qué haces",
+							"films": [286, 103],
+							"interviews": [45, 36],
+							"web": [2, 2]
+						}
+					]
+				},
+				{
+					"text": "Estoy trabajando.",
+					"verdict": "strong",
+					"why": "\"estoy trabajando\" itself is common in speech",
+					"whole": {
+						"search": "estoy trabajando",
+						"films": [16, 14],
+						"interviews": [22, 15],
+						"web": [13, 11]
+					},
+					"alone": {
+						"films": [5, 4],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"examples": {
+						"of": "estoy trabajando",
+						"found": [
+							{
+								"source": "films",
+								"link": "https://www.imdb.com/title/tt0040755/"
+							},
+							{
+								"source": "films",
+								"link": "https://www.imdb.com/title/tt0062646/"
+							},
+							{
+								"source": "interviews",
+								"interview": "10_ME-250-31M-05",
+								"link": "https://lef.colmex.mx/investigaciones/corpus-sociolinguistico/"
+							},
+							{
+								"source": "interviews",
+								"interview": "18_ME-257-32H-05",
+								"link": "https://lef.colmex.mx/investigaciones/corpus-sociolinguistico/"
+							}
+						]
+					}
+				},
+				{
+					"text": "¿Y qué es esto? ¿Es un perro?",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "y qué es esto es un perro",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "y qué",
+							"films": [379, 130],
+							"interviews": [378, 91],
+							"web": [224, 207]
+						},
+						{
+							"search": "qué es",
+							"films": [449, 136],
+							"interviews": [244, 85],
+							"web": [2247, 707]
+						},
+						{
+							"search": "es esto",
+							"films": [100, 64],
+							"interviews": [21, 16],
+							"web": [1553, 226]
+						},
+						{
+							"search": "es un",
+							"films": [1168, 178],
+							"interviews": [723, 102],
+							"web": [6888, 4378]
+						},
+						{
+							"search": "un perro",
+							"films": [69, 36],
+							"interviews": [8, 6],
+							"web": [88, 55]
+						}
+					]
+				},
+				{
+					"text": "No, no es un perro.",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "no no es un perro",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "^ no $",
+							"films": [3294, 178],
+							"interviews": [11482, 108],
+							"web": [288, 217]
+						},
+						{
+							"search": "no es",
+							"films": [1710, 180],
+							"interviews": [1447, 107],
+							"web": [4361, 2880]
+						},
+						{
+							"search": "es un",
+							"films": [1168, 178],
+							"interviews": [723, 102],
+							"web": [6888, 4378]
+						},
+						{
+							"search": "un perro",
+							"films": [69, 36],
+							"interviews": [8, 6],
+							"web": [88, 55]
+						}
+					]
+				},
+				{
+					"text": "Perdón. ¿Es un gato?",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "perdón es un gato",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "^ perdón $",
+							"films": [175, 71],
+							"interviews": [22, 19],
+							"web": [4, 4]
+						},
+						{
+							"search": "es un",
+							"films": [1168, 178],
+							"interviews": [723, 102],
+							"web": [6888, 4378]
+						},
+						{
+							"search": "un gato",
+							"films": [14, 8],
+							"interviews": [3, 2],
+							"web": [33, 22]
+						}
+					]
+				},
+				{
+					"text": "No, no es un gato.",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "no no es un gato",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "^ no $",
+							"films": [3294, 178],
+							"interviews": [11482, 108],
+							"web": [288, 217]
+						},
+						{
+							"search": "no es",
+							"films": [1710, 180],
+							"interviews": [1447, 107],
+							"web": [4361, 2880]
+						},
+						{
+							"search": "es un",
+							"films": [1168, 178],
+							"interviews": [723, 102],
+							"web": [6888, 4378]
+						},
+						{
+							"search": "un gato",
+							"films": [14, 8],
+							"interviews": [3, 2],
+							"web": [33, 22]
+						}
+					]
+				},
+				{
+					"text": "No sé. ¿Qué es?",
+					"verdict": "strong",
+					"why": "the whole sentence is common in speech",
+					"whole": {
+						"search": "no sé qué es",
+						"films": [0, 0],
+						"interviews": [6, 6],
+						"web": [2, 2]
+					},
+					"alone": {
+						"films": [0, 0],
+						"interviews": [1, 1],
+						"web": [0, 0]
+					},
+					"examples": {
+						"of": "no sé qué es",
+						"found": [
+							{
+								"source": "interviews",
+								"interview": "23_ME-255-32M-05",
+								"link": "https://lef.colmex.mx/investigaciones/corpus-sociolinguistico/"
+							},
+							{
+								"source": "interviews",
+								"interview": "64_ME-280-23H-06",
+								"link": "https://lef.colmex.mx/investigaciones/corpus-sociolinguistico/"
+							}
+						]
+					}
+				},
+				{
+					"text": "Es mi mamá.",
+					"verdict": "strong",
+					"why": "\"es mi mamá\" itself is common in speech",
+					"whole": {
+						"search": "es mi mamá",
+						"films": [7, 7],
+						"interviews": [3, 3],
+						"web": [0, 0]
+					},
+					"alone": {
+						"films": [3, 3],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"examples": {
+						"of": "es mi mamá",
+						"found": [
+							{
+								"source": "films",
+								"link": "https://www.imdb.com/title/tt0210626/"
+							},
+							{
+								"source": "films",
+								"link": "https://www.imdb.com/title/tt0314474/"
+							},
+							{
+								"source": "interviews",
+								"interview": "6_ME-197-31H-01",
+								"link": "https://lef.colmex.mx/investigaciones/corpus-sociolinguistico/"
+							},
+							{
+								"source": "interviews",
+								"interview": "84_ME-307-11M-07",
+								"link": "https://lef.colmex.mx/investigaciones/corpus-sociolinguistico/"
+							}
+						]
+					}
+				}
+			]
+		},
+		{
+			"id": "story-04",
+			"lines": [
+				{
+					"text": "Carlos, ¿quién es?",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "carlos quién es",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "quién es",
+							"films": [319, 130],
+							"interviews": [55, 34],
+							"web": [151, 121]
+						}
+					]
+				},
+				{
+					"text": "No sé. Tengo sueño.",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together; some pairs are common only with a similar word swapped in (see frames)",
+					"whole": {
+						"search": "no sé tengo sueño",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"frames": [
+						{
+							"search": "tengo {hambre,sueño,sed,frío,calor,miedo}",
+							"films": [122, 75],
+							"interviews": [16, 12],
+							"web": [23, 20]
+						}
+					],
+					"parts": [
+						{
+							"search": "no sé",
+							"films": [1147, 171],
+							"interviews": [2073, 106],
+							"web": [249, 215]
+						},
+						{
+							"search": "tengo sueño",
+							"films": [4, 4],
+							"interviews": [0, 0],
+							"web": [3, 3]
+						}
+					]
+				},
+				{
+					"text": "Carlos, por favor.",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "carlos por favor",
+						"films": [2, 2],
+						"interviews": [0, 0],
+						"web": [1, 1]
+					},
+					"alone": {
+						"films": [1, 1],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "por favor",
+							"films": [1452, 177],
+							"interviews": [88, 36],
+							"web": [813, 656]
+						}
+					],
+					"examples": {
+						"of": "carlos por favor",
+						"found": [
+							{
+								"source": "films",
+								"link": "https://www.imdb.com/title/tt0199791/"
+							},
+							{
+								"source": "films",
+								"link": "https://www.imdb.com/title/tt13022120/"
+							}
+						]
+					}
+				},
+				{
+					"text": "Ya voy, ya voy.",
+					"verdict": "strong",
+					"why": "the whole sentence is common in speech",
+					"whole": {
+						"search": "ya voy ya voy",
+						"films": [9, 8],
+						"interviews": [0, 0],
+						"web": [1, 1]
+					},
+					"alone": {
+						"films": [7, 7],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"examples": {
+						"of": "ya voy ya voy",
+						"found": [
+							{
+								"source": "films",
+								"link": "https://www.imdb.com/title/tt0040928/"
+							},
+							{
+								"source": "films",
+								"link": "https://www.imdb.com/title/tt0257970/"
+							}
+						]
+					}
+				},
+				{
+					"text": "Ana, es tu mamá.",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "ana es tu mamá",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "es tu",
+							"films": [241, 106],
+							"interviews": [105, 52],
+							"web": [288, 216]
+						},
+						{
+							"search": "tu mamá",
+							"films": [206, 79],
+							"interviews": [171, 43],
+							"web": [7, 7]
+						}
+					]
+				},
+				{
+					"text": "¿Mi mamá? ¿Otra vez?",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "mi mamá otra vez",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "mi mamá",
+							"films": [307, 92],
+							"interviews": [1162, 88],
+							"web": [66, 48]
+						},
+						{
+							"search": "otra vez",
+							"films": [388, 139],
+							"interviews": [314, 92],
+							"web": [312, 254]
+						}
+					]
+				},
+				{
+					"text": "Buenos días, señora. ¿Cómo está?",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "buenos días señora cómo está",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "buenos días",
+							"films": [320, 92],
+							"interviews": [10, 4],
+							"web": [187, 104]
+						},
+						{
+							"search": "^ señora $",
+							"films": [86, 39],
+							"interviews": [4, 3],
+							"web": [8, 5]
+						},
+						{
+							"search": "cómo está",
+							"films": [127, 71],
+							"interviews": [38, 33],
+							"web": [34, 32]
+						}
+					]
+				},
+				{
+					"text": "Muy bien, gracias. Traigo pan.",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together; some pairs are common only with a similar word swapped in (see frames)",
+					"whole": {
+						"search": "muy bien gracias traigo pan",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"frames": [
+						{
+							"search": "traigo {pan,café,comida,tacos,dinero,hambre,sed,sueño,un,una,unos}",
+							"films": [40, 31],
+							"interviews": [10, 10],
+							"web": [17, 17]
+						}
+					],
+					"parts": [
+						{
+							"search": "muy bien",
+							"films": [830, 159],
+							"interviews": [418, 94],
+							"web": [1189, 834]
+						},
+						{
+							"search": "^ gracias $",
+							"films": [855, 159],
+							"interviews": [55, 31],
+							"web": [292, 246]
+						},
+						{
+							"search": "traigo pan",
+							"films": [2, 2],
+							"interviews": [0, 0],
+							"web": [0, 0]
+						}
+					]
+				},
+				{
+					"text": "¿Pan? Gracias, señora.",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "pan gracias señora",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "^ pan $",
+							"films": [0, 0],
+							"interviews": [1, 1],
+							"web": [153, 133]
+						},
+						{
+							"search": "^ gracias $",
+							"films": [855, 159],
+							"interviews": [55, 31],
+							"web": [292, 246]
+						},
+						{
+							"search": "^ señora $",
+							"films": [86, 39],
+							"interviews": [4, 3],
+							"web": [8, 5]
+						}
+					]
+				},
+				{
+					"text": "Carlos, ¿y mi pan?",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together; some pairs are common only with a similar word swapped in (see frames)",
+					"whole": {
+						"search": "carlos y mi pan",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"frames": [
+						{
+							"search": "mi {chocolate,café,pan,comida,cerveza,dinero,cena,desayuno,leche,agua}",
+							"films": [60, 32],
+							"interviews": [20, 15],
+							"web": [22, 17]
+						},
+						{
+							"search": "{mi,tu} {pan,café,comida,desayuno,cena,leche,sopa,cerveza}",
+							"films": [32, 27],
+							"interviews": [10, 8],
+							"web": [24, 23]
+						}
+					],
+					"parts": [
+						{
+							"search": "y mi",
+							"films": [143, 78],
+							"interviews": [402, 79],
+							"web": [187, 155]
+						},
+						{
+							"search": "mi pan",
+							"films": [2, 1],
+							"interviews": [2, 2],
+							"web": [0, 0]
+						}
+					]
+				},
+				{
+					"text": "¿Qué pan?",
+					"verdict": "strong",
+					"why": "same sentence with one word swapped: qué {pan,tacos,dinero,carta,niño,niña,señor,perro,casa,foto,cosa,cosas,papeles,lana,mujer,muchacho,chocolate,libro}",
+					"whole": {
+						"search": "qué pan",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"frames": [
+						{
+							"search": "qué {pan,tacos,dinero,carta,niño,niña,señor,perro,casa,foto,cosa,cosas,papeles,lana,mujer,muchacho,chocolate,libro}",
+							"films": [118, 64],
+							"interviews": [52, 31],
+							"web": [18, 18]
+						}
+					],
+					"examples": {
+						"of": "qué {pan,tacos,dinero,carta,niño,niña,señor,perro,casa,foto,cosa,cosas,papeles,lana,mujer,muchacho,chocolate,libro}",
+						"found": [
+							{
+								"source": "films",
+								"link": "https://www.imdb.com/title/tt0032186/"
+							},
+							{
+								"source": "films",
+								"link": "https://www.imdb.com/title/tt0034484/"
+							},
+							{
+								"source": "interviews",
+								"interview": "100_ME-309-13H-07",
+								"link": "https://lef.colmex.mx/investigaciones/corpus-sociolinguistico/"
+							},
+							{
+								"source": "interviews",
+								"interview": "101_ME-310-13H-07",
+								"link": "https://lef.colmex.mx/investigaciones/corpus-sociolinguistico/"
+							}
+						]
+					}
+				},
+				{
+					"text": "Está bien, Ana. Traigo más pan.",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together; some pairs are common only with a similar word swapped in (see frames)",
+					"whole": {
+						"search": "está bien ana traigo más pan",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"frames": [
+						{
+							"search": "{traigo,traes,trae,traen,traer,tráeme} más",
+							"films": [12, 10],
+							"interviews": [2, 2],
+							"web": [9, 9]
+						},
+						{
+							"search": "más {pan,tacos,café,sopa,tortillas,agua,cerveza,vino,leche,azúcar,pastel,comida}",
+							"films": [23, 19],
+							"interviews": [4, 4],
+							"web": [22, 22]
+						}
+					],
+					"parts": [
+						{
+							"search": "está bien",
+							"films": [790, 160],
+							"interviews": [464, 95],
+							"web": [181, 162]
+						},
+						{
+							"search": "traigo más",
+							"films": [1, 1],
+							"interviews": [0, 0],
+							"web": [0, 0]
+						},
+						{
+							"search": "más pan",
+							"films": [2, 2],
+							"interviews": [0, 0],
+							"web": [0, 0]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "story-05",
+			"lines": [
+				{
+					"text": "Buenos días, Sofía. ¿Cómo estás?",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "buenos días sofía cómo estás",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "buenos días",
+							"films": [320, 92],
+							"interviews": [10, 4],
+							"web": [187, 104]
+						},
+						{
+							"search": "cómo estás",
+							"films": [181, 72],
+							"interviews": [19, 13],
+							"web": [22, 15]
+						}
+					]
+				},
+				{
+					"text": "Más o menos, papá.",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "más o menos papá",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "más o",
+							"films": [43, 36],
+							"interviews": [501, 94],
+							"web": [148, 135]
+						},
+						{
+							"search": "o menos",
+							"films": [42, 35],
+							"interviews": [463, 94],
+							"web": [233, 190]
+						},
+						{
+							"search": "^ papá $",
+							"films": [140, 56],
+							"interviews": [4, 3],
+							"web": [0, 0]
+						}
+					]
+				},
+				{
+					"text": "¿Qué tienes?",
+					"verdict": "strong",
+					"why": "\"qué tienes\" itself is common in speech",
+					"whole": {
+						"search": "qué tienes",
+						"films": [95, 62],
+						"interviews": [11, 10],
+						"web": [5, 5]
+					},
+					"alone": {
+						"films": [41, 28],
+						"interviews": [3, 2],
+						"web": [0, 0]
+					},
+					"examples": {
+						"of": "qué tienes",
+						"found": [
+							{
+								"source": "films",
+								"link": "https://www.imdb.com/title/tt0034484/"
+							},
+							{
+								"source": "films",
+								"link": "https://www.imdb.com/title/tt0038510/"
+							},
+							{
+								"source": "interviews",
+								"interview": "107_ME-293-13M-07",
+								"link": "https://lef.colmex.mx/investigaciones/corpus-sociolinguistico/"
+							},
+							{
+								"source": "interviews",
+								"interview": "11_ME-251-31M-05",
+								"link": "https://lef.colmex.mx/investigaciones/corpus-sociolinguistico/"
+							}
+						]
+					}
+				},
+				{
+					"text": "Estoy muy cansada.",
+					"verdict": "strong",
+					"why": "\"estoy muy cansada\" itself is common in speech",
+					"whole": {
+						"search": "estoy muy cansada",
+						"films": [8, 8],
+						"interviews": [1, 1],
+						"web": [0, 0]
+					},
+					"alone": {
+						"films": [1, 1],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"examples": {
+						"of": "estoy muy cansada",
+						"found": [
+							{
+								"source": "films",
+								"link": "https://www.imdb.com/title/tt0040755/"
+							},
+							{
+								"source": "films",
+								"link": "https://www.imdb.com/title/tt0051983/"
+							},
+							{
+								"source": "interviews",
+								"interview": "69_ME-266-23M-06",
+								"link": "https://lef.colmex.mx/investigaciones/corpus-sociolinguistico/"
+							}
+						]
+					}
+				},
+				{
+					"text": "¿Tienes hambre?",
+					"verdict": "strong",
+					"why": "\"tienes hambre\" itself is common in speech",
+					"whole": {
+						"search": "tienes hambre",
+						"films": [20, 18],
+						"interviews": [2, 1],
+						"web": [5, 5]
+					},
+					"alone": {
+						"films": [8, 7],
+						"interviews": [1, 1],
+						"web": [1, 1]
+					},
+					"examples": {
+						"of": "tienes hambre",
+						"found": [
+							{
+								"source": "films",
+								"link": "https://www.imdb.com/title/tt0032186/"
+							},
+							{
+								"source": "films",
+								"link": "https://www.imdb.com/title/tt0042804/"
+							},
+							{
+								"source": "interviews",
+								"interview": "46_ME-214-21M-02",
+								"link": "https://lef.colmex.mx/investigaciones/corpus-sociolinguistico/"
+							}
+						]
+					}
+				},
+				{
+					"text": "No, tengo mucho sueño. ¿Hoy hay clases?",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together; some pairs are common only with a similar word swapped in (see frames)",
+					"whole": {
+						"search": "no tengo mucho sueño hoy hay clases",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"frames": [
+						{
+							"search": "hoy {hay,no hay}",
+							"films": [5, 5],
+							"interviews": [1, 1],
+							"web": [20, 20]
+						},
+						{
+							"search": "hay {clases,escuela}",
+							"films": [6, 5],
+							"interviews": [7, 4],
+							"web": [6, 4]
+						},
+						{
+							"search": "tengo {mucho,mucha} {sueño,hambre,sed,frío,calor,miedo}",
+							"films": [23, 19],
+							"interviews": [3, 2],
+							"web": [2, 2]
+						}
+					],
+					"parts": [
+						{
+							"search": "^ no $",
+							"films": [3294, 178],
+							"interviews": [11482, 108],
+							"web": [288, 217]
+						},
+						{
+							"search": "tengo mucho",
+							"films": [32, 26],
+							"interviews": [13, 11],
+							"web": [14, 14]
+						},
+						{
+							"search": "mucho sueño",
+							"films": [1, 1],
+							"interviews": [2, 2],
+							"web": [0, 0]
+						},
+						{
+							"search": "hoy hay",
+							"films": [1, 1],
+							"interviews": [1, 1],
+							"web": [13, 13]
+						},
+						{
+							"search": "hay clases",
+							"films": [3, 3],
+							"interviews": [6, 3],
+							"web": [6, 4]
+						}
+					]
+				},
+				{
+					"text": "No, Sofía. Hoy no hay clases.",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "no sofía hoy no hay clases",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"frames": [
+						{
+							"search": "hoy {hay,no hay}",
+							"films": [5, 5],
+							"interviews": [1, 1],
+							"web": [20, 20]
+						},
+						{
+							"search": "hay {clases,escuela}",
+							"films": [6, 5],
+							"interviews": [7, 4],
+							"web": [6, 4]
+						},
+						{
+							"search": "no hay {clases,escuela,nada}",
+							"films": [108, 69],
+							"interviews": [53, 31],
+							"web": [114, 104]
+						}
+					],
+					"parts": [
+						{
+							"search": "^ no $",
+							"films": [3294, 178],
+							"interviews": [11482, 108],
+							"web": [288, 217]
+						},
+						{
+							"search": "hoy no",
+							"films": [54, 42],
+							"interviews": [17, 11],
+							"web": [120, 97]
+						},
+						{
+							"search": "no hay",
+							"films": [817, 170],
+							"interviews": [685, 105],
+							"web": [2568, 1764]
+						},
+						{
+							"search": "hay clases",
+							"films": [3, 3],
+							"interviews": [6, 3],
+							"web": [6, 4]
+						}
+					]
+				},
+				{
+					"text": "¿No hay clases?",
+					"verdict": "strong",
+					"why": "\"no hay clases\" itself is common in speech",
+					"whole": {
+						"search": "no hay clases",
+						"films": [3, 3],
+						"interviews": [6, 3],
+						"web": [5, 3]
+					},
+					"alone": {
+						"films": [1, 1],
+						"interviews": [0, 0],
+						"web": [1, 1]
+					},
+					"frames": [
+						{
+							"search": "hay {clases,escuela}",
+							"films": [6, 5],
+							"interviews": [7, 4],
+							"web": [6, 4]
+						},
+						{
+							"search": "no hay {clases,escuela,nada}",
+							"films": [108, 69],
+							"interviews": [53, 31],
+							"web": [114, 104]
+						}
+					],
+					"examples": {
+						"of": "no hay clases",
+						"found": [
+							{
+								"source": "films",
+								"link": "https://www.imdb.com/title/tt0049023/"
+							},
+							{
+								"source": "films",
+								"link": "https://www.imdb.com/title/tt0359123/"
+							},
+							{
+								"source": "interviews",
+								"interview": "58_ME-270-22M-06",
+								"link": "https://lef.colmex.mx/investigaciones/corpus-sociolinguistico/"
+							},
+							{
+								"source": "interviews",
+								"interview": "62_ME-267-23H-06",
+								"link": "https://lef.colmex.mx/investigaciones/corpus-sociolinguistico/"
+							}
+						]
+					}
+				},
+				{
+					"text": "No, hoy no.",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "no hoy no",
+						"films": [2, 1],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"alone": {
+						"films": [1, 1],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "^ no $",
+							"films": [3294, 178],
+							"interviews": [11482, 108],
+							"web": [288, 217]
+						},
+						{
+							"search": "hoy no",
+							"films": [54, 42],
+							"interviews": [17, 11],
+							"web": [120, 97]
+						}
+					],
+					"examples": {
+						"of": "no hoy no",
+						"found": [
+							{
+								"source": "films",
+								"link": "https://www.imdb.com/title/tt8446886/"
+							}
+						]
+					}
+				},
+				{
+					"text": "Ya estoy bien, papá.",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "ya estoy bien papá",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "ya estoy",
+							"films": [96, 63],
+							"interviews": [53, 30],
+							"web": [25, 24]
+						},
+						{
+							"search": "estoy bien",
+							"films": [117, 66],
+							"interviews": [25, 18],
+							"web": [17, 14]
+						},
+						{
+							"search": "^ papá $",
+							"films": [140, 56],
+							"interviews": [4, 3],
+							"web": [0, 0]
+						}
+					]
+				}
+			],
+			"choices": [
+				{
+					"decision": "Kept \"hay clases\". The first draft said \"¿Hoy tengo escuela?\", which was hardly found.",
+					"counts": [
+						{
+							"search": "hay clases",
+							"films": [3, 3],
+							"interviews": [6, 3],
+							"web": [6, 4]
+						},
+						{
+							"search": "hay escuela",
+							"films": [3, 3],
+							"interviews": [1, 1],
+							"web": [0, 0]
+						},
+						{
+							"search": "tengo escuela",
+							"films": [1, 1],
+							"interviews": [1, 1],
+							"web": [0, 0]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "story-06",
+			"lines": [
+				{
+					"text": "Hola, buenos días.",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "hola buenos días",
+						"films": [2, 2],
+						"interviews": [1, 1],
+						"web": [46, 27]
+					},
+					"alone": {
+						"films": [2, 2],
+						"interviews": [0, 0],
+						"web": [9, 9]
+					},
+					"parts": [
+						{
+							"search": "^ hola $",
+							"films": [494, 105],
+							"interviews": [27, 12],
+							"web": [297, 112]
+						},
+						{
+							"search": "buenos días",
+							"films": [320, 92],
+							"interviews": [10, 4],
+							"web": [187, 104]
+						}
+					],
+					"examples": {
+						"of": "hola buenos días",
+						"found": [
+							{
+								"source": "films",
+								"link": "https://www.imdb.com/title/tt13118012/"
+							},
+							{
+								"source": "films",
+								"link": "https://www.imdb.com/title/tt8446886/"
+							},
+							{
+								"source": "interviews",
+								"interview": "23_ME-255-32M-05",
+								"link": "https://lef.colmex.mx/investigaciones/corpus-sociolinguistico/"
+							}
+						]
+					}
+				},
+				{
+					"text": "Hola, buenos días.",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "hola buenos días",
+						"films": [2, 2],
+						"interviews": [1, 1],
+						"web": [46, 27]
+					},
+					"alone": {
+						"films": [2, 2],
+						"interviews": [0, 0],
+						"web": [9, 9]
+					},
+					"parts": [
+						{
+							"search": "^ hola $",
+							"films": [494, 105],
+							"interviews": [27, 12],
+							"web": [297, 112]
+						},
+						{
+							"search": "buenos días",
+							"films": [320, 92],
+							"interviews": [10, 4],
+							"web": [187, 104]
+						}
+					],
+					"examples": {
+						"of": "hola buenos días",
+						"found": [
+							{
+								"source": "films",
+								"link": "https://www.imdb.com/title/tt13118012/"
+							},
+							{
+								"source": "films",
+								"link": "https://www.imdb.com/title/tt8446886/"
+							},
+							{
+								"source": "interviews",
+								"interview": "23_ME-255-32M-05",
+								"link": "https://lef.colmex.mx/investigaciones/corpus-sociolinguistico/"
+							}
+						]
+					}
+				},
+				{
+					"text": "Mucho gusto, me llamo Daniel.",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "mucho gusto me llamo daniel",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "mucho gusto",
+							"films": [186, 85],
+							"interviews": [24, 19],
+							"web": [81, 70]
+						},
+						{
+							"search": "me llamo",
+							"films": [67, 50],
+							"interviews": [6, 4],
+							"web": [48, 34]
+						}
+					]
+				},
+				{
+					"text": "Mucho gusto, me llamo Lupita.",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "mucho gusto me llamo lupita",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "mucho gusto",
+							"films": [186, 85],
+							"interviews": [24, 19],
+							"web": [81, 70]
+						},
+						{
+							"search": "me llamo",
+							"films": [67, 50],
+							"interviews": [6, 4],
+							"web": [48, 34]
+						}
+					]
+				},
+				{
+					"text": "¿Cómo estás, Lupita?",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "cómo estás lupita",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "cómo estás",
+							"films": [181, 72],
+							"interviews": [19, 13],
+							"web": [22, 15]
+						}
+					]
+				},
+				{
+					"text": "Tengo hambre. Tengo mucha hambre.",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "tengo hambre tengo mucha hambre",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"frames": [
+						{
+							"search": "tengo {hambre,sueño,sed,frío,calor,miedo}",
+							"films": [122, 75],
+							"interviews": [16, 12],
+							"web": [23, 20]
+						},
+						{
+							"search": "tengo {mucho,mucha} {sueño,hambre,sed,frío,calor,miedo}",
+							"films": [23, 19],
+							"interviews": [3, 2],
+							"web": [2, 2]
+						}
+					],
+					"parts": [
+						{
+							"search": "tengo hambre",
+							"films": [30, 24],
+							"interviews": [3, 3],
+							"web": [4, 4]
+						},
+						{
+							"search": "tengo mucha",
+							"films": [24, 22],
+							"interviews": [1, 1],
+							"web": [12, 9]
+						},
+						{
+							"search": "mucha hambre",
+							"films": [13, 12],
+							"interviews": [2, 2],
+							"web": [9, 7]
+						}
+					]
+				},
+				{
+					"text": "¿Mande? ¿Estás bien?",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "mande estás bien",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "^ mande $",
+							"films": [6, 5],
+							"interviews": [58, 22],
+							"web": [0, 0]
+						},
+						{
+							"search": "estás bien",
+							"films": [187, 73],
+							"interviews": [22, 15],
+							"web": [3, 3]
+						}
+					]
+				},
+				{
+					"text": "Tengo hambre. Tengo mucha hambre.",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "tengo hambre tengo mucha hambre",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"frames": [
+						{
+							"search": "tengo {hambre,sueño,sed,frío,calor,miedo}",
+							"films": [122, 75],
+							"interviews": [16, 12],
+							"web": [23, 20]
+						},
+						{
+							"search": "tengo {mucho,mucha} {sueño,hambre,sed,frío,calor,miedo}",
+							"films": [23, 19],
+							"interviews": [3, 2],
+							"web": [2, 2]
+						}
+					],
+					"parts": [
+						{
+							"search": "tengo hambre",
+							"films": [30, 24],
+							"interviews": [3, 3],
+							"web": [4, 4]
+						},
+						{
+							"search": "tengo mucha",
+							"films": [24, 22],
+							"interviews": [1, 1],
+							"web": [12, 9]
+						},
+						{
+							"search": "mucha hambre",
+							"films": [13, 12],
+							"interviews": [2, 2],
+							"web": [9, 7]
+						}
+					]
+				},
+				{
+					"text": "Hola, Daniel. ¿Todo bien?",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "hola daniel todo bien",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "^ hola $",
+							"films": [494, 105],
+							"interviews": [27, 12],
+							"web": [297, 112]
+						},
+						{
+							"search": "todo bien",
+							"films": [107, 44],
+							"interviews": [25, 19],
+							"web": [47, 38]
+						}
+					]
+				},
+				{
+					"text": "Ana, ¿quién es Lupita? ¿Es tu hermana?",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "ana quién es lupita es tu hermana",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "quién es",
+							"films": [319, 130],
+							"interviews": [55, 34],
+							"web": [151, 121]
+						},
+						{
+							"search": "es tu",
+							"films": [241, 106],
+							"interviews": [105, 52],
+							"web": [288, 216]
+						},
+						{
+							"search": "tu hermana",
+							"films": [78, 33],
+							"interviews": [30, 13],
+							"web": [4, 3]
+						}
+					]
+				},
+				{
+					"text": "No, Daniel. Lupita es mi perico.",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together; some pairs are common only with a similar word swapped in (see frames)",
+					"whole": {
+						"search": "no daniel lupita es mi perico",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"frames": [
+						{
+							"search": "{mi,tu} {perico,loro,perro,gato,perrito,gatito}",
+							"films": [37, 17],
+							"interviews": [8, 5],
+							"web": [111, 46]
+						}
+					],
+					"parts": [
+						{
+							"search": "^ no $",
+							"films": [3294, 178],
+							"interviews": [11482, 108],
+							"web": [288, 217]
+						},
+						{
+							"search": "es mi",
+							"films": [469, 159],
+							"interviews": [161, 63],
+							"web": [200, 161]
+						},
+						{
+							"search": "mi perico",
+							"films": [1, 1],
+							"interviews": [0, 0],
+							"web": [0, 0]
+						}
+					]
+				},
+				{
+					"text": "¿Tu perico?",
+					"verdict": "strong",
+					"why": "same sentence with one word swapped: tu {perico,loro,perro,gato,perrito,gatito}",
+					"whole": {
+						"search": "tu perico",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"frames": [
+						{
+							"search": "{mi,tu} {perico,loro,perro,gato,perrito,gatito}",
+							"films": [37, 17],
+							"interviews": [8, 5],
+							"web": [111, 46]
+						},
+						{
+							"search": "{mi,tu} perico",
+							"films": [1, 1],
+							"interviews": [0, 0],
+							"web": [0, 0]
+						},
+						{
+							"search": "tu {perico,loro,perro,gato,perrito,gatito}",
+							"films": [21, 9],
+							"interviews": [2, 1],
+							"web": [90, 33]
+						}
+					],
+					"examples": {
+						"of": "tu {perico,loro,perro,gato,perrito,gatito}",
+						"found": [
+							{
+								"source": "films",
+								"link": "https://www.imdb.com/title/tt0040928/"
+							},
+							{
+								"source": "films",
+								"link": "https://www.imdb.com/title/tt0210626/"
+							},
+							{
+								"source": "interviews",
+								"interview": "10_ME-250-31M-05",
+								"link": "https://lef.colmex.mx/investigaciones/corpus-sociolinguistico/"
+							}
+						]
+					}
+				},
+				{
+					"text": "Mucho gusto, Daniel.",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "mucho gusto daniel",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "mucho gusto",
+							"films": [186, 85],
+							"interviews": [24, 19],
+							"web": [81, 70]
+						}
+					]
+				}
+			],
+			"choices": [
+				{
+					"decision": "Kept perico for a parrot at home. Both words are rare in the sources.",
+					"counts": [
+						{
+							"search": "perico",
+							"films": [14, 8],
+							"interviews": [3, 2],
+							"web": [9, 6]
+						},
+						{
+							"search": "loro",
+							"films": [6, 5],
+							"interviews": [0, 0],
+							"web": [20, 10]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "story-07",
+			"lines": [
+				{
+					"text": "Carlos, ¿me oyes? ¿Dónde estás?",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "carlos me oyes dónde estás",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "me oyes",
+							"films": [26, 18],
+							"interviews": [0, 0],
+							"web": [2, 2]
+						},
+						{
+							"search": "dónde estás",
+							"films": [65, 38],
+							"interviews": [8, 7],
+							"web": [7, 7]
+						}
+					]
+				},
+				{
+					"text": "¿Mande? No te oigo.",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "mande no te oigo",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "^ mande $",
+							"films": [6, 5],
+							"interviews": [58, 22],
+							"web": [0, 0]
+						},
+						{
+							"search": "no te",
+							"films": [2141, 179],
+							"interviews": [867, 96],
+							"web": [1066, 753]
+						},
+						{
+							"search": "te oigo",
+							"films": [10, 9],
+							"interviews": [1, 1],
+							"web": [1, 1]
+						}
+					]
+				},
+				{
+					"text": "¿Dónde estás?",
+					"verdict": "strong",
+					"why": "\"dónde estás\" itself is common in speech",
+					"whole": {
+						"search": "dónde estás",
+						"films": [65, 38],
+						"interviews": [8, 7],
+						"web": [7, 7]
+					},
+					"alone": {
+						"films": [36, 22],
+						"interviews": [2, 2],
+						"web": [3, 3]
+					},
+					"examples": {
+						"of": "dónde estás",
+						"found": [
+							{
+								"source": "films",
+								"link": "https://www.imdb.com/title/tt0044084/"
+							},
+							{
+								"source": "films",
+								"link": "https://www.imdb.com/title/tt0064933/"
+							},
+							{
+								"source": "interviews",
+								"interview": "11_ME-251-31M-05",
+								"link": "https://lef.colmex.mx/investigaciones/corpus-sociolinguistico/"
+							},
+							{
+								"source": "interviews",
+								"interview": "21_ME-247-32M-05",
+								"link": "https://lef.colmex.mx/investigaciones/corpus-sociolinguistico/"
+							}
+						]
+					}
+				},
+				{
+					"text": "Estoy trabajando.",
+					"verdict": "strong",
+					"why": "\"estoy trabajando\" itself is common in speech",
+					"whole": {
+						"search": "estoy trabajando",
+						"films": [16, 14],
+						"interviews": [22, 15],
+						"web": [13, 11]
+					},
+					"alone": {
+						"films": [5, 4],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"examples": {
+						"of": "estoy trabajando",
+						"found": [
+							{
+								"source": "films",
+								"link": "https://www.imdb.com/title/tt0040755/"
+							},
+							{
+								"source": "films",
+								"link": "https://www.imdb.com/title/tt0062646/"
+							},
+							{
+								"source": "interviews",
+								"interview": "10_ME-250-31M-05",
+								"link": "https://lef.colmex.mx/investigaciones/corpus-sociolinguistico/"
+							},
+							{
+								"source": "interviews",
+								"interview": "18_ME-257-32H-05",
+								"link": "https://lef.colmex.mx/investigaciones/corpus-sociolinguistico/"
+							}
+						]
+					}
+				},
+				{
+					"text": "¿No estás en el mercado?",
+					"verdict": "fair",
+					"why": "every neighbouring pair of words is common in speech",
+					"whole": {
+						"search": "no estás en el mercado",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "no estás",
+							"films": [76, 56],
+							"interviews": [46, 32],
+							"web": [83, 68]
+						},
+						{
+							"search": "estás en",
+							"films": [58, 40],
+							"interviews": [44, 30],
+							"web": [144, 138]
+						},
+						{
+							"search": "en el",
+							"films": [2180, 187],
+							"interviews": [2186, 108],
+							"web": [50189, 16836]
+						},
+						{
+							"search": "el mercado",
+							"films": [14, 12],
+							"interviews": [58, 26],
+							"web": [1372, 961]
+						}
+					]
+				},
+				{
+					"text": "¿En el mercado? No, Ana. Estoy trabajando.",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "en el mercado no ana estoy trabajando",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "en el",
+							"films": [2180, 187],
+							"interviews": [2186, 108],
+							"web": [50189, 16836]
+						},
+						{
+							"search": "el mercado",
+							"films": [14, 12],
+							"interviews": [58, 26],
+							"web": [1372, 961]
+						},
+						{
+							"search": "^ no $",
+							"films": [3294, 178],
+							"interviews": [11482, 108],
+							"web": [288, 217]
+						},
+						{
+							"search": "estoy trabajando",
+							"films": [16, 14],
+							"interviews": [22, 15],
+							"web": [13, 11]
+						}
+					]
+				},
+				{
+					"text": "¿Tienes hambre?",
+					"verdict": "strong",
+					"why": "\"tienes hambre\" itself is common in speech",
+					"whole": {
+						"search": "tienes hambre",
+						"films": [20, 18],
+						"interviews": [2, 1],
+						"web": [5, 5]
+					},
+					"alone": {
+						"films": [8, 7],
+						"interviews": [1, 1],
+						"web": [1, 1]
+					},
+					"examples": {
+						"of": "tienes hambre",
+						"found": [
+							{
+								"source": "films",
+								"link": "https://www.imdb.com/title/tt0032186/"
+							},
+							{
+								"source": "films",
+								"link": "https://www.imdb.com/title/tt0042804/"
+							},
+							{
+								"source": "interviews",
+								"interview": "46_ME-214-21M-02",
+								"link": "https://lef.colmex.mx/investigaciones/corpus-sociolinguistico/"
+							}
+						]
+					}
+				},
+				{
+					"text": "No, no tengo hambre.",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "no no tengo hambre",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"frames": [
+						{
+							"search": "tengo {hambre,sueño,sed,frío,calor,miedo}",
+							"films": [122, 75],
+							"interviews": [16, 12],
+							"web": [23, 20]
+						},
+						{
+							"search": "no tengo {hambre,sueño,sed,frío,miedo}",
+							"films": [24, 19],
+							"interviews": [1, 1],
+							"web": [6, 5]
+						}
+					],
+					"parts": [
+						{
+							"search": "^ no $",
+							"films": [3294, 178],
+							"interviews": [11482, 108],
+							"web": [288, 217]
+						},
+						{
+							"search": "no tengo",
+							"films": [415, 148],
+							"interviews": [203, 83],
+							"web": [248, 208]
+						},
+						{
+							"search": "tengo hambre",
+							"films": [30, 24],
+							"interviews": [3, 3],
+							"web": [4, 4]
+						}
+					]
+				},
+				{
+					"text": "Ya entendí. ¿Más tacos, Carlos?",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together; some pairs are common only with a similar word swapped in (see frames)",
+					"whole": {
+						"search": "ya entendí más tacos carlos",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"frames": [
+						{
+							"search": "más {pan,tacos,café,sopa,tortillas,agua,cerveza,vino,leche,azúcar,pastel,comida}",
+							"films": [23, 19],
+							"interviews": [4, 4],
+							"web": [22, 22]
+						}
+					],
+					"parts": [
+						{
+							"search": "ya entendí",
+							"films": [13, 10],
+							"interviews": [1, 1],
+							"web": [0, 0]
+						},
+						{
+							"search": "más tacos",
+							"films": [0, 0],
+							"interviews": [0, 0],
+							"web": [0, 0]
+						}
+					]
+				},
+				{
+					"text": "¿Qué tacos? Ana, ¿dónde estás?",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together; some pairs are common only with a similar word swapped in (see frames)",
+					"whole": {
+						"search": "qué tacos ana dónde estás",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"frames": [
+						{
+							"search": "qué {pan,tacos,dinero,carta,niño,niña,señor,perro,casa,foto,cosa,cosas,papeles,lana,mujer,muchacho,chocolate,libro}",
+							"films": [118, 64],
+							"interviews": [52, 31],
+							"web": [18, 18]
+						}
+					],
+					"parts": [
+						{
+							"search": "qué tacos",
+							"films": [0, 0],
+							"interviews": [0, 0],
+							"web": [0, 0]
+						},
+						{
+							"search": "dónde estás",
+							"films": [65, 38],
+							"interviews": [8, 7],
+							"web": [7, 7]
+						}
+					]
+				},
+				{
+					"text": "Aquí estoy, Carlos. En el mercado.",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "aquí estoy carlos en el mercado",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "aquí estoy",
+							"films": [84, 59],
+							"interviews": [26, 16],
+							"web": [15, 13]
+						},
+						{
+							"search": "en el",
+							"films": [2180, 187],
+							"interviews": [2186, 108],
+							"web": [50189, 16836]
+						},
+						{
+							"search": "el mercado",
+							"films": [14, 12],
+							"interviews": [58, 26],
+							"web": [1372, 961]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "story-08",
+			"lines": [
+				{
+					"text": "Daniel, ¿quieres sopa?",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together; some pairs are common only with a similar word swapped in (see frames)",
+					"whole": {
+						"search": "daniel quieres sopa",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"frames": [
+						{
+							"search": "quieres {sopa,agua,café,pan,comida,cerveza,un,una,más}",
+							"films": [76, 51],
+							"interviews": [8, 8],
+							"web": [48, 47]
+						}
+					],
+					"parts": [
+						{
+							"search": "quieres sopa",
+							"films": [0, 0],
+							"interviews": [0, 0],
+							"web": [0, 0]
+						}
+					]
+				},
+				{
+					"text": "Sí, abuela. Tengo mucha hambre.",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "sí abuela tengo mucha hambre",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"frames": [
+						{
+							"search": "tengo {mucho,mucha} {sueño,hambre,sed,frío,calor,miedo}",
+							"films": [23, 19],
+							"interviews": [3, 2],
+							"web": [2, 2]
+						}
+					],
+					"parts": [
+						{
+							"search": "^ sí $",
+							"films": [2611, 171],
+							"interviews": [5416, 108],
+							"web": [67, 62]
+						},
+						{
+							"search": "^ abuela $",
+							"films": [9, 5],
+							"interviews": [0, 0],
+							"web": [0, 0]
+						},
+						{
+							"search": "tengo mucha",
+							"films": [24, 22],
+							"interviews": [1, 1],
+							"web": [12, 9]
+						},
+						{
+							"search": "mucha hambre",
+							"films": [13, 12],
+							"interviews": [2, 2],
+							"web": [9, 7]
+						}
+					]
+				},
+				{
+					"text": "Aquí está tu sopa.",
+					"verdict": "fair",
+					"why": "every neighbouring pair of words is common in speech, some pairs are common only with a similar word swapped in (see frames)",
+					"whole": {
+						"search": "aquí está tu sopa",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"frames": [
+						{
+							"search": "{mi,tu} {pan,café,comida,desayuno,cena,leche,sopa,cerveza}",
+							"films": [32, 27],
+							"interviews": [10, 8],
+							"web": [24, 23]
+						}
+					],
+					"parts": [
+						{
+							"search": "aquí está",
+							"films": [231, 105],
+							"interviews": [58, 36],
+							"web": [50, 45]
+						},
+						{
+							"search": "está tu",
+							"films": [53, 41],
+							"interviews": [19, 15],
+							"web": [7, 7]
+						},
+						{
+							"search": "tu sopa",
+							"films": [0, 0],
+							"interviews": [0, 0],
+							"web": [0, 0]
+						}
+					]
+				},
+				{
+					"text": "Gracias, abuela. Está muy rica.",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "gracias abuela está muy rica",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"frames": [
+						{
+							"search": "está {rica,rico,muy rica,muy rico}",
+							"films": [9, 6],
+							"interviews": [5, 3],
+							"web": [1, 1]
+						}
+					],
+					"parts": [
+						{
+							"search": "^ gracias $",
+							"films": [855, 159],
+							"interviews": [55, 31],
+							"web": [292, 246]
+						},
+						{
+							"search": "^ abuela $",
+							"films": [9, 5],
+							"interviews": [0, 0],
+							"web": [0, 0]
+						},
+						{
+							"search": "está muy",
+							"films": [279, 121],
+							"interviews": [234, 79],
+							"web": [289, 258]
+						},
+						{
+							"search": "muy rica",
+							"films": [3, 3],
+							"interviews": [4, 3],
+							"web": [21, 19]
+						}
+					]
+				},
+				{
+					"text": "¿Quieres más?",
+					"verdict": "strong",
+					"why": "\"quieres más\" itself is common in speech",
+					"whole": {
+						"search": "quieres más",
+						"films": [16, 14],
+						"interviews": [2, 2],
+						"web": [12, 12]
+					},
+					"alone": {
+						"films": [3, 3],
+						"interviews": [0, 0],
+						"web": [2, 2]
+					},
+					"frames": [
+						{
+							"search": "quieres {sopa,agua,café,pan,comida,cerveza,un,una,más}",
+							"films": [76, 51],
+							"interviews": [8, 8],
+							"web": [48, 47]
+						}
+					],
+					"examples": {
+						"of": "quieres más",
+						"found": [
+							{
+								"source": "films",
+								"link": "https://www.imdb.com/title/tt0040928/"
+							},
+							{
+								"source": "films",
+								"link": "https://www.imdb.com/title/tt0049023/"
+							},
+							{
+								"source": "interviews",
+								"interview": "101_ME-310-13H-07",
+								"link": "https://lef.colmex.mx/investigaciones/corpus-sociolinguistico/"
+							},
+							{
+								"source": "interviews",
+								"interview": "47_ME-225-21M-03",
+								"link": "https://lef.colmex.mx/investigaciones/corpus-sociolinguistico/"
+							}
+						]
+					}
+				},
+				{
+					"text": "Un poquito, por favor.",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "un poquito por favor",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "un poquito",
+							"films": [135, 56],
+							"interviews": [241, 83],
+							"web": [95, 82]
+						},
+						{
+							"search": "por favor",
+							"films": [1452, 177],
+							"interviews": [88, 36],
+							"web": [813, 656]
+						}
+					]
+				},
+				{
+					"text": "Aquí está. Un poquito.",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "aquí está un poquito",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "aquí está",
+							"films": [231, 105],
+							"interviews": [58, 36],
+							"web": [50, 45]
+						},
+						{
+							"search": "un poquito",
+							"films": [135, 56],
+							"interviews": [241, 83],
+							"web": [95, 82]
+						}
+					]
+				},
+				{
+					"text": "¿Un poquito? Abuela, es mucha sopa.",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together; some pairs are common only with a similar word swapped in (see frames)",
+					"whole": {
+						"search": "un poquito abuela es mucha sopa",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"frames": [
+						{
+							"search": "{mucha,mucho} {sopa,comida,agua,pan,café,leche,carne}",
+							"films": [7, 7],
+							"interviews": [11, 8],
+							"web": [17, 13]
+						}
+					],
+					"parts": [
+						{
+							"search": "un poquito",
+							"films": [135, 56],
+							"interviews": [241, 83],
+							"web": [95, 82]
+						},
+						{
+							"search": "^ abuela $",
+							"films": [9, 5],
+							"interviews": [0, 0],
+							"web": [0, 0]
+						},
+						{
+							"search": "es mucha",
+							"films": [12, 10],
+							"interviews": [19, 14],
+							"web": [16, 16]
+						},
+						{
+							"search": "mucha sopa",
+							"films": [0, 0],
+							"interviews": [0, 0],
+							"web": [0, 0]
+						}
+					]
+				},
+				{
+					"text": "Está rica, ¿no?",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together; some pairs are common only with a similar word swapped in (see frames)",
+					"whole": {
+						"search": "está rica no",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"frames": [
+						{
+							"search": "está {rica,rico,muy rica,muy rico}",
+							"films": [9, 6],
+							"interviews": [5, 3],
+							"web": [1, 1]
+						}
+					],
+					"parts": [
+						{
+							"search": "está rica",
+							"films": [1, 1],
+							"interviews": [2, 1],
+							"web": [0, 0]
+						},
+						{
+							"search": "^ no $",
+							"films": [3294, 178],
+							"interviews": [11482, 108],
+							"web": [288, 217]
+						}
+					]
+				},
+				{
+					"text": "Sí, muy rica. Gracias, abuela.",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "sí muy rica gracias abuela",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "^ sí $",
+							"films": [2611, 171],
+							"interviews": [5416, 108],
+							"web": [67, 62]
+						},
+						{
+							"search": "muy rica",
+							"films": [3, 3],
+							"interviews": [4, 3],
+							"web": [21, 19]
+						},
+						{
+							"search": "^ gracias $",
+							"films": [855, 159],
+							"interviews": [55, 31],
+							"web": [292, 246]
+						},
+						{
+							"search": "^ abuela $",
+							"films": [9, 5],
+							"interviews": [0, 0],
+							"web": [0, 0]
+						}
+					]
+				},
+				{
+					"text": "¿Quieres más?",
+					"verdict": "strong",
+					"why": "\"quieres más\" itself is common in speech",
+					"whole": {
+						"search": "quieres más",
+						"films": [16, 14],
+						"interviews": [2, 2],
+						"web": [12, 12]
+					},
+					"alone": {
+						"films": [3, 3],
+						"interviews": [0, 0],
+						"web": [2, 2]
+					},
+					"frames": [
+						{
+							"search": "quieres {sopa,agua,café,pan,comida,cerveza,un,una,más}",
+							"films": [76, 51],
+							"interviews": [8, 8],
+							"web": [48, 47]
+						}
+					],
+					"examples": {
+						"of": "quieres más",
+						"found": [
+							{
+								"source": "films",
+								"link": "https://www.imdb.com/title/tt0040928/"
+							},
+							{
+								"source": "films",
+								"link": "https://www.imdb.com/title/tt0049023/"
+							},
+							{
+								"source": "interviews",
+								"interview": "101_ME-310-13H-07",
+								"link": "https://lef.colmex.mx/investigaciones/corpus-sociolinguistico/"
+							},
+							{
+								"source": "interviews",
+								"interview": "47_ME-225-21M-03",
+								"link": "https://lef.colmex.mx/investigaciones/corpus-sociolinguistico/"
+							}
+						]
+					}
+				},
+				{
+					"text": "Espérame tantito, abuela.",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "espérame tantito abuela",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "espérame tantito",
+							"films": [11, 10],
+							"interviews": [3, 3],
+							"web": [0, 0]
+						},
+						{
+							"search": "^ abuela $",
+							"films": [9, 5],
+							"interviews": [0, 0],
+							"web": [0, 0]
+						}
+					]
+				}
+			],
+			"choices": [
+				{
+					"decision": "Kept \"está rica\" for food. The first draft said \"está buena\", which can also be said about how a woman looks.",
+					"counts": [
+						{
+							"search": "está {rica,rico,muy rica,muy rico}",
+							"films": [9, 6],
+							"interviews": [5, 3],
+							"web": [1, 1]
+						},
+						{
+							"search": "está buena",
+							"films": [14, 13],
+							"interviews": [3, 3],
+							"web": [3, 3]
+						},
+						{
+							"search": "está muy buena",
+							"films": [1, 1],
+							"interviews": [1, 1],
+							"web": [0, 0]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "story-09",
+			"lines": [
+				{
+					"text": "Pásale, Daniel. ¿Cómo estás?",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "pásale daniel cómo estás",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "^ pásale $",
+							"films": [22, 17],
+							"interviews": [2, 2],
+							"web": [0, 0]
+						},
+						{
+							"search": "cómo estás",
+							"films": [181, 72],
+							"interviews": [19, 13],
+							"web": [22, 15]
+						}
+					]
+				},
+				{
+					"text": "Muy bien, gracias. ¿Te ayudo?",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "muy bien gracias te ayudo",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "muy bien",
+							"films": [830, 159],
+							"interviews": [418, 94],
+							"web": [1189, 834]
+						},
+						{
+							"search": "^ gracias $",
+							"films": [855, 159],
+							"interviews": [55, 31],
+							"web": [292, 246]
+						},
+						{
+							"search": "te ayudo",
+							"films": [35, 27],
+							"interviews": [8, 7],
+							"web": [5, 5]
+						}
+					]
+				},
+				{
+					"text": "No, no te preocupes. Siéntate.",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "no no te preocupes siéntate",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "^ no $",
+							"films": [3294, 178],
+							"interviews": [11482, 108],
+							"web": [288, 217]
+						},
+						{
+							"search": "no te",
+							"films": [2141, 179],
+							"interviews": [867, 96],
+							"web": [1066, 753]
+						},
+						{
+							"search": "te preocupes",
+							"films": [281, 118],
+							"interviews": [51, 25],
+							"web": [92, 78]
+						},
+						{
+							"search": "^ siéntate $",
+							"films": [42, 33],
+							"interviews": [3, 3],
+							"web": [0, 0]
+						}
+					]
+				},
+				{
+					"text": "¿Te ayudo con los trastes?",
+					"verdict": "fair",
+					"why": "every neighbouring pair of words is common in speech",
+					"whole": {
+						"search": "te ayudo con los trastes",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"frames": [
+						{
+							"search": "{ayudas,ayudo,ayuda,ayudar} con {los,las,el,la,eso,esto,mi,tu}",
+							"films": [15, 13],
+							"interviews": [0, 0],
+							"web": [28, 26]
+						}
+					],
+					"parts": [
+						{
+							"search": "te ayudo",
+							"films": [35, 27],
+							"interviews": [8, 7],
+							"web": [5, 5]
+						},
+						{
+							"search": "ayudo con",
+							"films": [5, 5],
+							"interviews": [1, 1],
+							"web": [3, 2]
+						},
+						{
+							"search": "con los",
+							"films": [302, 124],
+							"interviews": [326, 97],
+							"web": [5427, 4016]
+						},
+						{
+							"search": "los trastes",
+							"films": [3, 2],
+							"interviews": [10, 5],
+							"web": [3, 3]
+						}
+					]
+				},
+				{
+					"text": "No, gracias. ¿Quieres un café?",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "no gracias quieres un café",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"frames": [
+						{
+							"search": "quieres {sopa,agua,café,pan,comida,cerveza,un,una,más}",
+							"films": [76, 51],
+							"interviews": [8, 8],
+							"web": [48, 47]
+						}
+					],
+					"parts": [
+						{
+							"search": "^ no $",
+							"films": [3294, 178],
+							"interviews": [11482, 108],
+							"web": [288, 217]
+						},
+						{
+							"search": "^ gracias $",
+							"films": [855, 159],
+							"interviews": [55, 31],
+							"web": [292, 246]
+						},
+						{
+							"search": "quieres un",
+							"films": [42, 32],
+							"interviews": [2, 2],
+							"web": [19, 18]
+						},
+						{
+							"search": "un café",
+							"films": [24, 19],
+							"interviews": [9, 7],
+							"web": [103, 101]
+						}
+					]
+				},
+				{
+					"text": "Sí, por favor. ¿Te ayudo?",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "sí por favor te ayudo",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "^ sí $",
+							"films": [2611, 171],
+							"interviews": [5416, 108],
+							"web": [67, 62]
+						},
+						{
+							"search": "por favor",
+							"films": [1452, 177],
+							"interviews": [88, 36],
+							"web": [813, 656]
+						},
+						{
+							"search": "te ayudo",
+							"films": [35, 27],
+							"interviews": [8, 7],
+							"web": [5, 5]
+						}
+					]
+				},
+				{
+					"text": "Daniel, siéntate, por favor.",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "daniel siéntate por favor",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "^ siéntate $",
+							"films": [42, 33],
+							"interviews": [3, 3],
+							"web": [0, 0]
+						},
+						{
+							"search": "por favor",
+							"films": [1452, 177],
+							"interviews": [88, 36],
+							"web": [813, 656]
+						}
+					]
+				},
+				{
+					"text": "Está bien, está bien.",
+					"verdict": "strong",
+					"why": "the whole sentence is common in speech",
+					"whole": {
+						"search": "está bien está bien",
+						"films": [20, 16],
+						"interviews": [6, 5],
+						"web": [0, 0]
+					},
+					"alone": {
+						"films": [10, 10],
+						"interviews": [1, 1],
+						"web": [0, 0]
+					},
+					"examples": {
+						"of": "está bien está bien",
+						"found": [
+							{
+								"source": "films",
+								"link": "https://www.imdb.com/title/tt0040928/"
+							},
+							{
+								"source": "films",
+								"link": "https://www.imdb.com/title/tt0079851/"
+							},
+							{
+								"source": "interviews",
+								"interview": "68_ME-228-23M-03",
+								"link": "https://lef.colmex.mx/investigaciones/corpus-sociolinguistico/"
+							},
+							{
+								"source": "interviews",
+								"interview": "85_ME-114-12H-00",
+								"link": "https://lef.colmex.mx/investigaciones/corpus-sociolinguistico/"
+							}
+						]
+					}
+				},
+				{
+					"text": "Aquí está tu café.",
+					"verdict": "fair",
+					"why": "every neighbouring pair of words is common in speech, some pairs are common only with a similar word swapped in (see frames)",
+					"whole": {
+						"search": "aquí está tu café",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"frames": [
+						{
+							"search": "{mi,tu} {pan,café,comida,desayuno,cena,leche,sopa,cerveza}",
+							"films": [32, 27],
+							"interviews": [10, 8],
+							"web": [24, 23]
+						}
+					],
+					"parts": [
+						{
+							"search": "aquí está",
+							"films": [231, 105],
+							"interviews": [58, 36],
+							"web": [50, 45]
+						},
+						{
+							"search": "está tu",
+							"films": [53, 41],
+							"interviews": [19, 15],
+							"web": [7, 7]
+						},
+						{
+							"search": "tu café",
+							"films": [4, 4],
+							"interviews": [0, 0],
+							"web": [1, 1]
+						}
+					]
+				},
+				{
+					"text": "Gracias. ¿Me das un poquito más?",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "gracias me das un poquito más",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "^ gracias $",
+							"films": [855, 159],
+							"interviews": [55, 31],
+							"web": [292, 246]
+						},
+						{
+							"search": "me das",
+							"films": [49, 37],
+							"interviews": [16, 13],
+							"web": [12, 12]
+						},
+						{
+							"search": "das un",
+							"films": [20, 18],
+							"interviews": [2, 2],
+							"web": [6, 6]
+						},
+						{
+							"search": "un poquito",
+							"films": [135, 56],
+							"interviews": [241, 83],
+							"web": [95, 82]
+						},
+						{
+							"search": "poquito más",
+							"films": [20, 15],
+							"interviews": [86, 53],
+							"web": [13, 13]
+						}
+					]
+				},
+				{
+					"text": "Claro que sí. ¿Me ayudas con los trastes?",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together; some pairs are common only with a similar word swapped in (see frames)",
+					"whole": {
+						"search": "claro que sí me ayudas con los trastes",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"frames": [
+						{
+							"search": "{ayudas,ayudo,ayuda,ayudar} con {los,las,el,la,eso,esto,mi,tu}",
+							"films": [15, 13],
+							"interviews": [0, 0],
+							"web": [28, 26]
+						},
+						{
+							"search": "me ayudas {en,a,con} *",
+							"films": [11, 11],
+							"interviews": [0, 0],
+							"web": [1, 1]
+						}
+					],
+					"parts": [
+						{
+							"search": "claro que",
+							"films": [339, 115],
+							"interviews": [116, 55],
+							"web": [566, 461]
+						},
+						{
+							"search": "que sí",
+							"films": [434, 136],
+							"interviews": [896, 105],
+							"web": [413, 360]
+						},
+						{
+							"search": "me ayudas",
+							"films": [21, 20],
+							"interviews": [1, 1],
+							"web": [1, 1]
+						},
+						{
+							"search": "ayudas con",
+							"films": [4, 4],
+							"interviews": [0, 0],
+							"web": [1, 1]
+						},
+						{
+							"search": "con los",
+							"films": [302, 124],
+							"interviews": [326, 97],
+							"web": [5427, 4016]
+						},
+						{
+							"search": "los trastes",
+							"films": [3, 2],
+							"interviews": [10, 5],
+							"web": [3, 3]
+						}
+					]
+				},
+				{
+					"text": "Espérame tantito. Estoy muy cansado.",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "espérame tantito estoy muy cansado",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "espérame tantito",
+							"films": [11, 10],
+							"interviews": [3, 3],
+							"web": [0, 0]
+						},
+						{
+							"search": "estoy muy",
+							"films": [110, 74],
+							"interviews": [42, 27],
+							"web": [133, 119]
+						},
+						{
+							"search": "muy cansado",
+							"films": [14, 13],
+							"interviews": [12, 10],
+							"web": [3, 3]
+						}
+					]
+				}
+			],
+			"choices": [
+				{
+					"decision": "Kept trastes for the dishes to wash. Platos is also understood.",
+					"counts": [
+						{
+							"search": "los trastes",
+							"films": [3, 2],
+							"interviews": [10, 5],
+							"web": [3, 3]
+						},
+						{
+							"search": "los platos",
+							"films": [9, 6],
+							"interviews": [3, 3],
+							"web": [66, 55]
+						},
+						{
+							"search": "lavar los trastes",
+							"films": [2, 2],
+							"interviews": [5, 2],
+							"web": [1, 1]
+						},
+						{
+							"search": "lavar los platos",
+							"films": [1, 1],
+							"interviews": [0, 0],
+							"web": [3, 2]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "story-10",
+			"lines": [
+				{
+					"text": "Provecho, Carlos.",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "provecho carlos",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "^ provecho $",
+							"films": [4, 3],
+							"interviews": [0, 0],
+							"web": [1, 1]
+						}
+					]
+				},
+				{
+					"text": "Gracias. ¿Dónde están los niños?",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "gracias dónde están los niños",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "^ gracias $",
+							"films": [855, 159],
+							"interviews": [55, 31],
+							"web": [292, 246]
+						},
+						{
+							"search": "dónde están",
+							"films": [78, 45],
+							"interviews": [16, 13],
+							"web": [60, 42]
+						},
+						{
+							"search": "están los",
+							"films": [67, 49],
+							"interviews": [46, 28],
+							"web": [127, 112]
+						},
+						{
+							"search": "los niños",
+							"films": [212, 71],
+							"interviews": [267, 66],
+							"web": [1873, 1068]
+						}
+					]
+				},
+				{
+					"text": "Están jugando. No te preocupes.",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together; some pairs are common only with a similar word swapped in (see frames)",
+					"whole": {
+						"search": "están jugando no te preocupes",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"frames": [
+						{
+							"search": "{estamos,están,estaban,estaba,estás,estoy} jugando",
+							"films": [20, 16],
+							"interviews": [13, 9],
+							"web": [16, 16]
+						}
+					],
+					"parts": [
+						{
+							"search": "están jugando",
+							"films": [3, 3],
+							"interviews": [1, 1],
+							"web": [5, 5]
+						},
+						{
+							"search": "no te",
+							"films": [2141, 179],
+							"interviews": [867, 96],
+							"web": [1066, 753]
+						},
+						{
+							"search": "te preocupes",
+							"films": [281, 118],
+							"interviews": [51, 25],
+							"web": [92, 78]
+						}
+					]
+				},
+				{
+					"text": "No oigo nada, Ana.",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together; some pairs are common only with a similar word swapped in (see frames)",
+					"whole": {
+						"search": "no oigo nada ana",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"frames": [
+						{
+							"search": "no {oigo,escucho,veo,siento} nada",
+							"films": [24, 18],
+							"interviews": [2, 2],
+							"web": [2, 2]
+						}
+					],
+					"parts": [
+						{
+							"search": "no oigo",
+							"films": [11, 9],
+							"interviews": [3, 1],
+							"web": [0, 0]
+						},
+						{
+							"search": "oigo nada",
+							"films": [4, 3],
+							"interviews": [0, 0],
+							"web": [0, 0]
+						}
+					]
+				},
+				{
+					"text": "Qué bueno. ¿Quieres más café?",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together; some pairs are common only with a similar word swapped in (see frames)",
+					"whole": {
+						"search": "qué bueno quieres más café",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"frames": [
+						{
+							"search": "más {pan,tacos,café,sopa,tortillas,agua,cerveza,vino,leche,azúcar,pastel,comida}",
+							"films": [23, 19],
+							"interviews": [4, 4],
+							"web": [22, 22]
+						},
+						{
+							"search": "quieres {sopa,agua,café,pan,comida,cerveza,un,una,más}",
+							"films": [76, 51],
+							"interviews": [8, 8],
+							"web": [48, 47]
+						}
+					],
+					"parts": [
+						{
+							"search": "qué bueno",
+							"films": [166, 72],
+							"interviews": [283, 78],
+							"web": [36, 32]
+						},
+						{
+							"search": "quieres más",
+							"films": [16, 14],
+							"interviews": [2, 2],
+							"web": [12, 12]
+						},
+						{
+							"search": "más café",
+							"films": [3, 3],
+							"interviews": [0, 0],
+							"web": [0, 0]
+						}
+					]
+				},
+				{
+					"text": "Espérame tantito. Sofía, ¿todo bien?",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "espérame tantito sofía todo bien",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "espérame tantito",
+							"films": [11, 10],
+							"interviews": [3, 3],
+							"web": [0, 0]
+						},
+						{
+							"search": "todo bien",
+							"films": [107, 44],
+							"interviews": [25, 19],
+							"web": [47, 38]
+						}
+					]
+				},
+				{
+					"text": "Sí, papá. Estamos jugando con un perro.",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "sí papá estamos jugando con un perro",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"frames": [
+						{
+							"search": "{estamos,están,estaban,estaba,estás,estoy} jugando",
+							"films": [20, 16],
+							"interviews": [13, 9],
+							"web": [16, 16]
+						},
+						{
+							"search": "con {un,el,mi,tu,su} {perro,perrito,gato,perros,caballo}",
+							"films": [18, 10],
+							"interviews": [5, 4],
+							"web": [20, 17]
+						}
+					],
+					"parts": [
+						{
+							"search": "^ sí $",
+							"films": [2611, 171],
+							"interviews": [5416, 108],
+							"web": [67, 62]
+						},
+						{
+							"search": "^ papá $",
+							"films": [140, 56],
+							"interviews": [4, 3],
+							"web": [0, 0]
+						},
+						{
+							"search": "estamos jugando",
+							"films": [5, 4],
+							"interviews": [1, 1],
+							"web": [4, 4]
+						},
+						{
+							"search": "jugando con",
+							"films": [12, 12],
+							"interviews": [8, 7],
+							"web": [14, 14]
+						},
+						{
+							"search": "con un",
+							"films": [297, 128],
+							"interviews": [222, 88],
+							"web": [5977, 4174]
+						},
+						{
+							"search": "un perro",
+							"films": [69, 36],
+							"interviews": [8, 6],
+							"web": [88, 55]
+						}
+					]
+				},
+				{
+					"text": "¿Con un perro? Qué bueno.",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "con un perro qué bueno",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"frames": [
+						{
+							"search": "con {un,el,mi,tu,su} {perro,perrito,gato,perros,caballo}",
+							"films": [18, 10],
+							"interviews": [5, 4],
+							"web": [20, 17]
+						}
+					],
+					"parts": [
+						{
+							"search": "con un",
+							"films": [297, 128],
+							"interviews": [222, 88],
+							"web": [5977, 4174]
+						},
+						{
+							"search": "un perro",
+							"films": [69, 36],
+							"interviews": [8, 6],
+							"web": [88, 55]
+						},
+						{
+							"search": "qué bueno",
+							"films": [166, 72],
+							"interviews": [283, 78],
+							"web": [36, 32]
+						}
+					]
+				},
+				{
+					"text": "Carlos, no tenemos perro.",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together; some pairs are common only with a similar word swapped in (see frames)",
+					"whole": {
+						"search": "carlos no tenemos perro",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"frames": [
+						{
+							"search": "no {tenemos,tengo,tienes,tiene} {perro,coche,carro,casa,teléfono,tele,hijos,dinero,luz,agua}",
+							"films": [31, 24],
+							"interviews": [27, 19],
+							"web": [11, 11]
+						},
+						{
+							"search": "{tenemos,tengo,tienes,tiene,tienen} {perro,perros,gato,coche,carro,casa,teléfono,tele,un,hijos}",
+							"films": [433, 150],
+							"interviews": [353, 97],
+							"web": [2096, 1675]
+						}
+					],
+					"parts": [
+						{
+							"search": "no tenemos",
+							"films": [104, 63],
+							"interviews": [44, 32],
+							"web": [261, 219]
+						},
+						{
+							"search": "tenemos perro",
+							"films": [0, 0],
+							"interviews": [0, 0],
+							"web": [0, 0]
+						}
+					]
+				},
+				{
+					"text": "Sofía, no tenemos perro.",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together; some pairs are common only with a similar word swapped in (see frames)",
+					"whole": {
+						"search": "sofía no tenemos perro",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"frames": [
+						{
+							"search": "no {tenemos,tengo,tienes,tiene} {perro,coche,carro,casa,teléfono,tele,hijos,dinero,luz,agua}",
+							"films": [31, 24],
+							"interviews": [27, 19],
+							"web": [11, 11]
+						},
+						{
+							"search": "{tenemos,tengo,tienes,tiene,tienen} {perro,perros,gato,coche,carro,casa,teléfono,tele,un,hijos}",
+							"films": [433, 150],
+							"interviews": [353, 97],
+							"web": [2096, 1675]
+						}
+					],
+					"parts": [
+						{
+							"search": "no tenemos",
+							"films": [104, 63],
+							"interviews": [44, 32],
+							"web": [261, 219]
+						},
+						{
+							"search": "tenemos perro",
+							"films": [0, 0],
+							"interviews": [0, 0],
+							"web": [0, 0]
+						}
+					]
+				},
+				{
+					"text": "Ya tenemos perro, papá.",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together; some pairs are common only with a similar word swapped in (see frames)",
+					"whole": {
+						"search": "ya tenemos perro papá",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"frames": [
+						{
+							"search": "{tenemos,tengo,tienes,tiene,tienen} {perro,perros,gato,coche,carro,casa,teléfono,tele,un,hijos}",
+							"films": [433, 150],
+							"interviews": [353, 97],
+							"web": [2096, 1675]
+						}
+					],
+					"parts": [
+						{
+							"search": "ya tenemos",
+							"films": [24, 20],
+							"interviews": [24, 18],
+							"web": [51, 47]
+						},
+						{
+							"search": "tenemos perro",
+							"films": [0, 0],
+							"interviews": [0, 0],
+							"web": [0, 0]
+						},
+						{
+							"search": "^ papá $",
+							"films": [140, 56],
+							"interviews": [4, 3],
+							"web": [0, 0]
+						}
+					]
+				}
+			],
+			"choices": [
+				{
+					"decision": "Kept \"no oigo nada\". It was found 4 times in 3 films, just under the limit.",
+					"counts": [
+						{
+							"search": "no oigo nada",
+							"films": [4, 3],
+							"interviews": [0, 0],
+							"web": [0, 0]
+						},
+						{
+							"search": "no se oye nada",
+							"films": [3, 2],
+							"interviews": [1, 1],
+							"web": [2, 2]
+						},
+						{
+							"search": "no {oigo,escucho,veo,siento} nada",
+							"films": [24, 18],
+							"interviews": [2, 2],
+							"web": [2, 2]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "story-11",
+			"lines": [
+				{
+					"text": "Abuelo, ¿me oyes?",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "abuelo me oyes",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "^ abuelo $",
+							"films": [4, 2],
+							"interviews": [1, 1],
+							"web": [3, 2]
+						},
+						{
+							"search": "me oyes",
+							"films": [26, 18],
+							"interviews": [0, 0],
+							"web": [2, 2]
+						}
+					]
+				},
+				{
+					"text": "Sí, te oigo. ¿Qué pasó?",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "sí te oigo qué pasó",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "^ sí $",
+							"films": [2611, 171],
+							"interviews": [5416, 108],
+							"web": [67, 62]
+						},
+						{
+							"search": "te oigo",
+							"films": [10, 9],
+							"interviews": [1, 1],
+							"web": [1, 1]
+						},
+						{
+							"search": "qué pasó",
+							"films": [510, 127],
+							"interviews": [143, 60],
+							"web": [51, 43]
+						}
+					]
+				},
+				{
+					"text": "Ya tengo tres años.",
+					"verdict": "fair",
+					"why": "every neighbouring pair of words is common in speech",
+					"whole": {
+						"search": "ya tengo tres años",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "ya tengo",
+							"films": [53, 35],
+							"interviews": [68, 42],
+							"web": [32, 26]
+						},
+						{
+							"search": "tengo tres",
+							"films": [5, 4],
+							"interviews": [18, 16],
+							"web": [3, 3]
+						},
+						{
+							"search": "tres años",
+							"films": [34, 27],
+							"interviews": [151, 68],
+							"web": [485, 368]
+						}
+					]
+				},
+				{
+					"text": "¿Ya tienes tres años? Qué bueno.",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "ya tienes tres años qué bueno",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "ya tienes",
+							"films": [18, 15],
+							"interviews": [35, 23],
+							"web": [93, 62]
+						},
+						{
+							"search": "tienes tres",
+							"films": [3, 2],
+							"interviews": [4, 4],
+							"web": [2, 2]
+						},
+						{
+							"search": "tres años",
+							"films": [34, 27],
+							"interviews": [151, 68],
+							"web": [485, 368]
+						},
+						{
+							"search": "qué bueno",
+							"films": [166, 72],
+							"interviews": [283, 78],
+							"web": [36, 32]
+						}
+					]
+				},
+				{
+					"text": "Abuelo, ¿y tú cuántos años tienes?",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "abuelo y tú cuántos años tienes",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "^ abuelo $",
+							"films": [4, 2],
+							"interviews": [1, 1],
+							"web": [3, 2]
+						},
+						{
+							"search": "y tú",
+							"films": [504, 143],
+							"interviews": [269, 79],
+							"web": [56, 53]
+						},
+						{
+							"search": "tú cuántos",
+							"films": [1, 1],
+							"interviews": [9, 9],
+							"web": [0, 0]
+						},
+						{
+							"search": "cuántos años",
+							"films": [53, 38],
+							"interviews": [170, 72],
+							"web": [4, 4]
+						},
+						{
+							"search": "años tienes",
+							"films": [29, 21],
+							"interviews": [15, 14],
+							"web": [1, 1]
+						}
+					]
+				},
+				{
+					"text": "Tengo muchos años, Sofía.",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "tengo muchos años sofía",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "tengo muchos",
+							"films": [13, 12],
+							"interviews": [18, 17],
+							"web": [8, 7]
+						},
+						{
+							"search": "muchos años",
+							"films": [54, 44],
+							"interviews": [90, 46],
+							"web": [285, 261]
+						}
+					]
+				},
+				{
+					"text": "¿Muchos? ¿Cuántos?",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "muchos cuántos",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "^ muchos $",
+							"films": [3, 3],
+							"interviews": [8, 5],
+							"web": [0, 0]
+						},
+						{
+							"search": "^ cuántos $",
+							"films": [6, 6],
+							"interviews": [11, 9],
+							"web": [3, 3]
+						}
+					]
+				},
+				{
+					"text": "Tengo setenta años.",
+					"verdict": "strong",
+					"why": "same sentence with one word swapped: tengo {veinte,treinta,cuarenta,cincuenta,sesenta,setenta,ochenta,quince,diez,dieciocho} años",
+					"whole": {
+						"search": "tengo setenta años",
+						"films": [0, 0],
+						"interviews": [1, 1],
+						"web": [0, 0]
+					},
+					"alone": {
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"frames": [
+						{
+							"search": "tengo {veinte,treinta,cuarenta,cincuenta,sesenta,setenta,ochenta,quince,diez,dieciocho} años",
+							"films": [1, 1],
+							"interviews": [10, 7],
+							"web": [0, 0]
+						}
+					],
+					"examples": {
+						"of": "tengo {veinte,treinta,cuarenta,cincuenta,sesenta,setenta,ochenta,quince,diez,dieciocho} años",
+						"found": [
+							{
+								"source": "films",
+								"link": "https://www.imdb.com/title/tt0039662/"
+							},
+							{
+								"source": "interviews",
+								"interview": "104_ME-191-13M-01",
+								"link": "https://lef.colmex.mx/investigaciones/corpus-sociolinguistico/"
+							},
+							{
+								"source": "interviews",
+								"interview": "18_ME-257-32H-05",
+								"link": "https://lef.colmex.mx/investigaciones/corpus-sociolinguistico/"
+							}
+						]
+					}
+				},
+				{
+					"text": "¿Setenta? ¿Más de tres?",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "setenta más de tres",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "^ setenta $",
+							"films": [1, 1],
+							"interviews": [3, 2],
+							"web": [0, 0]
+						},
+						{
+							"search": "más de",
+							"films": [190, 101],
+							"interviews": [199, 86],
+							"web": [6340, 4301]
+						},
+						{
+							"search": "de tres",
+							"films": [29, 26],
+							"interviews": [45, 30],
+							"web": [952, 814]
+						}
+					]
+				},
+				{
+					"text": "Sí, un poquito más.",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "sí un poquito más",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "^ sí $",
+							"films": [2611, 171],
+							"interviews": [5416, 108],
+							"web": [67, 62]
+						},
+						{
+							"search": "un poquito",
+							"films": [135, 56],
+							"interviews": [241, 83],
+							"web": [95, 82]
+						},
+						{
+							"search": "poquito más",
+							"films": [20, 15],
+							"interviews": [86, 53],
+							"web": [13, 13]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "story-12",
+			"lines": [
+				{
+					"text": "Papá, ¿qué es esto?",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "papá qué es esto",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "^ papá $",
+							"films": [140, 56],
+							"interviews": [4, 3],
+							"web": [0, 0]
+						},
+						{
+							"search": "qué es",
+							"films": [449, 136],
+							"interviews": [244, 85],
+							"web": [2247, 707]
+						},
+						{
+							"search": "es esto",
+							"films": [100, 64],
+							"interviews": [21, 16],
+							"web": [1553, 226]
+						}
+					]
+				},
+				{
+					"text": "Es una foto de mi boda.",
+					"verdict": "fair",
+					"why": "every neighbouring pair of words is common in speech",
+					"whole": {
+						"search": "es una foto de mi boda",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "es una",
+							"films": [811, 170],
+							"interviews": [623, 103],
+							"web": [6293, 4178]
+						},
+						{
+							"search": "una foto",
+							"films": [51, 23],
+							"interviews": [12, 9],
+							"web": [462, 421]
+						},
+						{
+							"search": "foto de",
+							"films": [18, 15],
+							"interviews": [3, 1],
+							"web": [362, 238]
+						},
+						{
+							"search": "de mi",
+							"films": [800, 168],
+							"interviews": [569, 95],
+							"web": [1045, 652]
+						},
+						{
+							"search": "mi boda",
+							"films": [11, 6],
+							"interviews": [8, 3],
+							"web": [10, 7]
+						}
+					]
+				},
+				{
+					"text": "¿Y quién es ella?",
+					"verdict": "fair",
+					"why": "every neighbouring pair of words is common in speech",
+					"whole": {
+						"search": "y quién es ella",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "y quién",
+							"films": [54, 40],
+							"interviews": [60, 38],
+							"web": [55, 49]
+						},
+						{
+							"search": "quién es",
+							"films": [319, 130],
+							"interviews": [55, 34],
+							"web": [151, 121]
+						},
+						{
+							"search": "es ella",
+							"films": [30, 25],
+							"interviews": [5, 5],
+							"web": [7, 7]
+						}
+					]
+				},
+				{
+					"text": "Es mi esposa. Es tu mamá.",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "es mi esposa es tu mamá",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "es mi",
+							"films": [469, 159],
+							"interviews": [161, 63],
+							"web": [200, 161]
+						},
+						{
+							"search": "mi esposa",
+							"films": [64, 42],
+							"interviews": [117, 26],
+							"web": [58, 45]
+						},
+						{
+							"search": "es tu",
+							"films": [241, 106],
+							"interviews": [105, 52],
+							"web": [288, 216]
+						},
+						{
+							"search": "tu mamá",
+							"films": [206, 79],
+							"interviews": [171, 43],
+							"web": [7, 7]
+						}
+					]
+				},
+				{
+					"text": "¿Mi mamá? ¿Y quién es él?",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "mi mamá y quién es él",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "mi mamá",
+							"films": [307, 92],
+							"interviews": [1162, 88],
+							"web": [66, 48]
+						},
+						{
+							"search": "y quién",
+							"films": [54, 40],
+							"interviews": [60, 38],
+							"web": [55, 49]
+						},
+						{
+							"search": "quién es",
+							"films": [319, 130],
+							"interviews": [55, 34],
+							"web": [151, 121]
+						},
+						{
+							"search": "es él",
+							"films": [48, 35],
+							"interviews": [13, 11],
+							"web": [9, 9]
+						}
+					]
+				},
+				{
+					"text": "Es el hermano de tu mamá.",
+					"verdict": "fair",
+					"why": "every neighbouring pair of words is common in speech",
+					"whole": {
+						"search": "es el hermano de tu mamá",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "es el",
+							"films": [972, 176],
+							"interviews": [676, 105],
+							"web": [6199, 4127]
+						},
+						{
+							"search": "el hermano",
+							"films": [9, 7],
+							"interviews": [11, 9],
+							"web": [53, 46]
+						},
+						{
+							"search": "hermano de",
+							"films": [15, 10],
+							"interviews": [22, 15],
+							"web": [71, 61]
+						},
+						{
+							"search": "de tu",
+							"films": [449, 138],
+							"interviews": [169, 63],
+							"web": [2008, 1167]
+						},
+						{
+							"search": "tu mamá",
+							"films": [206, 79],
+							"interviews": [171, 43],
+							"web": [7, 7]
+						}
+					]
+				},
+				{
+					"text": "¿Y yo? ¿Dónde estoy yo?",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "y yo dónde estoy yo",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "y yo",
+							"films": [820, 168],
+							"interviews": [1111, 105],
+							"web": [402, 285]
+						},
+						{
+							"search": "dónde estoy",
+							"films": [22, 19],
+							"interviews": [7, 7],
+							"web": [2, 2]
+						},
+						{
+							"search": "estoy yo",
+							"films": [12, 11],
+							"interviews": [20, 15],
+							"web": [4, 4]
+						}
+					]
+				},
+				{
+					"text": "Tú no estás en la foto, Sofía.",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "tú no estás en la foto sofía",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "tú no",
+							"films": [344, 134],
+							"interviews": [163, 59],
+							"web": [77, 74]
+						},
+						{
+							"search": "no estás",
+							"films": [76, 56],
+							"interviews": [46, 32],
+							"web": [83, 68]
+						},
+						{
+							"search": "estás en",
+							"films": [58, 40],
+							"interviews": [44, 30],
+							"web": [144, 138]
+						},
+						{
+							"search": "en la",
+							"films": [2481, 185],
+							"interviews": [3089, 108],
+							"web": [44830, 15917]
+						},
+						{
+							"search": "la foto",
+							"films": [33, 23],
+							"interviews": [6, 4],
+							"web": [331, 185]
+						}
+					]
+				},
+				{
+					"text": "¿Por qué no?",
+					"verdict": "strong",
+					"why": "\"por qué no\" itself is common in speech",
+					"whole": {
+						"search": "por qué no",
+						"films": [574, 146],
+						"interviews": [162, 72],
+						"web": [198, 171]
+					},
+					"alone": {
+						"films": [53, 43],
+						"interviews": [8, 8],
+						"web": [11, 11]
+					},
+					"examples": {
+						"of": "por qué no",
+						"found": [
+							{
+								"source": "films",
+								"link": "https://www.imdb.com/title/tt0022339/"
+							},
+							{
+								"source": "films",
+								"link": "https://www.imdb.com/title/tt0032186/"
+							},
+							{
+								"source": "interviews",
+								"interview": "100_ME-309-13H-07",
+								"link": "https://lef.colmex.mx/investigaciones/corpus-sociolinguistico/"
+							},
+							{
+								"source": "interviews",
+								"interview": "101_ME-310-13H-07",
+								"link": "https://lef.colmex.mx/investigaciones/corpus-sociolinguistico/"
+							}
+						]
+					}
+				},
+				{
+					"text": "Es mi boda, Sofía.",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "es mi boda sofía",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "es mi",
+							"films": [469, 159],
+							"interviews": [161, 63],
+							"web": [200, 161]
+						},
+						{
+							"search": "mi boda",
+							"films": [11, 6],
+							"interviews": [8, 3],
+							"web": [10, 7]
+						}
+					]
+				},
+				{
+					"text": "Sí, papá. Y la boda de mi mamá.",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "sí papá y la boda de mi mamá",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "^ sí $",
+							"films": [2611, 171],
+							"interviews": [5416, 108],
+							"web": [67, 62]
+						},
+						{
+							"search": "^ papá $",
+							"films": [140, 56],
+							"interviews": [4, 3],
+							"web": [0, 0]
+						},
+						{
+							"search": "y la",
+							"films": [592, 157],
+							"interviews": [754, 107],
+							"web": [13207, 7356]
+						},
+						{
+							"search": "la boda",
+							"films": [53, 22],
+							"interviews": [27, 9],
+							"web": [182, 78]
+						},
+						{
+							"search": "boda de",
+							"films": [5, 4],
+							"interviews": [4, 4],
+							"web": [82, 41]
+						},
+						{
+							"search": "de mi",
+							"films": [800, 168],
+							"interviews": [569, 95],
+							"web": [1045, 652]
+						},
+						{
+							"search": "mi mamá",
+							"films": [307, 92],
+							"interviews": [1162, 88],
+							"web": [66, 48]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "story-13",
+			"lines": [
+				{
+					"text": "Con permiso. Buenas noches.",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "con permiso buenas noches",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "con permiso",
+							"films": [183, 84],
+							"interviews": [11, 10],
+							"web": [28, 23]
+						},
+						{
+							"search": "buenas noches",
+							"films": [318, 102],
+							"interviews": [24, 7],
+							"web": [267, 113]
+						}
+					]
+				},
+				{
+					"text": "Buenas noches. ¿Vives aquí?",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "buenas noches vives aquí",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "buenas noches",
+							"films": [318, 102],
+							"interviews": [24, 7],
+							"web": [267, 113]
+						},
+						{
+							"search": "vives aquí",
+							"films": [5, 4],
+							"interviews": [2, 2],
+							"web": [0, 0]
+						}
+					]
+				},
+				{
+					"text": "Sí, vivo aquí. Me llamo Ana.",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "sí vivo aquí me llamo ana",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "^ sí $",
+							"films": [2611, 171],
+							"interviews": [5416, 108],
+							"web": [67, 62]
+						},
+						{
+							"search": "vivo aquí",
+							"films": [6, 5],
+							"interviews": [5, 5],
+							"web": [2, 2]
+						},
+						{
+							"search": "me llamo",
+							"films": [67, 50],
+							"interviews": [6, 4],
+							"web": [48, 34]
+						}
+					]
+				},
+				{
+					"text": "Mucho gusto, Ana. Me llamo Daniel.",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "mucho gusto ana me llamo daniel",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "mucho gusto",
+							"films": [186, 85],
+							"interviews": [24, 19],
+							"web": [81, 70]
+						},
+						{
+							"search": "me llamo",
+							"films": [67, 50],
+							"interviews": [6, 4],
+							"web": [48, 34]
+						}
+					]
+				},
+				{
+					"text": "¿Y con quién vives, Daniel?",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together; some pairs are common only with a similar word swapped in (see frames)",
+					"whole": {
+						"search": "y con quién vives daniel",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"frames": [
+						{
+							"search": "con quién {vives,vive,vas,estás,hablas,vienes,fuiste,andas}",
+							"films": [10, 9],
+							"interviews": [4, 4],
+							"web": [1, 1]
+						}
+					],
+					"parts": [
+						{
+							"search": "y con",
+							"films": [217, 110],
+							"interviews": [246, 93],
+							"web": [3040, 2391]
+						},
+						{
+							"search": "con quién",
+							"films": [78, 50],
+							"interviews": [56, 33],
+							"web": [34, 31]
+						},
+						{
+							"search": "quién vives",
+							"films": [3, 3],
+							"interviews": [1, 1],
+							"web": [0, 0]
+						}
+					]
+				},
+				{
+					"text": "Con mis papás y mi hermana. ¿Y tú?",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "con mis papás y mi hermana y tú",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "con mis",
+							"films": [64, 49],
+							"interviews": [136, 59],
+							"web": [108, 89]
+						},
+						{
+							"search": "mis papás",
+							"films": [58, 23],
+							"interviews": [93, 36],
+							"web": [13, 11]
+						},
+						{
+							"search": "papás y",
+							"films": [5, 4],
+							"interviews": [20, 12],
+							"web": [12, 11]
+						},
+						{
+							"search": "y mi",
+							"films": [143, 78],
+							"interviews": [402, 79],
+							"web": [187, 155]
+						},
+						{
+							"search": "mi hermana",
+							"films": [88, 40],
+							"interviews": [287, 56],
+							"web": [36, 29]
+						},
+						{
+							"search": "y tú",
+							"films": [504, 143],
+							"interviews": [269, 79],
+							"web": [56, 53]
+						}
+					]
+				},
+				{
+					"text": "Con mi esposo y mis hijos.",
+					"verdict": "fair",
+					"why": "every neighbouring pair of words is common in speech",
+					"whole": {
+						"search": "con mi esposo y mis hijos",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "con mi",
+							"films": [236, 123],
+							"interviews": [422, 86],
+							"web": [341, 251]
+						},
+						{
+							"search": "mi esposo",
+							"films": [38, 20],
+							"interviews": [134, 27],
+							"web": [38, 34]
+						},
+						{
+							"search": "esposo y",
+							"films": [8, 5],
+							"interviews": [22, 17],
+							"web": [24, 23]
+						},
+						{
+							"search": "y mis",
+							"films": [30, 27],
+							"interviews": [44, 31],
+							"web": [49, 48]
+						},
+						{
+							"search": "mis hijos",
+							"films": [54, 30],
+							"interviews": [208, 52],
+							"web": [74, 51]
+						}
+					]
+				},
+				{
+					"text": "Ana, ¿quién canta en la noche?",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together; some pairs are common only with a similar word swapped in (see frames)",
+					"whole": {
+						"search": "ana quién canta en la noche",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"frames": [
+						{
+							"search": "quién {canta,cantó,cantaba,habla,vive,viene,toca,llama,grita,llora}",
+							"films": [41, 35],
+							"interviews": [3, 3],
+							"web": [4, 4]
+						},
+						{
+							"search": "{canta,cantas,cantar,canto,cantan,cantaba} {en,con} {la,el,las,los} *",
+							"films": [5, 5],
+							"interviews": [4, 4],
+							"web": [14, 13]
+						}
+					],
+					"parts": [
+						{
+							"search": "quién canta",
+							"films": [0, 0],
+							"interviews": [0, 0],
+							"web": [0, 0]
+						},
+						{
+							"search": "canta en",
+							"films": [2, 2],
+							"interviews": [0, 0],
+							"web": [7, 6]
+						},
+						{
+							"search": "en la",
+							"films": [2481, 185],
+							"interviews": [3089, 108],
+							"web": [44830, 15917]
+						},
+						{
+							"search": "la noche",
+							"films": [291, 130],
+							"interviews": [311, 86],
+							"web": [1363, 1026]
+						}
+					]
+				},
+				{
+					"text": "¿En la noche? ¿Canta bien?",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together; some pairs are common only with a similar word swapped in (see frames)",
+					"whole": {
+						"search": "en la noche canta bien",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"frames": [
+						{
+							"search": "{canta,cantas,cantar,canto,cantan,canté,cantaba} {bien,mal,muy,bonito}",
+							"films": [7, 5],
+							"interviews": [4, 2],
+							"web": [7, 5]
+						}
+					],
+					"parts": [
+						{
+							"search": "en la",
+							"films": [2481, 185],
+							"interviews": [3089, 108],
+							"web": [44830, 15917]
+						},
+						{
+							"search": "la noche",
+							"films": [291, 130],
+							"interviews": [311, 86],
+							"web": [1363, 1026]
+						},
+						{
+							"search": "canta bien",
+							"films": [1, 1],
+							"interviews": [0, 0],
+							"web": [1, 1]
+						}
+					]
+				},
+				{
+					"text": "No. Canta muy mal.",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together; some pairs are common only with a similar word swapped in (see frames)",
+					"whole": {
+						"search": "no canta muy mal",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"frames": [
+						{
+							"search": "{canta,cantas,cantar,canto,cantan,canté,cantaba} {bien,mal,muy,bonito}",
+							"films": [7, 5],
+							"interviews": [4, 2],
+							"web": [7, 5]
+						},
+						{
+							"search": "{canta,cantas,habla,hablas,canto,escribe,baila,toca} muy {mal,bien,bonito}",
+							"films": [6, 4],
+							"interviews": [5, 5],
+							"web": [9, 8]
+						}
+					],
+					"parts": [
+						{
+							"search": "^ no $",
+							"films": [3294, 178],
+							"interviews": [11482, 108],
+							"web": [288, 217]
+						},
+						{
+							"search": "canta muy",
+							"films": [2, 2],
+							"interviews": [1, 1],
+							"web": [1, 1]
+						},
+						{
+							"search": "muy mal",
+							"films": [109, 72],
+							"interviews": [59, 34],
+							"web": [92, 85]
+						}
+					]
+				},
+				{
+					"text": "Ya entendí. Es mi esposo.",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "ya entendí es mi esposo",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "ya entendí",
+							"films": [13, 10],
+							"interviews": [1, 1],
+							"web": [0, 0]
+						},
+						{
+							"search": "es mi",
+							"films": [469, 159],
+							"interviews": [161, 63],
+							"web": [200, 161]
+						},
+						{
+							"search": "mi esposo",
+							"films": [38, 20],
+							"interviews": [134, 27],
+							"web": [38, 34]
+						}
+					]
+				},
+				{
+					"text": "Perdón, Ana. Canta muy bien.",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together; some pairs are common only with a similar word swapped in (see frames)",
+					"whole": {
+						"search": "perdón ana canta muy bien",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"frames": [
+						{
+							"search": "{canta,cantas,cantar,canto,cantan,canté,cantaba} {bien,mal,muy,bonito}",
+							"films": [7, 5],
+							"interviews": [4, 2],
+							"web": [7, 5]
+						},
+						{
+							"search": "{canta,cantas,habla,hablas,canto,escribe,baila,toca} muy {mal,bien,bonito}",
+							"films": [6, 4],
+							"interviews": [5, 5],
+							"web": [9, 8]
+						}
+					],
+					"parts": [
+						{
+							"search": "^ perdón $",
+							"films": [175, 71],
+							"interviews": [22, 19],
+							"web": [4, 4]
+						},
+						{
+							"search": "canta muy",
+							"films": [2, 2],
+							"interviews": [1, 1],
+							"web": [1, 1]
+						},
+						{
+							"search": "muy bien",
+							"films": [830, 159],
+							"interviews": [418, 94],
+							"web": [1189, 834]
+						}
+					]
+				},
+				{
+					"text": "No te preocupes. Canta muy mal.",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together; some pairs are common only with a similar word swapped in (see frames)",
+					"whole": {
+						"search": "no te preocupes canta muy mal",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"frames": [
+						{
+							"search": "{canta,cantas,cantar,canto,cantan,canté,cantaba} {bien,mal,muy,bonito}",
+							"films": [7, 5],
+							"interviews": [4, 2],
+							"web": [7, 5]
+						},
+						{
+							"search": "{canta,cantas,habla,hablas,canto,escribe,baila,toca} muy {mal,bien,bonito}",
+							"films": [6, 4],
+							"interviews": [5, 5],
+							"web": [9, 8]
+						}
+					],
+					"parts": [
+						{
+							"search": "no te",
+							"films": [2141, 179],
+							"interviews": [867, 96],
+							"web": [1066, 753]
+						},
+						{
+							"search": "te preocupes",
+							"films": [281, 118],
+							"interviews": [51, 25],
+							"web": [92, 78]
+						},
+						{
+							"search": "canta muy",
+							"films": [2, 2],
+							"interviews": [1, 1],
+							"web": [1, 1]
+						},
+						{
+							"search": "muy mal",
+							"films": [109, 72],
+							"interviews": [59, 34],
+							"web": [92, 85]
+						}
+					]
+				}
+			],
+			"choices": [
+				{
+					"decision": "Kept \"en la noche\". \"Por la noche\" is what courses often teach.",
+					"counts": [
+						{
+							"search": "en la noche",
+							"films": [70, 45],
+							"interviews": [169, 64],
+							"web": [127, 119]
+						},
+						{
+							"search": "por la noche",
+							"films": [10, 9],
+							"interviews": [2, 1],
+							"web": [280, 239]
+						}
+					]
+				},
+				{
+					"decision": "The first draft said \"No canta mal\", which was not found often enough.",
+					"counts": [
+						{
+							"search": "no {canta,cantas,baila,habla,cantan} {mal,tan mal,bien}",
+							"films": [0, 0],
+							"interviews": [2, 2],
+							"web": [3, 3]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "story-14",
+			"lines": [
+				{
+					"text": "Ana está en la cocina.",
+					"verdict": "fair",
+					"why": "every neighbouring pair of words is common in speech",
+					"whole": {
+						"search": "ana está en la cocina",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "está en",
+							"films": [315, 128],
+							"interviews": [209, 84],
+							"web": [1400, 1196]
+						},
+						{
+							"search": "en la",
+							"films": [2481, 185],
+							"interviews": [3089, 108],
+							"web": [44830, 15917]
+						},
+						{
+							"search": "la cocina",
+							"films": [74, 39],
+							"interviews": [54, 25],
+							"web": [301, 220]
+						}
+					]
+				},
+				{
+					"text": "Carlos está viendo la tele.",
+					"verdict": "fair",
+					"why": "every neighbouring pair of words is common in speech",
+					"whole": {
+						"search": "carlos está viendo la tele",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"frames": [
+						{
+							"search": "viendo {la,el} {tele,partido,televisión,película,futbol,juego}",
+							"films": [4, 4],
+							"interviews": [10, 9],
+							"web": [3, 3]
+						}
+					],
+					"parts": [
+						{
+							"search": "está viendo",
+							"films": [17, 13],
+							"interviews": [8, 7],
+							"web": [21, 21]
+						},
+						{
+							"search": "viendo la",
+							"films": [7, 7],
+							"interviews": [10, 9],
+							"web": [29, 28]
+						},
+						{
+							"search": "la tele",
+							"films": [25, 13],
+							"interviews": [59, 27],
+							"web": [34, 28]
+						}
+					]
+				},
+				{
+					"text": "Carlos, ¿me ayudas en la cocina?",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together; some pairs are common only with a similar word swapped in (see frames)",
+					"whole": {
+						"search": "carlos me ayudas en la cocina",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"frames": [
+						{
+							"search": "me ayudas {en,a,con} *",
+							"films": [11, 11],
+							"interviews": [0, 0],
+							"web": [1, 1]
+						}
+					],
+					"parts": [
+						{
+							"search": "me ayudas",
+							"films": [21, 20],
+							"interviews": [1, 1],
+							"web": [1, 1]
+						},
+						{
+							"search": "ayudas en",
+							"films": [0, 0],
+							"interviews": [1, 1],
+							"web": [2, 2]
+						},
+						{
+							"search": "en la",
+							"films": [2481, 185],
+							"interviews": [3089, 108],
+							"web": [44830, 15917]
+						},
+						{
+							"search": "la cocina",
+							"films": [74, 39],
+							"interviews": [54, 25],
+							"web": [301, 220]
+						}
+					]
+				},
+				{
+					"text": "Ahorita voy. Estoy viendo el partido.",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "ahorita voy estoy viendo el partido",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"frames": [
+						{
+							"search": "viendo {la,el} {tele,partido,televisión,película,futbol,juego}",
+							"films": [4, 4],
+							"interviews": [10, 9],
+							"web": [3, 3]
+						}
+					],
+					"parts": [
+						{
+							"search": "ahorita voy",
+							"films": [11, 10],
+							"interviews": [10, 9],
+							"web": [0, 0]
+						},
+						{
+							"search": "estoy viendo",
+							"films": [27, 20],
+							"interviews": [15, 13],
+							"web": [11, 11]
+						},
+						{
+							"search": "viendo el",
+							"films": [12, 12],
+							"interviews": [5, 5],
+							"web": [24, 24]
+						},
+						{
+							"search": "el partido",
+							"films": [44, 12],
+							"interviews": [10, 7],
+							"web": [837, 548]
+						}
+					]
+				},
+				{
+					"text": "¿Ahorita, Carlos?",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "ahorita carlos",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "^ ahorita $",
+							"films": [28, 26],
+							"interviews": [14, 12],
+							"web": [1, 1]
+						}
+					]
+				},
+				{
+					"text": "Sí, ahorita. Espérame tantito.",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "sí ahorita espérame tantito",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "^ sí $",
+							"films": [2611, 171],
+							"interviews": [5416, 108],
+							"web": [67, 62]
+						},
+						{
+							"search": "^ ahorita $",
+							"films": [28, 26],
+							"interviews": [14, 12],
+							"web": [1, 1]
+						},
+						{
+							"search": "espérame tantito",
+							"films": [11, 10],
+							"interviews": [3, 3],
+							"web": [0, 0]
+						}
+					]
+				},
+				{
+					"text": "Carlos, ¿qué pasó?",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "carlos qué pasó",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "qué pasó",
+							"films": [510, 127],
+							"interviews": [143, 60],
+							"web": [51, 43]
+						}
+					]
+				},
+				{
+					"text": "Ya voy, ya voy. No te preocupes.",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "ya voy ya voy no te preocupes",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "ya voy",
+							"films": [95, 56],
+							"interviews": [29, 23],
+							"web": [5, 4]
+						},
+						{
+							"search": "ya voy",
+							"films": [95, 56],
+							"interviews": [29, 23],
+							"web": [5, 4]
+						},
+						{
+							"search": "no te",
+							"films": [2141, 179],
+							"interviews": [867, 96],
+							"web": [1066, 753]
+						},
+						{
+							"search": "te preocupes",
+							"films": [281, 118],
+							"interviews": [51, 25],
+							"web": [92, 78]
+						}
+					]
+				},
+				{
+					"text": "Está bien. Ahorita vengo.",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "está bien ahorita vengo",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "está bien",
+							"films": [790, 160],
+							"interviews": [464, 95],
+							"web": [181, 162]
+						},
+						{
+							"search": "ahorita vengo",
+							"films": [40, 26],
+							"interviews": [14, 9],
+							"web": [0, 0]
+						}
+					]
+				},
+				{
+					"text": "Ana, ya estoy en la cocina. ¿Dónde estás?",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "ana ya estoy en la cocina dónde estás",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "ya estoy",
+							"films": [96, 63],
+							"interviews": [53, 30],
+							"web": [25, 24]
+						},
+						{
+							"search": "estoy en",
+							"films": [78, 53],
+							"interviews": [46, 31],
+							"web": [124, 110]
+						},
+						{
+							"search": "en la",
+							"films": [2481, 185],
+							"interviews": [3089, 108],
+							"web": [44830, 15917]
+						},
+						{
+							"search": "la cocina",
+							"films": [74, 39],
+							"interviews": [54, 25],
+							"web": [301, 220]
+						},
+						{
+							"search": "dónde estás",
+							"films": [65, 38],
+							"interviews": [8, 7],
+							"web": [7, 7]
+						}
+					]
+				},
+				{
+					"text": "Aquí, viendo el partido.",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "aquí viendo el partido",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"frames": [
+						{
+							"search": "viendo {la,el} {tele,partido,televisión,película,futbol,juego}",
+							"films": [4, 4],
+							"interviews": [10, 9],
+							"web": [3, 3]
+						}
+					],
+					"parts": [
+						{
+							"search": "^ aquí $",
+							"films": [99, 57],
+							"interviews": [62, 38],
+							"web": [16, 15]
+						},
+						{
+							"search": "viendo el",
+							"films": [12, 12],
+							"interviews": [5, 5],
+							"web": [24, 24]
+						},
+						{
+							"search": "el partido",
+							"films": [44, 12],
+							"interviews": [10, 7],
+							"web": [837, 548]
+						}
+					]
+				},
+				{
+					"text": "Tengo mucha hambre. ¿Me ayudas?",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "tengo mucha hambre me ayudas",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"frames": [
+						{
+							"search": "tengo {mucho,mucha} {sueño,hambre,sed,frío,calor,miedo}",
+							"films": [23, 19],
+							"interviews": [3, 2],
+							"web": [2, 2]
+						}
+					],
+					"parts": [
+						{
+							"search": "tengo mucha",
+							"films": [24, 22],
+							"interviews": [1, 1],
+							"web": [12, 9]
+						},
+						{
+							"search": "mucha hambre",
+							"films": [13, 12],
+							"interviews": [2, 2],
+							"web": [9, 7]
+						},
+						{
+							"search": "me ayudas",
+							"films": [21, 20],
+							"interviews": [1, 1],
+							"web": [1, 1]
+						}
+					]
+				},
+				{
+					"text": "Ahorita voy. Espérame tantito.",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "ahorita voy espérame tantito",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "ahorita voy",
+							"films": [11, 10],
+							"interviews": [10, 9],
+							"web": [0, 0]
+						},
+						{
+							"search": "espérame tantito",
+							"films": [11, 10],
+							"interviews": [3, 3],
+							"web": [0, 0]
+						}
+					]
+				}
+			],
+			"choices": [
+				{
+					"decision": "Kept \"ahorita voy\".",
+					"counts": [
+						{
+							"search": "ahorita voy",
+							"films": [11, 10],
+							"interviews": [10, 9],
+							"web": [0, 0]
+						},
+						{
+							"search": "ahora voy",
+							"films": [21, 17],
+							"interviews": [3, 3],
+							"web": [3, 3]
+						},
+						{
+							"search": "ya voy",
+							"films": [95, 56],
+							"interviews": [29, 23],
+							"web": [5, 4]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "story-15",
+			"lines": [
+				{
+					"text": "Daniel está platicando con Lupita.",
+					"verdict": "fair",
+					"why": "every neighbouring pair of words is common in speech, some pairs are common only with a similar word swapped in (see frames)",
+					"whole": {
+						"search": "daniel está platicando con lupita",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"frames": [
+						{
+							"search": "{estoy,está,estás,estamos,están,estaba,estábamos,estaban} platicando",
+							"films": [8, 8],
+							"interviews": [30, 25],
+							"web": [3, 3]
+						}
+					],
+					"parts": [
+						{
+							"search": "está platicando",
+							"films": [0, 0],
+							"interviews": [0, 0],
+							"web": [0, 0]
+						},
+						{
+							"search": "platicando con",
+							"films": [3, 3],
+							"interviews": [17, 15],
+							"web": [10, 10]
+						}
+					]
+				},
+				{
+					"text": "Hola, Daniel. ¿Qué haces?",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "hola daniel qué haces",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "^ hola $",
+							"films": [494, 105],
+							"interviews": [27, 12],
+							"web": [297, 112]
+						},
+						{
+							"search": "qué haces",
+							"films": [286, 103],
+							"interviews": [45, 36],
+							"web": [2, 2]
+						}
+					]
+				},
+				{
+					"text": "Estoy buscando mi celular.",
+					"verdict": "fair",
+					"why": "every neighbouring pair of words is common in speech, some pairs are common only with a similar word swapped in (see frames)",
+					"whole": {
+						"search": "estoy buscando mi celular",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"frames": [
+						{
+							"search": "{buscando,buscaba,busco,buscar,buscas} {mi,mis,tu,su,un,una}",
+							"films": [55, 47],
+							"interviews": [35, 26],
+							"web": [438, 386]
+						}
+					],
+					"parts": [
+						{
+							"search": "estoy buscando",
+							"films": [25, 20],
+							"interviews": [3, 3],
+							"web": [43, 29]
+						},
+						{
+							"search": "buscando mi",
+							"films": [1, 1],
+							"interviews": [2, 2],
+							"web": [2, 2]
+						},
+						{
+							"search": "mi celular",
+							"films": [7, 5],
+							"interviews": [0, 0],
+							"web": [23, 22]
+						}
+					]
+				},
+				{
+					"text": "¿No está en la cocina?",
+					"verdict": "fair",
+					"why": "every neighbouring pair of words is common in speech",
+					"whole": {
+						"search": "no está en la cocina",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "no está",
+							"films": [356, 134],
+							"interviews": [251, 88],
+							"web": [713, 621]
+						},
+						{
+							"search": "está en",
+							"films": [315, 128],
+							"interviews": [209, 84],
+							"web": [1400, 1196]
+						},
+						{
+							"search": "en la",
+							"films": [2481, 185],
+							"interviews": [3089, 108],
+							"web": [44830, 15917]
+						},
+						{
+							"search": "la cocina",
+							"films": [74, 39],
+							"interviews": [54, 25],
+							"web": [301, 220]
+						}
+					]
+				},
+				{
+					"text": "No, no está en la cocina.",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "no no está en la cocina",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "^ no $",
+							"films": [3294, 178],
+							"interviews": [11482, 108],
+							"web": [288, 217]
+						},
+						{
+							"search": "no está",
+							"films": [356, 134],
+							"interviews": [251, 88],
+							"web": [713, 621]
+						},
+						{
+							"search": "está en",
+							"films": [315, 128],
+							"interviews": [209, 84],
+							"web": [1400, 1196]
+						},
+						{
+							"search": "en la",
+							"films": [2481, 185],
+							"interviews": [3089, 108],
+							"web": [44830, 15917]
+						},
+						{
+							"search": "la cocina",
+							"films": [74, 39],
+							"interviews": [54, 25],
+							"web": [301, 220]
+						}
+					]
+				},
+				{
+					"text": "¿Y en tu cama?",
+					"verdict": "fair",
+					"why": "every neighbouring pair of words is common in speech",
+					"whole": {
+						"search": "y en tu cama",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "y en",
+							"films": [329, 129],
+							"interviews": [606, 104],
+							"web": [5928, 4040]
+						},
+						{
+							"search": "en tu",
+							"films": [212, 104],
+							"interviews": [107, 53],
+							"web": [1514, 1069]
+						},
+						{
+							"search": "tu cama",
+							"films": [12, 12],
+							"interviews": [2, 2],
+							"web": [6, 6]
+						}
+					]
+				},
+				{
+					"text": "No, no está en mi cama.",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "no no está en mi cama",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "^ no $",
+							"films": [3294, 178],
+							"interviews": [11482, 108],
+							"web": [288, 217]
+						},
+						{
+							"search": "no está",
+							"films": [356, 134],
+							"interviews": [251, 88],
+							"web": [713, 621]
+						},
+						{
+							"search": "está en",
+							"films": [315, 128],
+							"interviews": [209, 84],
+							"web": [1400, 1196]
+						},
+						{
+							"search": "en mi",
+							"films": [476, 149],
+							"interviews": [269, 83],
+							"web": [808, 552]
+						},
+						{
+							"search": "mi cama",
+							"films": [8, 7],
+							"interviews": [6, 5],
+							"web": [13, 9]
+						}
+					]
+				},
+				{
+					"text": "¿Ya comiste?",
+					"verdict": "strong",
+					"why": "same sentence with one word swapped: ya {comiste,comieron,comió,cenaste,cenaron,desayunaste,almorzaste}",
+					"whole": {
+						"search": "ya comiste",
+						"films": [2, 2],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"alone": {
+						"films": [1, 1],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"frames": [
+						{
+							"search": "ya {comiste,comieron,comió,cenaste,cenaron,desayunaste,almorzaste}",
+							"films": [6, 6],
+							"interviews": [3, 3],
+							"web": [0, 0]
+						}
+					],
+					"examples": {
+						"of": "ya {comiste,comieron,comió,cenaste,cenaron,desayunaste,almorzaste}",
+						"found": [
+							{
+								"source": "films",
+								"link": "https://www.imdb.com/title/tt0042804/"
+							},
+							{
+								"source": "films",
+								"link": "https://www.imdb.com/title/tt0233401/"
+							},
+							{
+								"source": "interviews",
+								"interview": "2_ME-105-31H-00",
+								"link": "https://lef.colmex.mx/investigaciones/corpus-sociolinguistico/"
+							},
+							{
+								"source": "interviews",
+								"interview": "57_ME-268-22M-06",
+								"link": "https://lef.colmex.mx/investigaciones/corpus-sociolinguistico/"
+							}
+						]
+					}
+				},
+				{
+					"text": "Todavía no. Estoy buscando mi celular.",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together; some pairs are common only with a similar word swapped in (see frames)",
+					"whole": {
+						"search": "todavía no estoy buscando mi celular",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"frames": [
+						{
+							"search": "{buscando,buscaba,busco,buscar,buscas} {mi,mis,tu,su,un,una}",
+							"films": [55, 47],
+							"interviews": [35, 26],
+							"web": [438, 386]
+						}
+					],
+					"parts": [
+						{
+							"search": "todavía no",
+							"films": [158, 88],
+							"interviews": [131, 66],
+							"web": [235, 215]
+						},
+						{
+							"search": "estoy buscando",
+							"films": [25, 20],
+							"interviews": [3, 3],
+							"web": [43, 29]
+						},
+						{
+							"search": "buscando mi",
+							"films": [1, 1],
+							"interviews": [2, 2],
+							"web": [2, 2]
+						},
+						{
+							"search": "mi celular",
+							"films": [7, 5],
+							"interviews": [0, 0],
+							"web": [23, 22]
+						}
+					]
+				},
+				{
+					"text": "Daniel, ¿me oyes?",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "daniel me oyes",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "me oyes",
+							"films": [26, 18],
+							"interviews": [0, 0],
+							"web": [2, 2]
+						}
+					]
+				},
+				{
+					"text": "Sí, te oigo. ¿Por qué?",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "sí te oigo por qué",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "^ sí $",
+							"films": [2611, 171],
+							"interviews": [5416, 108],
+							"web": [67, 62]
+						},
+						{
+							"search": "te oigo",
+							"films": [10, 9],
+							"interviews": [1, 1],
+							"web": [1, 1]
+						},
+						{
+							"search": "por qué",
+							"films": [2200, 178],
+							"interviews": [1095, 108],
+							"web": [1342, 991]
+						}
+					]
+				},
+				{
+					"text": "Estamos hablando por celular, Daniel.",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together; some pairs are common only with a similar word swapped in (see frames)",
+					"whole": {
+						"search": "estamos hablando por celular daniel",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"frames": [
+						{
+							"search": "{hablando,hablar,hablo,habló,hablamos,hablaba} por {teléfono,celular}",
+							"films": [10, 8],
+							"interviews": [14, 12],
+							"web": [9, 8]
+						}
+					],
+					"parts": [
+						{
+							"search": "estamos hablando",
+							"films": [19, 16],
+							"interviews": [20, 11],
+							"web": [97, 86]
+						},
+						{
+							"search": "hablando por",
+							"films": [2, 2],
+							"interviews": [2, 2],
+							"web": [4, 3]
+						},
+						{
+							"search": "por celular",
+							"films": [0, 0],
+							"interviews": [0, 0],
+							"web": [15, 11]
+						}
+					]
+				},
+				{
+					"text": "¿Hablando por celular?",
+					"verdict": "fair",
+					"why": "every neighbouring pair of words is common in speech, some pairs are common only with a similar word swapped in (see frames)",
+					"whole": {
+						"search": "hablando por celular",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [2, 1]
+					},
+					"alone": {
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"frames": [
+						{
+							"search": "{hablando,hablar,hablo,habló,hablamos,hablaba} por {teléfono,celular}",
+							"films": [10, 8],
+							"interviews": [14, 12],
+							"web": [9, 8]
+						},
+						{
+							"search": "{hablando,hablar,hablo,habló,hablamos,hablaba} por celular",
+							"films": [0, 0],
+							"interviews": [0, 0],
+							"web": [3, 2]
+						},
+						{
+							"search": "hablando por {teléfono,celular}",
+							"films": [1, 1],
+							"interviews": [0, 0],
+							"web": [4, 3]
+						}
+					],
+					"parts": [
+						{
+							"search": "hablando por",
+							"films": [2, 2],
+							"interviews": [2, 2],
+							"web": [4, 3]
+						},
+						{
+							"search": "por celular",
+							"films": [0, 0],
+							"interviews": [0, 0],
+							"web": [15, 11]
+						}
+					]
+				},
+				{
+					"text": "Ya entendí. Aquí está mi celular.",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "ya entendí aquí está mi celular",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "ya entendí",
+							"films": [13, 10],
+							"interviews": [1, 1],
+							"web": [0, 0]
+						},
+						{
+							"search": "aquí está",
+							"films": [231, 105],
+							"interviews": [58, 36],
+							"web": [50, 45]
+						},
+						{
+							"search": "está mi",
+							"films": [74, 58],
+							"interviews": [17, 15],
+							"web": [8, 7]
+						},
+						{
+							"search": "mi celular",
+							"films": [7, 5],
+							"interviews": [0, 0],
+							"web": [23, 22]
+						}
+					]
+				}
+			],
+			"choices": [
+				{
+					"decision": "Changed \"platicando por celular\" to \"hablando por celular\". \"Por teléfono\" is far more common, but the joke needs the word celular. \"Por celular\" was found on web pages only.",
+					"counts": [
+						{
+							"search": "platicando por {teléfono,celular}",
+							"films": [0, 0],
+							"interviews": [0, 0],
+							"web": [0, 0]
+						},
+						{
+							"search": "{hablando,hablar,hablo,habló,hablamos,hablaba} por {teléfono,celular}",
+							"films": [10, 8],
+							"interviews": [14, 12],
+							"web": [9, 8]
+						},
+						{
+							"search": "por teléfono",
+							"films": [40, 20],
+							"interviews": [45, 32],
+							"web": [97, 90]
+						},
+						{
+							"search": "por celular",
+							"films": [0, 0],
+							"interviews": [0, 0],
+							"web": [15, 11]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "story-16",
+			"lines": [
+				{
+					"text": "Hola, Carlos. ¿Cómo estás?",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "hola carlos cómo estás",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "^ hola $",
+							"films": [494, 105],
+							"interviews": [27, 12],
+							"web": [297, 112]
+						},
+						{
+							"search": "cómo estás",
+							"films": [181, 72],
+							"interviews": [19, 13],
+							"web": [22, 15]
+						}
+					]
+				},
+				{
+					"text": "Estoy cansado. Te extraño mucho.",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "estoy cansado te extraño mucho",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "estoy cansado",
+							"films": [13, 12],
+							"interviews": [0, 0],
+							"web": [10, 7]
+						},
+						{
+							"search": "te extraño",
+							"films": [17, 13],
+							"interviews": [1, 1],
+							"web": [4, 4]
+						},
+						{
+							"search": "extraño mucho",
+							"films": [7, 7],
+							"interviews": [3, 3],
+							"web": [3, 3]
+						}
+					]
+				},
+				{
+					"text": "Yo también te extraño.",
+					"verdict": "fair",
+					"why": "every neighbouring pair of words is common in speech",
+					"whole": {
+						"search": "yo también te extraño",
+						"films": [1, 1],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "yo también",
+							"films": [275, 116],
+							"interviews": [126, 69],
+							"web": [49, 42]
+						},
+						{
+							"search": "también te",
+							"films": [46, 37],
+							"interviews": [40, 32],
+							"web": [163, 138]
+						},
+						{
+							"search": "te extraño",
+							"films": [17, 13],
+							"interviews": [1, 1],
+							"web": [4, 4]
+						}
+					],
+					"examples": {
+						"of": "yo también te extraño",
+						"found": [
+							{
+								"source": "films",
+								"link": "https://www.imdb.com/title/tt0245712/"
+							}
+						]
+					}
+				},
+				{
+					"text": "¿Y los niños?",
+					"verdict": "strong",
+					"why": "\"y los niños\" itself is common in speech",
+					"whole": {
+						"search": "y los niños",
+						"films": [11, 11],
+						"interviews": [9, 7],
+						"web": [63, 51]
+					},
+					"alone": {
+						"films": [3, 3],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"examples": {
+						"of": "y los niños",
+						"found": [
+							{
+								"source": "films",
+								"link": "https://www.imdb.com/title/tt0054042/"
+							},
+							{
+								"source": "films",
+								"link": "https://www.imdb.com/title/tt0080753/"
+							},
+							{
+								"source": "interviews",
+								"interview": "21_ME-247-32M-05",
+								"link": "https://lef.colmex.mx/investigaciones/corpus-sociolinguistico/"
+							},
+							{
+								"source": "interviews",
+								"interview": "37_ME-049-21H-99",
+								"link": "https://lef.colmex.mx/investigaciones/corpus-sociolinguistico/"
+							}
+						]
+					}
+				},
+				{
+					"text": "Están bien. Daniel ya está dormido.",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "están bien daniel ya está dormido",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "están bien",
+							"films": [30, 24],
+							"interviews": [31, 20],
+							"web": [55, 52]
+						},
+						{
+							"search": "ya está",
+							"films": [275, 110],
+							"interviews": [249, 87],
+							"web": [312, 278]
+						},
+						{
+							"search": "está dormido",
+							"films": [8, 8],
+							"interviews": [1, 1],
+							"web": [4, 3]
+						}
+					]
+				},
+				{
+					"text": "¿Ya comiste?",
+					"verdict": "strong",
+					"why": "same sentence with one word swapped: ya {comiste,comieron,comió,cenaste,cenaron,desayunaste,almorzaste}",
+					"whole": {
+						"search": "ya comiste",
+						"films": [2, 2],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"alone": {
+						"films": [1, 1],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"frames": [
+						{
+							"search": "ya {comiste,comieron,comió,cenaste,cenaron,desayunaste,almorzaste}",
+							"films": [6, 6],
+							"interviews": [3, 3],
+							"web": [0, 0]
+						}
+					],
+					"examples": {
+						"of": "ya {comiste,comieron,comió,cenaste,cenaron,desayunaste,almorzaste}",
+						"found": [
+							{
+								"source": "films",
+								"link": "https://www.imdb.com/title/tt0042804/"
+							},
+							{
+								"source": "films",
+								"link": "https://www.imdb.com/title/tt0233401/"
+							},
+							{
+								"source": "interviews",
+								"interview": "2_ME-105-31H-00",
+								"link": "https://lef.colmex.mx/investigaciones/corpus-sociolinguistico/"
+							},
+							{
+								"source": "interviews",
+								"interview": "57_ME-268-22M-06",
+								"link": "https://lef.colmex.mx/investigaciones/corpus-sociolinguistico/"
+							}
+						]
+					}
+				},
+				{
+					"text": "Todavía no. ¿Y tú?",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "todavía no y tú",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "todavía no",
+							"films": [158, 88],
+							"interviews": [131, 66],
+							"web": [235, 215]
+						},
+						{
+							"search": "y tú",
+							"films": [504, 143],
+							"interviews": [269, 79],
+							"web": [56, 53]
+						}
+					]
+				},
+				{
+					"text": "No, y tengo hambre. ¿Vamos a comer?",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "no y tengo hambre vamos a comer",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"frames": [
+						{
+							"search": "tengo {hambre,sueño,sed,frío,calor,miedo}",
+							"films": [122, 75],
+							"interviews": [16, 12],
+							"web": [23, 20]
+						}
+					],
+					"parts": [
+						{
+							"search": "^ no $",
+							"films": [3294, 178],
+							"interviews": [11482, 108],
+							"web": [288, 217]
+						},
+						{
+							"search": "y tengo",
+							"films": [44, 35],
+							"interviews": [44, 30],
+							"web": [64, 59]
+						},
+						{
+							"search": "tengo hambre",
+							"films": [30, 24],
+							"interviews": [3, 3],
+							"web": [4, 4]
+						},
+						{
+							"search": "vamos a",
+							"films": [1467, 177],
+							"interviews": [606, 97],
+							"web": [1146, 801]
+						},
+						{
+							"search": "a comer",
+							"films": [132, 70],
+							"interviews": [101, 48],
+							"web": [94, 82]
+						}
+					]
+				},
+				{
+					"text": "¿Vamos? Nos vemos mañana, ¿no?",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "vamos nos vemos mañana no",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "^ vamos $",
+							"films": [572, 143],
+							"interviews": [13, 10],
+							"web": [7, 7]
+						},
+						{
+							"search": "nos vemos",
+							"films": [213, 90],
+							"interviews": [48, 30],
+							"web": [68, 63]
+						},
+						{
+							"search": "vemos mañana",
+							"films": [13, 11],
+							"interviews": [0, 0],
+							"web": [2, 2]
+						},
+						{
+							"search": "^ no $",
+							"films": [3294, 178],
+							"interviews": [11482, 108],
+							"web": [288, 217]
+						}
+					]
+				},
+				{
+					"text": "Espérame tantito. ¿Oyes la puerta?",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together; some pairs are common only with a similar word swapped in (see frames)",
+					"whole": {
+						"search": "espérame tantito oyes la puerta",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"frames": [
+						{
+							"search": "oyes {la,el,los,las,un,una,ese,esa,eso}",
+							"films": [3, 3],
+							"interviews": [3, 3],
+							"web": [0, 0]
+						}
+					],
+					"parts": [
+						{
+							"search": "espérame tantito",
+							"films": [11, 10],
+							"interviews": [3, 3],
+							"web": [0, 0]
+						},
+						{
+							"search": "oyes la",
+							"films": [0, 0],
+							"interviews": [2, 2],
+							"web": [0, 0]
+						},
+						{
+							"search": "la puerta",
+							"films": [215, 98],
+							"interviews": [80, 38],
+							"web": [467, 357]
+						}
+					]
+				},
+				{
+					"text": "¿La puerta? ¿Quién es?",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "la puerta quién es",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "la puerta",
+							"films": [215, 98],
+							"interviews": [80, 38],
+							"web": [467, 357]
+						},
+						{
+							"search": "quién es",
+							"films": [319, 130],
+							"interviews": [55, 34],
+							"web": [151, 121]
+						}
+					]
+				},
+				{
+					"text": "Soy yo, Ana. Soy yo.",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "soy yo ana soy yo",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "soy yo",
+							"films": [201, 102],
+							"interviews": [22, 19],
+							"web": [51, 26]
+						},
+						{
+							"search": "soy yo",
+							"films": [201, 102],
+							"interviews": [22, 19],
+							"web": [51, 26]
+						}
+					]
+				},
+				{
+					"text": "Pásale, Carlos. Estás en tu casa.",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "pásale carlos estás en tu casa",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "^ pásale $",
+							"films": [22, 17],
+							"interviews": [2, 2],
+							"web": [0, 0]
+						},
+						{
+							"search": "estás en",
+							"films": [58, 40],
+							"interviews": [44, 30],
+							"web": [144, 138]
+						},
+						{
+							"search": "en tu",
+							"films": [212, 104],
+							"interviews": [107, 53],
+							"web": [1514, 1069]
+						},
+						{
+							"search": "tu casa",
+							"films": [126, 73],
+							"interviews": [104, 50],
+							"web": [302, 204]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "story-17",
+			"lines": [
+				{
+					"text": "Buenos días, señora. ¿Cómo está?",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "buenos días señora cómo está",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "buenos días",
+							"films": [320, 92],
+							"interviews": [10, 4],
+							"web": [187, 104]
+						},
+						{
+							"search": "^ señora $",
+							"films": [86, 39],
+							"interviews": [4, 3],
+							"web": [8, 5]
+						},
+						{
+							"search": "cómo está",
+							"films": [127, 71],
+							"interviews": [38, 33],
+							"web": [34, 32]
+						}
+					]
+				},
+				{
+					"text": "Muy bien, gracias. ¿De dónde eres?",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "muy bien gracias de dónde eres",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "muy bien",
+							"films": [830, 159],
+							"interviews": [418, 94],
+							"web": [1189, 834]
+						},
+						{
+							"search": "^ gracias $",
+							"films": [855, 159],
+							"interviews": [55, 31],
+							"web": [292, 246]
+						},
+						{
+							"search": "de dónde",
+							"films": [140, 83],
+							"interviews": [111, 65],
+							"web": [114, 97]
+						},
+						{
+							"search": "dónde eres",
+							"films": [11, 10],
+							"interviews": [1, 1],
+							"web": [0, 0]
+						}
+					]
+				},
+				{
+					"text": "Perdón, señora. Más despacio, por favor.",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "perdón señora más despacio por favor",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "^ perdón $",
+							"films": [175, 71],
+							"interviews": [22, 19],
+							"web": [4, 4]
+						},
+						{
+							"search": "^ señora $",
+							"films": [86, 39],
+							"interviews": [4, 3],
+							"web": [8, 5]
+						},
+						{
+							"search": "más despacio",
+							"films": [6, 4],
+							"interviews": [3, 2],
+							"web": [3, 3]
+						},
+						{
+							"search": "por favor",
+							"films": [1452, 177],
+							"interviews": [88, 36],
+							"web": [813, 656]
+						}
+					]
+				},
+				{
+					"text": "Todavía estoy aprendiendo español.",
+					"verdict": "fair",
+					"why": "every neighbouring pair of words is common in speech, some pairs are common only with a similar word swapped in (see frames)",
+					"whole": {
+						"search": "todavía estoy aprendiendo español",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"frames": [
+						{
+							"search": "aprend* {español,inglés}",
+							"films": [1, 1],
+							"interviews": [13, 5],
+							"web": [31, 15]
+						}
+					],
+					"parts": [
+						{
+							"search": "todavía estoy",
+							"films": [5, 5],
+							"interviews": [3, 3],
+							"web": [0, 0]
+						},
+						{
+							"search": "estoy aprendiendo",
+							"films": [1, 1],
+							"interviews": [4, 4],
+							"web": [2, 2]
+						},
+						{
+							"search": "aprendiendo español",
+							"films": [0, 0],
+							"interviews": [0, 0],
+							"web": [0, 0]
+						}
+					]
+				},
+				{
+					"text": "No te preocupes. ¿De dónde eres?",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "no te preocupes de dónde eres",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "no te",
+							"films": [2141, 179],
+							"interviews": [867, 96],
+							"web": [1066, 753]
+						},
+						{
+							"search": "te preocupes",
+							"films": [281, 118],
+							"interviews": [51, 25],
+							"web": [92, 78]
+						},
+						{
+							"search": "de dónde",
+							"films": [140, 83],
+							"interviews": [111, 65],
+							"web": [114, 97]
+						},
+						{
+							"search": "dónde eres",
+							"films": [11, 10],
+							"interviews": [1, 1],
+							"web": [0, 0]
+						}
+					]
+				},
+				{
+					"text": "Mi esposa es de aquí. Yo no.",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "mi esposa es de aquí yo no",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "mi esposa",
+							"films": [64, 42],
+							"interviews": [117, 26],
+							"web": [58, 45]
+						},
+						{
+							"search": "esposa es",
+							"films": [1, 1],
+							"interviews": [5, 5],
+							"web": [4, 4]
+						},
+						{
+							"search": "es de",
+							"films": [340, 136],
+							"interviews": [549, 102],
+							"web": [2531, 1787]
+						},
+						{
+							"search": "de aquí",
+							"films": [432, 143],
+							"interviews": [487, 98],
+							"web": [122, 102]
+						},
+						{
+							"search": "yo no",
+							"films": [1230, 172],
+							"interviews": [1158, 107],
+							"web": [312, 249]
+						}
+					]
+				},
+				{
+					"text": "Qué bueno. ¿Quieres un café?",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "qué bueno quieres un café",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"frames": [
+						{
+							"search": "quieres {sopa,agua,café,pan,comida,cerveza,un,una,más}",
+							"films": [76, 51],
+							"interviews": [8, 8],
+							"web": [48, 47]
+						}
+					],
+					"parts": [
+						{
+							"search": "qué bueno",
+							"films": [166, 72],
+							"interviews": [283, 78],
+							"web": [36, 32]
+						},
+						{
+							"search": "quieres un",
+							"films": [42, 32],
+							"interviews": [2, 2],
+							"web": [19, 18]
+						},
+						{
+							"search": "un café",
+							"films": [24, 19],
+							"interviews": [9, 7],
+							"web": [103, 101]
+						}
+					]
+				},
+				{
+					"text": "Sí, gracias. ¿Y usted qué está viendo?",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "sí gracias y usted qué está viendo",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "^ sí $",
+							"films": [2611, 171],
+							"interviews": [5416, 108],
+							"web": [67, 62]
+						},
+						{
+							"search": "^ gracias $",
+							"films": [855, 159],
+							"interviews": [55, 31],
+							"web": [292, 246]
+						},
+						{
+							"search": "y usted",
+							"films": [232, 71],
+							"interviews": [112, 37],
+							"web": [30, 22]
+						},
+						{
+							"search": "usted qué",
+							"films": [22, 19],
+							"interviews": [13, 13],
+							"web": [1, 1]
+						},
+						{
+							"search": "qué está",
+							"films": [99, 62],
+							"interviews": [30, 19],
+							"web": [49, 41]
+						},
+						{
+							"search": "está viendo",
+							"films": [17, 13],
+							"interviews": [8, 7],
+							"web": [21, 21]
+						}
+					]
+				},
+				{
+					"text": "Yo también estoy aprendiendo.",
+					"verdict": "fair",
+					"why": "every neighbouring pair of words is common in speech",
+					"whole": {
+						"search": "yo también estoy aprendiendo",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "yo también",
+							"films": [275, 116],
+							"interviews": [126, 69],
+							"web": [49, 42]
+						},
+						{
+							"search": "también estoy",
+							"films": [12, 9],
+							"interviews": [3, 3],
+							"web": [15, 15]
+						},
+						{
+							"search": "estoy aprendiendo",
+							"films": [1, 1],
+							"interviews": [4, 4],
+							"web": [2, 2]
+						}
+					]
+				},
+				{
+					"text": "¿Usted? ¿Español?",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "usted español",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "^ usted $",
+							"films": [29, 15],
+							"interviews": [8, 7],
+							"web": [2, 2]
+						},
+						{
+							"search": "^ español $",
+							"films": [1, 1],
+							"interviews": [4, 2],
+							"web": [29, 24]
+						}
+					]
+				},
+				{
+					"text": "No, inglés. Con la tele.",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "no inglés con la tele",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "^ no $",
+							"films": [3294, 178],
+							"interviews": [11482, 108],
+							"web": [288, 217]
+						},
+						{
+							"search": "^ inglés $",
+							"films": [4, 1],
+							"interviews": [2, 2],
+							"web": [333, 180]
+						},
+						{
+							"search": "con la",
+							"films": [748, 165],
+							"interviews": [643, 105],
+							"web": [12312, 7423]
+						},
+						{
+							"search": "la tele",
+							"films": [25, 13],
+							"interviews": [59, 27],
+							"web": [34, 28]
+						}
+					]
+				},
+				{
+					"text": "¿Y cómo se dice café en inglés?",
+					"verdict": "fair",
+					"why": "every neighbouring pair of words is common in speech, some pairs are common only with a similar word swapped in (see frames)",
+					"whole": {
+						"search": "y cómo se dice café en inglés",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"frames": [
+						{
+							"search": "se dice *",
+							"films": [35, 29],
+							"interviews": [32, 20],
+							"web": [213, 188]
+						},
+						{
+							"search": "* en {español,inglés}",
+							"films": [38, 17],
+							"interviews": [38, 18],
+							"web": [1634, 729]
+						}
+					],
+					"parts": [
+						{
+							"search": "y cómo",
+							"films": [109, 69],
+							"interviews": [183, 76],
+							"web": [345, 293]
+						},
+						{
+							"search": "cómo se",
+							"films": [259, 111],
+							"interviews": [611, 104],
+							"web": [438, 378]
+						},
+						{
+							"search": "se dice",
+							"films": [59, 44],
+							"interviews": [75, 38],
+							"web": [234, 205]
+						},
+						{
+							"search": "dice café",
+							"films": [0, 0],
+							"interviews": [0, 0],
+							"web": [0, 0]
+						},
+						{
+							"search": "café en",
+							"films": [2, 2],
+							"interviews": [0, 0],
+							"web": [90, 79]
+						},
+						{
+							"search": "en inglés",
+							"films": [32, 16],
+							"interviews": [29, 15],
+							"web": [718, 453]
+						}
+					]
+				},
+				{
+					"text": "Más despacio, por favor.",
+					"verdict": "fair",
+					"why": "each part is natural on its own; the parts were rarely or never seen together",
+					"whole": {
+						"search": "más despacio por favor",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "más despacio",
+							"films": [6, 4],
+							"interviews": [3, 2],
+							"web": [3, 3]
+						},
+						{
+							"search": "por favor",
+							"films": [1452, 177],
+							"interviews": [88, 36],
+							"web": [813, 656]
+						}
+					]
+				},
+				{
+					"text": "Todavía estoy aprendiendo.",
+					"verdict": "fair",
+					"why": "every neighbouring pair of words is common in speech",
+					"whole": {
+						"search": "todavía estoy aprendiendo",
+						"films": [0, 0],
+						"interviews": [0, 0],
+						"web": [0, 0]
+					},
+					"parts": [
+						{
+							"search": "todavía estoy",
+							"films": [5, 5],
+							"interviews": [3, 3],
+							"web": [0, 0]
+						},
+						{
+							"search": "estoy aprendiendo",
+							"films": [1, 1],
+							"interviews": [4, 4],
+							"web": [2, 2]
+						}
+					]
+				}
+			]
+		}
 	]
 }

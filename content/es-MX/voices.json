@@ -1,0 +1,23 @@
+{
+	"man": {
+		"name": "Kokoro em_alex",
+		"model": "kokoro-multi-lang-v1_0",
+		"from": "https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models",
+		"speaker": 29,
+		"language": "es-419",
+		"slower": 1.05
+	},
+	"woman": {
+		"name": "Kokoro ef_dora",
+		"model": "kokoro-multi-lang-v1_0",
+		"from": "https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models",
+		"speaker": 28,
+		"language": "es-419",
+		"slower": 1.05
+	},
+	"only": {
+		"Estoy muy cansado.": "man",
+		"Estoy muy cansada.": "woman",
+		"Mucho gusto, me llamo Daniel.": "man"
+	}
+}

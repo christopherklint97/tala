@@ -32,9 +32,36 @@ const worker = (version: string, files: string[]) => `const KEPT = "tala-${versi
 const FILES = ${JSON.stringify(files)};
 addEventListener("install", (event) => {
 	skipWaiting();
-	const requests = FILES.map((file) => new Request(file, { cache: "no-cache" }));
-	event.waitUntil(caches.open(KEPT).then((kept) => kept.addAll(requests)));
+	event.waitUntil(caches.open(KEPT).then(keepAll));
 });
+// A file in /assets/ has a new name when it changes, so an old copy is as good as a new one.
+async function keepAll(kept) {
+	const old = await Promise.all(FILES.map((file) => file.startsWith("/assets/") && caches.match(file)));
+	// All of the new ones or nothing, and before the rest: when a fetch fails after something was
+	// kept, WebKit makes a mess of the next try.
+	const fresh = FILES.filter((_, i) => !old[i]);
+	await kept.addAll(fresh.map((file) => new Request(file, { cache: "no-cache" })));
+	await Promise.all(FILES.map((file, i) => old[i] && kept.put(file, old[i])));
+}
+// The iPhone asks for a sound in parts, and plays nothing when it gets the whole file.
+async function part(file, range) {
+	const [, first, last] = /^bytes=(\\d*)-(\\d*)$/.exec(range ?? "") ?? [];
+	if (!first && !last) return file;
+	const all = await file.blob();
+	// Without a first byte, the number is how many to take from the end.
+	const from = first ? Number(first) : Math.max(0, all.size - Number(last));
+	const end = first && last ? Math.min(Number(last), all.size - 1) : all.size - 1;
+	if (from > end)
+		return new Response(null, { status: 416, headers: { "content-range": "bytes */" + all.size } });
+	return new Response(all.slice(from, end + 1), {
+		status: 206,
+		headers: {
+			"content-type": file.headers.get("content-type") ?? "",
+			"content-range": "bytes " + from + "-" + end + "/" + all.size,
+			"accept-ranges": "bytes",
+		},
+	});
+}
 addEventListener("activate", (event) => {
 	event.waitUntil(
 		caches.keys()
@@ -49,7 +76,7 @@ addEventListener("fetch", (event) => {
 	event.respondWith(
 		caches.open(KEPT)
 			.then((kept) => kept.match(request.mode === "navigate" ? "/" : pathname))
-			.then((file) => file ?? fetch(request)),
+			.then((file) => (file ? part(file, request.headers.get("range")) : fetch(request))),
 	);
 });
 `;

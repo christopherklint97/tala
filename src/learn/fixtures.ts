@@ -1,4 +1,4 @@
-import type { Sentence } from "../../shared/course.ts";
+import type { Sentence, Story } from "../../shared/course.ts";
 import type { Event, NewEvent } from "../../shared/event.ts";
 import { momentOf } from "./day.ts";
 import type { Path } from "./progress.ts";
@@ -25,8 +25,19 @@ export function makePath(count = 40, tracks = 5): Path {
 		],
 		outsideCourse: { name: "Outside", link: "https://example.org", tracks, minutes: 10 },
 		sentences,
+		stories: [],
 	};
 }
+
+/** A story that opens after a sentence, called after it. */
+export const makeStory = (after: string): Story => ({
+	id: `story-${after}`,
+	title: "Eins",
+	titleEn: "One",
+	after,
+	words: [],
+	lines: [{ who: null, voice: "man", text: "Es ist 1.", en: "It is 1." }],
+});
 
 /** Writes a history in short: `log.on("2027-01-04").got("s001", "s002").track(1)`. */
 export function makeLog(course = "xx-XX") {
@@ -55,6 +66,10 @@ export function makeLog(course = "xx-XX") {
 		got: say(true),
 		notYet: say(false),
 		track: (number: number, done = true) => add({ type: "track", number, done }),
+		read: (...stories: string[]) => {
+			for (const story of stories) add({ type: "read", story, seconds: 180 });
+			return log;
+		},
 		later: (what: string) => add({ type: "later", what }),
 		talk: (...sentences: string[]) => add({ type: "talk", topic: "home", sentences }),
 		/** The id of the note is the id of its event. */

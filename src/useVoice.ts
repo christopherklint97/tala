@@ -1,14 +1,14 @@
 import { useState } from "react";
-import type { Course } from "../shared/course.ts";
+import type { OpenCourse } from "./course.ts";
 import { findVoice, sayAloud } from "./playback.ts";
 
 export type Voice = ReturnType<typeof useVoice>;
 
 /**
- * The phone's own voice, and what to tell when it stays silent. The iPhone only lets it start
+ * The course's voice, and what to tell when it stays silent. The iPhone only lets it start
  * straight from a tap, so `say` belongs in a click handler, before anything is waited for.
  */
-export function useVoice(course: Course) {
+export function useVoice(course: OpenCourse) {
 	const [problem, setProblem] = useState<string | null>(null);
 	return {
 		problem,

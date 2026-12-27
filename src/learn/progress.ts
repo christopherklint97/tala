@@ -1,10 +1,13 @@
 import { FSRS6_DEFAULT_WEIGHTS, FSRS6Model } from "ts-fsrs/models/fsrs-6";
-import type { Course, Sentence } from "../../shared/course.ts";
+import type { Course, Sentence, Story } from "../../shared/course.ts";
 import type { Event } from "../../shared/event.ts";
 import { addDays, daysBetween, isDay } from "./day.ts";
 
 /** A course with its sentences, in the order they are taught. */
-export type Path = Pick<Course, "id" | "topics" | "outsideCourse"> & { sentences: Sentence[] };
+export type Path = Pick<Course, "id" | "topics" | "outsideCourse"> & {
+	sentences: Sentence[];
+	stories: Story[];
+};
 
 /** The topic of the learner's own sentences. */
 export const OWN = "own";
@@ -30,6 +33,9 @@ export type Note = { id: string; day: string; en: string };
 export type OwnSentence = Sentence & { day: string };
 export type Talk = { id: string; day: string; topic: string | null; sentences: string[] };
 
+/** On how many days a story was read, and the last of them. */
+export type Read = { days: number; lastDay: string };
+
 /** Everything that follows from the events, as it is on one day. */
 export type Progress = {
 	today: string;
@@ -46,6 +52,8 @@ export type Progress = {
 	/** How many tracks of the outside course are done. */
 	track: number;
 	tracksToday: number;
+	reads: Map<string, Read>;
+	readsToday: number;
 	/** The latest day each thing was put off. */
 	later: Map<string, string>;
 	/** Right and wrong first tries today. */
@@ -121,7 +129,9 @@ export function progress(path: Path, all: Iterable<Event>, today: string): Progr
 	const outIds = new Set<string>();
 	const notes = new Map<string, Note>();
 	const talks: Talk[] = [];
+	const reads = new Map<string, Read>();
 	const putOff = new Map<string, string>();
+	let readsToday = 0;
 	const tracksToday: number[] = [];
 	let track = 0;
 	let seconds = 0;
@@ -130,7 +140,7 @@ export function progress(path: Path, all: Iterable<Event>, today: string): Progr
 	for (const event of events) {
 		const { day } = event;
 		const isToday = day >= today;
-		const practice = event.type === "say" || event.type === "talk" || event.type === "track";
+		const practice = ["say", "talk", "track", "read"].includes(event.type);
 		if (practice && !isToday) lastDay = lastDay ? later(lastDay, day) : day;
 		switch (event.type) {
 			case "say": {
@@ -148,6 +158,16 @@ export function progress(path: Path, all: Iterable<Event>, today: string): Progr
 				talks.unshift({ id: event.id, day, topic: event.topic, sentences: event.sentences });
 				if (isToday) seconds += TALK_MINUTES * 60;
 				break;
+			case "read": {
+				const before = reads.get(event.story);
+				if (!before || day > before.lastDay)
+					reads.set(event.story, { days: (before?.days ?? 0) + 1, lastDay: day });
+				if (isToday) {
+					readsToday++;
+					seconds += event.seconds;
+				}
+				break;
+			}
 			case "note":
 				notes.set(event.id, { id: event.id, day, en: event.en });
 				break;
@@ -201,6 +221,8 @@ export function progress(path: Path, all: Iterable<Event>, today: string): Progr
 		talks,
 		track,
 		tracksToday: reallyDone,
+		reads,
+		readsToday,
 		later: putOff,
 		triedToday,
 		newToday,

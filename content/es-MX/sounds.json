@@ -1,0 +1,842 @@
+{
+	"sentences": {
+		"¡Hola!": {
+			"man": "7612288d1c3b.mp3",
+			"woman": "23472c4387ab.mp3"
+		},
+		"¿Cómo estás?": {
+			"man": "5fe593bb1278.mp3",
+			"woman": "61edb093ab5e.mp3"
+		},
+		"Gracias.": {
+			"man": "c1f5d686fd9d.mp3",
+			"woman": "8af7af93bdfe.mp3"
+		},
+		"Bien, gracias.": {
+			"man": "0ceeaabe5795.mp3",
+			"woman": "388faa8088c8.mp3"
+		},
+		"¿Y tú?": {
+			"man": "98f90bbb1e12.mp3",
+			"woman": "37a67b1c62b6.mp3"
+		},
+		"¿Mande?": {
+			"man": "330c5dde7e49.mp3",
+			"woman": "896b05d94c1a.mp3"
+		},
+		"Perdón.": {
+			"man": "eaf7d30c2835.mp3",
+			"woman": "e241ea728073.mp3"
+		},
+		"No entiendo.": {
+			"man": "729b4822da57.mp3",
+			"woman": "dc77b79e0aad.mp3"
+		},
+		"Sí, gracias.": {
+			"man": "82ab9060629e.mp3",
+			"woman": "d611db8593c2.mp3"
+		},
+		"Sí, por favor.": {
+			"man": "328e3c64fe65.mp3",
+			"woman": "4a13590e1973.mp3"
+		},
+		"Más despacio, por favor.": {
+			"man": "d589874c74e4.mp3",
+			"woman": "fafc584dacb3.mp3"
+		},
+		"¿Qué haces?": {
+			"man": "df1575c95add.mp3",
+			"woman": "9758b0af8bec.mp3"
+		},
+		"Estoy bien.": {
+			"man": "f15c8d413e44.mp3",
+			"woman": "7d8ac3429c55.mp3"
+		},
+		"Estoy trabajando.": {
+			"man": "d03923052408.mp3",
+			"woman": "0318ada3ed1a.mp3"
+		},
+		"¿Cómo se dice?": {
+			"man": "382684514524.mp3",
+			"woman": "03f90c60757c.mp3"
+		},
+		"¿Cómo se dice en español?": {
+			"man": "9451d27f8bf0.mp3",
+			"woman": "a740fe4e9cde.mp3"
+		},
+		"Nos vemos.": {
+			"man": "e6def4954a4b.mp3",
+			"woman": "2e08feec2da6.mp3"
+		},
+		"Tengo hambre.": {
+			"man": "9b986973c240.mp3",
+			"woman": "094930436aeb.mp3"
+		},
+		"¿Estás bien?": {
+			"man": "231a054f63c0.mp3",
+			"woman": "865bfc2fa5c3.mp3"
+		},
+		"Hola, buenos días.": {
+			"man": "da8eb6f764db.mp3",
+			"woman": "d56ab747f188.mp3"
+		},
+		"¿Qué es?": {
+			"man": "855a30055288.mp3",
+			"woman": "89965c04b47b.mp3"
+		},
+		"¿Qué es esto?": {
+			"man": "e8ab29addb5f.mp3",
+			"woman": "60d32060679e.mp3"
+		},
+		"Otra vez, por favor.": {
+			"man": "dc89ce07cc0a.mp3",
+			"woman": "efd9d88f928d.mp3"
+		},
+		"Perdón, no sé.": {
+			"man": "ceaf3951e5ee.mp3",
+			"woman": "9a34ed18a7f9.mp3"
+		},
+		"Tengo sueño.": {
+			"man": "15bf68023552.mp3",
+			"woman": "5d455cb130e5.mp3"
+		},
+		"¿Quién es?": {
+			"man": "12d175e70afa.mp3",
+			"woman": "37ee84acb555.mp3"
+		},
+		"Es mi mamá.": {
+			"man": "b8c0637e126d.mp3",
+			"woman": "610d7ff6bedd.mp3"
+		},
+		"¿Cómo está?": {
+			"man": "f30ba6854165.mp3",
+			"woman": "444c688d0132.mp3"
+		},
+		"¿Cómo está tu mamá?": {
+			"man": "bd6e3a886e18.mp3",
+			"woman": "32d1d50bf718.mp3"
+		},
+		"Muy bien, gracias.": {
+			"man": "95b4db7737c3.mp3",
+			"woman": "47990913ad7c.mp3"
+		},
+		"De nada.": {
+			"man": "609bc44cbb99.mp3",
+			"woman": "4d28cd911589.mp3"
+		},
+		"¿Todo bien?": {
+			"man": "c81eec827cef.mp3",
+			"woman": "d7ff047c7fe1.mp3"
+		},
+		"Más o menos.": {
+			"man": "0b9681573c96.mp3",
+			"woman": "b2ff92d1c39c.mp3"
+		},
+		"Mi papá está trabajando.": {
+			"man": "cf59de0d7852.mp3",
+			"woman": "ad3db908b971.mp3"
+		},
+		"Ya voy.": {
+			"man": "bd20ea472d57.mp3",
+			"woman": "675124c5dbc5.mp3"
+		},
+		"Está bien.": {
+			"man": "3760aa22c8ca.mp3",
+			"woman": "897e427f592c.mp3"
+		},
+		"Estoy muy cansado.": {
+			"man": "e0cc54b26517.mp3"
+		},
+		"Estoy muy cansada.": {
+			"woman": "810a8988e1e0.mp3"
+		},
+		"¿Tienes hambre?": {
+			"man": "8f8220acf13a.mp3",
+			"woman": "ec08e3bc22a2.mp3"
+		},
+		"¿Qué tienes?": {
+			"man": "c5bfde180f28.mp3",
+			"woman": "0b01708b8a18.mp3"
+		},
+		"Tengo mucho sueño.": {
+			"man": "c4ac4a574c9d.mp3",
+			"woman": "3dc8d8c119f7.mp3"
+		},
+		"Es mi hermano.": {
+			"man": "e4882c6f3838.mp3",
+			"woman": "11ef9b01ae1e.mp3"
+		},
+		"¿Quién es ella?": {
+			"man": "11115bf2fa4f.mp3",
+			"woman": "ccf47d2a9cbd.mp3"
+		},
+		"Ella es mi hermana.": {
+			"man": "a5e7aaaef35d.mp3",
+			"woman": "b9fa0ce22486.mp3"
+		},
+		"Mucho gusto.": {
+			"man": "7496a447553a.mp3",
+			"woman": "c2a56a98d7bb.mp3"
+		},
+		"Mucho gusto, me llamo Daniel.": {
+			"man": "5bc7b2d9d014.mp3"
+		},
+		"¿Y tú, cómo te llamas?": {
+			"man": "838295138c7c.mp3",
+			"woman": "eadb0c858cc5.mp3"
+		},
+		"Tengo mucha hambre.": {
+			"man": "a818e205565c.mp3",
+			"woman": "8f13dc1c2ad0.mp3"
+		},
+		"¿Qué significa esto?": {
+			"man": "998aaff96e90.mp3",
+			"woman": "3860f3a9422e.mp3"
+		},
+		"No sé qué significa.": {
+			"man": "1fdce8e673ad.mp3",
+			"woman": "4fdc96adf4c9.mp3"
+		},
+		"¿Me oyes?": {
+			"man": "d406b9b68db8.mp3",
+			"woman": "e6859e9966d5.mp3"
+		},
+		"¿Mande? No te oigo.": {
+			"man": "453100942e02.mp3",
+			"woman": "523854c4fcb0.mp3"
+		},
+		"Más despacio, no te entiendo.": {
+			"man": "aa201ae0a12e.mp3",
+			"woman": "4c55e68b4f96.mp3"
+		},
+		"Ya entendí.": {
+			"man": "66a2c0cb7715.mp3",
+			"woman": "825bce1303e4.mp3"
+		},
+		"Buenas noches.": {
+			"man": "01af8a55a66b.mp3",
+			"woman": "8d250cea2dfa.mp3"
+		},
+		"Buenas noches, nos vemos mañana.": {
+			"man": "79b336b8cdd3.mp3",
+			"woman": "3b1bf8fed0ac.mp3"
+		},
+		"¿Dónde está?": {
+			"man": "2cfc3df07553.mp3",
+			"woman": "70435e33069c.mp3"
+		},
+		"Aquí está.": {
+			"man": "683ea1c8d9b1.mp3",
+			"woman": "52f0f548c24f.mp3"
+		},
+		"¿Qué pasó?": {
+			"man": "5c1d6efb07b0.mp3",
+			"woman": "43267fddd693.mp3"
+		},
+		"¿Quieres más?": {
+			"man": "75caf5916a32.mp3",
+			"woman": "5939e1ec14e9.mp3"
+		},
+		"Un poquito.": {
+			"man": "d39ae1ee6da3.mp3",
+			"woman": "3da31e680015.mp3"
+		},
+		"¿Me das un poquito más?": {
+			"man": "afa3257e990b.mp3",
+			"woman": "063fae26c636.mp3"
+		},
+		"¿Quieres un café?": {
+			"man": "0a92e35bb0e2.mp3",
+			"woman": "bfd83c478d40.mp3"
+		},
+		"Espérame.": {
+			"man": "729ea4e0b117.mp3",
+			"woman": "1c9dfe564bbe.mp3"
+		},
+		"Espérame tantito.": {
+			"man": "f35120ecbe06.mp3",
+			"woman": "ab35ff071920.mp3"
+		},
+		"¿Me ayudas?": {
+			"man": "abe2b7f004b0.mp3",
+			"woman": "e20ec24722cd.mp3"
+		},
+		"Claro que sí.": {
+			"man": "f1820026bdf5.mp3",
+			"woman": "3f136dcd3383.mp3"
+		},
+		"¿Te ayudo?": {
+			"man": "6ada76eb5445.mp3",
+			"woman": "fa93a280488d.mp3"
+		},
+		"No te preocupes.": {
+			"man": "e88731dc7a7e.mp3",
+			"woman": "5922196716cc.mp3"
+		},
+		"Pásale.": {
+			"man": "a727daca0b8a.mp3",
+			"woman": "78f9e083ed2c.mp3"
+		},
+		"Pásale, siéntate.": {
+			"man": "c6d39613051d.mp3",
+			"woman": "cd5fdd4fd974.mp3"
+		},
+		"¿Cómo están?": {
+			"man": "3b0fae256e67.mp3",
+			"woman": "3cb077cf5954.mp3"
+		},
+		"Estamos bien.": {
+			"man": "a3bc099ddf78.mp3",
+			"woman": "72caf34ce447.mp3"
+		},
+		"Qué bueno.": {
+			"man": "971ea4006d63.mp3",
+			"woman": "3825425d476b.mp3"
+		},
+		"Provecho.": {
+			"man": "a984c02241c5.mp3",
+			"woman": "aca6259ddbb9.mp3"
+		},
+		"¿Dónde están los niños?": {
+			"man": "0c7afe30604a.mp3",
+			"woman": "77f952c51406.mp3"
+		},
+		"Los niños están jugando.": {
+			"man": "909076e5c738.mp3",
+			"woman": "2781ca1afd11.mp3"
+		},
+		"¿Cómo se llama tu hermano?": {
+			"man": "3ea47ae8f9b9.mp3",
+			"woman": "56568da08830.mp3"
+		},
+		"¿Tienes hijos?": {
+			"man": "57fb45202512.mp3",
+			"woman": "317c9e66aba5.mp3"
+		},
+		"Tengo dos hijos.": {
+			"man": "69dd0dc85ced.mp3",
+			"woman": "4008153a7b0d.mp3"
+		},
+		"¿Cuántos años tienes?": {
+			"man": "bc4e2dfee21b.mp3",
+			"woman": "78adc702d3d1.mp3"
+		},
+		"¿Cuántos años tiene?": {
+			"man": "21c7105de87c.mp3",
+			"woman": "d5cdffe3add9.mp3"
+		},
+		"Tiene tres años.": {
+			"man": "9a366fc5c8c7.mp3",
+			"woman": "aa8b18606efe.mp3"
+		},
+		"Tengo una hermana.": {
+			"man": "10960ee1ba94.mp3",
+			"woman": "3d2e763edc96.mp3"
+		},
+		"Tengo una hija de dos años.": {
+			"man": "590ee787ff10.mp3",
+			"woman": "eece40791c7e.mp3"
+		},
+		"Tengo tres hermanos.": {
+			"man": "ea18e25b90e6.mp3",
+			"woman": "1c250638a356.mp3"
+		},
+		"Es de mi papá.": {
+			"man": "3a0864e17ea0.mp3",
+			"woman": "8fb770b73ee4.mp3"
+		},
+		"¿Quién es él?": {
+			"man": "f08b263d7fdc.mp3",
+			"woman": "e465a23a524f.mp3"
+		},
+		"Él es mi esposo.": {
+			"man": "3488cafbbfa0.mp3",
+			"woman": "5fe998d8e42f.mp3"
+		},
+		"Ella es mi esposa.": {
+			"man": "21ec5eb33626.mp3",
+			"woman": "a2a7fa9df8ec.mp3"
+		},
+		"Es la hermana de mi mamá.": {
+			"man": "7a9284fd05e7.mp3",
+			"woman": "9c7745e38f54.mp3"
+		},
+		"Es el hermano de mi papá.": {
+			"man": "63b24bbf9dab.mp3",
+			"woman": "455867163184.mp3"
+		},
+		"¿Dónde vives?": {
+			"man": "4bf34812c75e.mp3",
+			"woman": "833636c7e5ef.mp3"
+		},
+		"Vivo aquí.": {
+			"man": "113044075d44.mp3",
+			"woman": "7e970d27cc77.mp3"
+		},
+		"¿Con quién vives?": {
+			"man": "2c458ff5d29a.mp3",
+			"woman": "399faf25f95d.mp3"
+		},
+		"Con permiso.": {
+			"man": "5b52a457034a.mp3",
+			"woman": "76c66438dabe.mp3"
+		},
+		"Son mis hijos.": {
+			"man": "f1be3e19cbec.mp3",
+			"woman": "d2c2a97cc76d.mp3"
+		},
+		"Son mis papás.": {
+			"man": "e58beb5b5e4e.mp3",
+			"woman": "e99a37f414a7.mp3"
+		},
+		"¿Cómo están tus papás?": {
+			"man": "30e10b1a624a.mp3",
+			"woman": "da1ae70b886f.mp3"
+		},
+		"Mi esposo está en la cocina.": {
+			"man": "3d2255d82167.mp3",
+			"woman": "212644be6dfd.mp3"
+		},
+		"Estoy en mi casa.": {
+			"man": "50da576c30ef.mp3",
+			"woman": "86e4f9cecdce.mp3"
+		},
+		"Pásale, estás en tu casa.": {
+			"man": "892d44c2a3ef.mp3",
+			"woman": "15bb61f23121.mp3"
+		},
+		"Los niños están viendo la tele.": {
+			"man": "d7cd89be8d63.mp3",
+			"woman": "6ab738497b51.mp3"
+		},
+		"Estamos platicando en la cocina.": {
+			"man": "3e2a8c943af1.mp3",
+			"woman": "d56a3db96c2b.mp3"
+		},
+		"Espérame tantito, ahorita vengo.": {
+			"man": "d3bcd6f6ee7a.mp3",
+			"woman": "171bc1a165f2.mp3"
+		},
+		"Ahorita no, gracias.": {
+			"man": "a647adfaf3a0.mp3",
+			"woman": "ae408f54eb35.mp3"
+		},
+		"Todavía no.": {
+			"man": "1ab46ed4053a.mp3",
+			"woman": "c7f07fa178c1.mp3"
+		},
+		"¿Ya comiste?": {
+			"man": "000ea7319b0a.mp3",
+			"woman": "94cf70559346.mp3"
+		},
+		"No te preocupes, ya comí.": {
+			"man": "df18eb8877c2.mp3",
+			"woman": "a1f2c1cecee0.mp3"
+		},
+		"Voy a comer.": {
+			"man": "2cad6b570447.mp3",
+			"woman": "f9c166bc431f.mp3"
+		},
+		"Siéntate, vamos a comer.": {
+			"man": "3ac120a41933.mp3",
+			"woman": "d4e65d788942.mp3"
+		},
+		"¿Qué quieres comer?": {
+			"man": "91f3835c9f70.mp3",
+			"woman": "31477b7bcb34.mp3"
+		},
+		"¿Dónde está mi celular?": {
+			"man": "d0d32cd914f8.mp3",
+			"woman": "2998092615a5.mp3"
+		},
+		"Estoy buscando mi celular.": {
+			"man": "5996a4c9a81a.mp3",
+			"woman": "c70cdd312ae3.mp3"
+		},
+		"Mi papá está dormido otra vez.": {
+			"man": "d8e7b85fb2b6.mp3",
+			"woman": "19e9a7dc1c3e.mp3"
+		},
+		"Te quiero mucho.": {
+			"man": "629e52894019.mp3",
+			"woman": "43a4c65c14a5.mp3"
+		},
+		"Yo también quiero un café.": {
+			"man": "c99225c909a6.mp3",
+			"woman": "7faeb8d993dd.mp3"
+		},
+		"Yo también te extraño.": {
+			"man": "0cb90ad9be75.mp3",
+			"woman": "61161dec978c.mp3"
+		},
+		"¿De dónde eres?": {
+			"man": "3fec0ed5c7af.mp3",
+			"woman": "133b6a4461fb.mp3"
+		},
+		"Estoy aprendiendo español.": {
+			"man": "0b06c122a73d.mp3",
+			"woman": "1175b3fe780f.mp3"
+		},
+		"Todavía estoy aprendiendo.": {
+			"man": "9578ccb7e83e.mp3",
+			"woman": "1bed333540ae.mp3"
+		},
+		"Hola, ¿cómo estás?": {
+			"man": "155674b73cf7.mp3",
+			"woman": "ad193d781130.mp3"
+		},
+		"¿Cómo te llamas?": {
+			"man": "dc6f328bc707.mp3",
+			"woman": "f956ae687910.mp3"
+		},
+		"No soy de aquí.": {
+			"man": "a807339b3b26.mp3",
+			"woman": "f11dad22cdbb.mp3"
+		},
+		"Perdón, no entendí.": {
+			"man": "ffdbfc997d2a.mp3",
+			"woman": "4da5ede7ac86.mp3"
+		},
+		"Quiero un café con leche.": {
+			"man": "47d9cbe00c23.mp3",
+			"woman": "495b22a76269.mp3"
+		},
+		"¿Cuánto cuesta?": {
+			"man": "dc1866c46d0f.mp3",
+			"woman": "d5aa6e731b48.mp3"
+		},
+		"La cuenta, por favor.": {
+			"man": "2b3ce5b8d41b.mp3",
+			"woman": "52bb2401c81e.mp3"
+		},
+		"¿Dónde está el baño?": {
+			"man": "3081c6e415e2.mp3",
+			"woman": "45e92c1d90c8.mp3"
+		},
+		"Mi hermana vive en Puebla.": {
+			"man": "294f5f146078.mp3",
+			"woman": "62b7a461ba45.mp3"
+		},
+		"Vamos a comer tacos.": {
+			"man": "b59d7072b79d.mp3",
+			"woman": "dd284b4784d5.mp3"
+		},
+		"Me gusta el jugo de naranja.": {
+			"man": "d19d33807653.mp3",
+			"woman": "0d97642df85b.mp3"
+		},
+		"No encuentro mi celular.": {
+			"man": "e0b3dcf9e98d.mp3",
+			"woman": "c682f7c9aa62.mp3"
+		},
+		"El perro es muy grande.": {
+			"man": "993baa5995d5.mp3",
+			"woman": "7517798168f9.mp3"
+		},
+		"Hoy hace mucho calor.": {
+			"man": "505e426668fe.mp3",
+			"woman": "4673f2bcf7ea.mp3"
+		},
+		"Nos vemos mañana.": {
+			"man": "dcd77f95ef4a.mp3",
+			"woman": "8f75aa331211.mp3"
+		}
+	},
+	"stories": {
+		"story-01": {
+			"file": "2c0fc3fde1a7.mp3",
+			"starts": [
+				0.1,
+				3.26,
+				5.52,
+				7.53,
+				9.32,
+				12.33,
+				14.97,
+				17.38
+			],
+			"seconds": 20.21
+		},
+		"story-02": {
+			"file": "74c511f9b5ea.mp3",
+			"starts": [
+				0.1,
+				2.89,
+				5.23,
+				7.03,
+				10.35,
+				12.37,
+				15.11,
+				17.97
+			],
+			"seconds": 22.06
+		},
+		"story-03": {
+			"file": "bcea45cbb6dc.mp3",
+			"starts": [
+				0.1,
+				2.53,
+				4.64,
+				7.93,
+				9.96,
+				12.81,
+				14.87,
+				16.75
+			],
+			"seconds": 18.29
+		},
+		"story-04": {
+			"file": "ffa463b21785.mp3",
+			"starts": [
+				0.1,
+				2.06,
+				4.75,
+				6.82,
+				8.67,
+				10.78,
+				13.39,
+				16.97,
+				20.36,
+				23.12,
+				25.09,
+				26.64
+			],
+			"seconds": 29.78
+		},
+		"story-05": {
+			"file": "7a28914f2680.mp3",
+			"starts": [
+				0.1,
+				3.73,
+				5.98,
+				7.63,
+				9.87,
+				11.72,
+				15.55,
+				19.01,
+				20.92,
+				22.69
+			],
+			"seconds": 24.8
+		},
+		"story-06": {
+			"file": "e64250754281.mp3",
+			"starts": [
+				0.1,
+				2.26,
+				4.4,
+				7.1,
+				9.88,
+				12.21,
+				15.3,
+				18.02,
+				21.11,
+				23.8,
+				27.41,
+				30.86,
+				32.62
+			],
+			"seconds": 34.76
+		},
+		"story-07": {
+			"file": "11bbf188873c.mp3",
+			"starts": [
+				0.1,
+				3.39,
+				6.11,
+				7.94,
+				10.08,
+				12.52,
+				17.04,
+				18.81,
+				20.95,
+				24.31,
+				27.35
+			],
+			"seconds": 30.48
+		},
+		"story-08": {
+			"file": "addaad6f0103.mp3",
+			"starts": [
+				0.1,
+				2.3,
+				5.49,
+				7.67,
+				11.17,
+				12.84,
+				15.25,
+				18.15,
+				21.72,
+				23.78,
+				27.1,
+				28.78
+			],
+			"seconds": 31.18
+		},
+		"story-09": {
+			"file": "c7934968e16f.mp3",
+			"starts": [
+				0.1,
+				3.06,
+				5.83,
+				9.19,
+				11.7,
+				14.94,
+				17.4,
+				20.08,
+				22.46,
+				24.69,
+				28.08,
+				31.8
+			],
+			"seconds": 35.46
+		},
+		"story-10": {
+			"file": "897c40d08f3c.mp3",
+			"starts": [
+				0.1,
+				2.08,
+				5.38,
+				8.72,
+				10.98,
+				13.99,
+				17.86,
+				21.53,
+				24.28,
+				26.71,
+				29.23
+			],
+			"seconds": 31.42
+		},
+		"story-11": {
+			"file": "c8da967f428d.mp3",
+			"starts": [
+				0.1,
+				2.17,
+				4.51,
+				6.85,
+				10.18,
+				13.11,
+				15.82,
+				17.84,
+				20.19,
+				22.99
+			],
+			"seconds": 25.05
+		},
+		"story-12": {
+			"file": "3b30df136d7c.mp3",
+			"starts": [
+				0.1,
+				2.2,
+				4.56,
+				6.57,
+				9.76,
+				12.56,
+				14.95,
+				17.78,
+				20.56,
+				22.17,
+				24.44
+			],
+			"seconds": 27.5
+		},
+		"story-13": {
+			"file": "d397fd78815d.mp3",
+			"starts": [
+				0.1,
+				3.29,
+				6.6,
+				9.71,
+				13.57,
+				15.91,
+				18.81,
+				21.35,
+				23.9,
+				26.79,
+				29.48,
+				32.55,
+				35.94
+			],
+			"seconds": 38.96
+		},
+		"story-14": {
+			"file": "82d9b5c5bd91.mp3",
+			"starts": [
+				0.1,
+				2.19,
+				4.79,
+				7.61,
+				11.2,
+				13.22,
+				16.59,
+				18.65,
+				22.22,
+				25.23,
+				29.09,
+				31.38,
+				34.84
+			],
+			"seconds": 37.98
+		},
+		"story-15": {
+			"file": "ce1899e9a8d8.mp3",
+			"starts": [
+				0.1,
+				3.12,
+				5.39,
+				8.04,
+				10.27,
+				12.63,
+				14.47,
+				16.71,
+				18.53,
+				22.29,
+				24.34,
+				26.61,
+				29.57,
+				31.61
+			],
+			"seconds": 35.03
+		},
+		"story-16": {
+			"file": "1454ee59586d.mp3",
+			"starts": [
+				0.1,
+				2.89,
+				6.29,
+				8.61,
+				10.45,
+				13.99,
+				15.92,
+				18.02,
+				21.48,
+				24.77,
+				28.45,
+				30.54,
+				32.88
+			],
+			"seconds": 36.26
+		},
+		"story-17": {
+			"file": "c2b1c62298fa.mp3",
+			"starts": [
+				0.1,
+				3.68,
+				7.21,
+				11.11,
+				14.13,
+				17.47,
+				20.06,
+				23.04,
+				26.57,
+				29.24,
+				31.33,
+				34.16,
+				37.11,
+				39.5
+			],
+			"seconds": 41.87
+		}
+	}
+}

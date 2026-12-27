@@ -10,11 +10,13 @@ type Happened =
 	| { type: "track"; number: number; done: boolean }
 	/** `sentences` holds the question too. Topic is null when the app prepared nothing. */
 	| { type: "talk"; topic: string | null; sentences: string[] }
+	/** A story, read or listened to until the end. */
+	| { type: "read"; story: string; seconds: number }
 	/** What the learner wanted to say in a talk, but couldn't. */
 	| { type: "note"; en: string }
 	/** The learner's own sentence. The newest with the same `sentence` counts. */
 	| { type: "own"; sentence: string; en: string; text: string }
-	/** Not today: a track, a talk, or a note whose words nobody has given yet (its id). */
+	/** Not today: a track, a story, a talk, or a note whose words nobody has given yet (its id). */
 	| { type: "later"; what: string }
 	/** "Sounds wrong": out of practice, or back in. */
 	| { type: "out"; sentence: string; out: boolean };

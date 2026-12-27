@@ -38,3 +38,25 @@ export type Sentence = {
 };
 
 export type TestSentence = { text: string; en: string };
+
+export type Voice = "man" | "woman";
+
+/** A short story in words the learner knows, to read and hear at the same time. */
+export type Story = {
+	id: string;
+	title: string;
+	titleEn: string;
+	/** Opens when this sentence and all before it have been started. */
+	after: string;
+	/** The few words that no sentence has taught. */
+	words: { text: string; en: string }[];
+	/** `who` is the speaker's name, or null for the storyteller. */
+	lines: { who: string | null; voice: Voice; text: string; en: string }[];
+};
+
+/** sounds.json, made by scripts/make-sounds.py: which file in sounds/ is for what. */
+export type Sounds = {
+	sentences: Record<string, Partial<Record<Voice, string>>>;
+	/** One file for a whole story, with the second at which each line begins. */
+	stories: Record<string, { file: string; starts: number[]; seconds: number }>;
+};

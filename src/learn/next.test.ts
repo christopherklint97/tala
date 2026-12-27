@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
 import type { Event } from "../../shared/event.ts";
-import { ids, makeLog, makePath } from "./fixtures.ts";
+import { ids, makeLog, makePath, makeStory } from "./fixtures.ts";
 import { goalReached, nextStep } from "./next.ts";
 import { progress } from "./progress.ts";
 
@@ -179,4 +179,49 @@ test("a course without sentences has nothing to do", () => {
 	expect(step([], "2027-01-04", { ...makePath(0), outsideCourse: null })).toEqual({
 		do: "nothing",
 	});
+});
+
+test("a story opens when its sentences are started, comes before the track, and later comes back", () => {
+	const stories = [makeStory("s003"), makeStory("s009")];
+	const with2 = { ...makePath(), stories };
+	const log = makeLog().on("2027-01-04").got("s001", "s002");
+	expect(step(log.events, "2027-01-04", with2)).toEqual({ do: "track", number: 1 });
+	log.got("s003");
+	const read = { do: "read", story: stories[0], again: false };
+	expect(step(log.events, "2027-01-04", with2)).toMatchObject(read);
+	const later = makeLog();
+	later.events.push(...log.events);
+	expect(step(later.later("story").events, "2027-01-04", with2)).toMatchObject({ do: "track" });
+
+	log.read("story-s003");
+	expect(step(log.events, "2027-01-04", with2)).toEqual({ do: "track", number: 1 });
+	log.on("2027-01-06").got(...ids(1, 3));
+	expect(step(log.events, "2027-01-06", with2)).toEqual({ do: "track", number: 1 });
+	expect(step(log.events, "2027-01-07", with2)).toMatchObject({ ...read, again: true });
+	// A new one goes before an old one.
+	log.got(...ids(4, 9));
+	expect(step(log.events, "2027-01-07", with2)).toMatchObject({ story: stories[1], again: false });
+});
+
+test("a story that was heard on three days is done", () => {
+	const with1 = { ...makePath(1, 0), stories: [makeStory("s001")] };
+	const log = makeLog().on("2027-01-04").got("s001").read("story-s001");
+	log.on("2027-01-07").read("story-s001").on("2027-01-17").read("story-s001");
+	expect(step(log.events, "2027-06-01", with1).do).not.toBe("read");
+});
+
+test("a sentence taken out doesn't keep a story closed", () => {
+	const with1 = { ...makePath(), stories: [makeStory("s002")] };
+	const log = makeLog().on("2027-01-04").got("s001");
+	log.add({ type: "out", sentence: "s002", out: true });
+	expect(step(log.events, "2027-01-04", with1).do).toBe("read");
+});
+
+test("many saved lines come a few a day", () => {
+	const log = makeLog().on("2027-01-04").got("s001");
+	for (const sentence of ids(101, 112))
+		log.add({ type: "own", sentence, en: "Hm.", text: sentence });
+	log.on("2027-01-05").got(...ids(101, 106));
+	expect(step(log.events, "2027-01-05")).not.toMatchObject({ why: "own" });
+	expect(step(log.events, "2027-01-06")).toMatchObject({ why: "own", fresh: ids(107, 109) });
 });

@@ -9,6 +9,9 @@ A speaking course for an adult who starts from zero and wants to talk with famil
 | `course.json`                   | Name, topics, voices, the speech model and a link to an outside course                                                                       |
 | `sentences.json`                | The course. The order of the list is the order of teaching. `forms` is there when the words depend on who speaks: the app shows all of them. |
 | `tests.json`                    | 40 new combinations of taught words, for testing only                                                                                        |
+| `stories.json`                  | Short stories in taught words, with the few new words explained                                                                              |
+| `voices.json`                   | The two voices, and which sentences only one of them can say                                                                                 |
+| `sounds.json`, `sounds/`        | The sound of every sentence and story, made by `../../scripts/make-sounds.py`                                                                |
 | `speech-test.json`              | 20 sentences for the speech test page                                                                                                        |
 | `../../evidence/es-MX.json`     | What was searched and found for each sentence, what was dropped and why                                                                      |
 | `rules.json`                    | What the check script must know about this language                                                                                          |
@@ -72,10 +75,26 @@ Read the whole list aloud and mark what sounds like a textbook or a translation.
 ## What this can't tell you
 
 - Whether a sentence is warm, cold, funny or odd in a certain moment.
-- How it should sound.
+- How it should sound. The two voices are made by a computer. We checked that a speech model understands them, not that they sound like Mexico to somebody from there.
 - Whether the notes on manners are right. They were written from general knowledge, and only the word choices were counted.
 - How people speak outside Mexico City and outside films. About half of the films are from before 2000.
 
+## Stories
+
+`stories.json` holds 17 short stories, 193 lines in all, to read and hear at the same time. **They were drafted by a computer and checked against the same sources as the sentences. No native speaker has approved them.**
+
+**How they were written.** Each story names the sentence it comes after. It uses only words taught up to there, five first names and at most three new words, which are translated. Each new word appears at least twice. Something small goes wrong or turns out differently at the end, so there is a reason to read on. A line is one or two short sentences that can be saved and practised alone. No line shows a test sentence. The one near match is _Estás en tu casa_, which sentence `s101` already teaches.
+
+**How they were checked.** Every line was judged by the rule above.
+
+|           | Strong | Fair | Weak |
+| --------- | ------ | ---- | ---- |
+| 193 lines | 23     | 170  | 0    |
+
+Most lines are only fair because most have two parts, and the exact two parts are seldom found together. Weak lines were rewritten. The counts, and the choices between two ways to say something, are under `stories` in `evidence/es-MX.json`.
+
+**What this can't tell you.** The check looks at one line at a time. It can't show that an answer fits the line before it, that a joke is funny in Mexico, or that people would talk this simply. The stories use very few words on purpose, so real family talk is faster and richer than this.
+
 ## Licence
 
-Sentences, tests, notes and evidence: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The sources keep their own licences, and no text from them is included beyond the short phrases searched for.
+Sentences, stories, tests, notes, evidence and sound files: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The sources keep their own licences, and no text from them is included beyond the short phrases searched for.

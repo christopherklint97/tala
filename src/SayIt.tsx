@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
-import type { Course, TestSentence } from "../shared/course.ts";
+import type { TestSentence } from "../shared/course.ts";
 import { MAX_SECONDS } from "../shared/wav.ts";
 import { hear, type Trouble } from "./api.ts";
+import type { OpenCourse } from "./course.ts";
 import { Mic, useMic } from "./Mic.tsx";
 import { playFile, sayAloud, stopPlaying } from "./playback.ts";
 import { type Answer, seconds } from "./score.ts";
@@ -20,7 +21,7 @@ type Phase =
 	| { at: "heard"; samples: Int16Array; text: string; ms: number; serverMs: number };
 
 type Props = {
-	course: Course;
+	course: OpenCourse;
 	sentence: TestSentence;
 	onAnswer(answer: Answer, samples: Int16Array): void;
 	onSkip(): void;
