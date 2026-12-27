@@ -3,6 +3,7 @@
 	"maxWords": 7,
 	"letters": "a-záéíóúüñ",
 	"punctuation": " .,;:!?¡¿",
+	"opening": "¡¿",
 	"names": ["daniel", "ana", "sofía", "carlos", "lupita"],
 	"families": [
 		["estoy", "estás", "está", "están", "estamos"],

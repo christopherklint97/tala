@@ -1,5 +1,5 @@
 import { afterEach, expect, setSystemTime, test } from "bun:test";
-import { addDays, dayName, dayOf, daysBetween } from "./day.ts";
+import { addDays, dayName, dayOf, daysBetween, isDay } from "./day.ts";
 
 const zone = process.env.TZ;
 afterEach(() => {
@@ -44,4 +44,10 @@ test("days have names people use", () => {
 	expect(dayName("2027-01-11", today)).toBe("Monday 11 January");
 	expect(dayName("2027-01-01", today)).toBe("1 January");
 	expect(dayName("2026-12-01", today)).toBe("1 December 2026");
+});
+
+test("only real dates are days", () => {
+	expect(["2027-01-31", "2028-02-29"].every(isDay)).toBe(true);
+	for (const wrong of ["9999-99-99", "2027-02-29", "2027-02-30", "0000-00-00", ""])
+		expect(isDay(wrong)).toBe(false);
 });

@@ -7,6 +7,12 @@ export const dayOf = (time: Date) =>
 /** The day as a moment, always midnight UTC, so that summer time never makes a day shorter. */
 export const momentOf = (day: string) => new Date(`${day}T00:00:00Z`);
 
+/** False for text that looks like a date but isn't one, such as 2027-02-30. */
+export function isDay(day: string): boolean {
+	const time = momentOf(day).getTime();
+	return !Number.isNaN(time) && new Date(time).toISOString().slice(0, 10) === day;
+}
+
 export const addDays = (day: string, days: number) =>
 	new Date(momentOf(day).getTime() + days * 86_400_000).toISOString().slice(0, 10);
 

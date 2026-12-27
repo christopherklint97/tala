@@ -1,5 +1,17 @@
 import type { Sentence } from "../../shared/course.ts";
+import { dayOf } from "./day.ts";
 import type { Say } from "./next.ts";
+
+/** When the last card was answered, and the day it counted for. */
+export type Sitting = { day: string; at: number };
+/** After this long away it is another sitting, in milliseconds. */
+const AWAY = 60 * 60_000;
+
+/** A block over midnight belongs to the day it began, but not one that was left open overnight. */
+export const nextAnswer = ({ day, at }: Sitting, now = new Date()): Sitting => ({
+	day: now.getTime() - at > AWAY ? dayOf(now) : day,
+	at: now.getTime(),
+});
 
 /** One card: a new sentence to hear, or a sentence to say. */
 export type Card = { sentence: Sentence; hear: boolean };

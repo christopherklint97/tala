@@ -24,6 +24,8 @@ type Rules = {
 	maxWords: number;
 	letters: string;
 	punctuation: string;
+	/** Marks that may stand before the capital. */
+	opening: string;
 	names: string[];
 	families: string[][];
 	notReused: Record<string, string>;
@@ -64,6 +66,7 @@ const banned = rules.banned.map(({ find, why }) => ({
 	why,
 	regex: new RegExp(find.replaceAll("\\b", edge), "iu"),
 }));
+const start = new RegExp(`^[${rules.opening}]*\\p{Lu}`, "u");
 const letters = new RegExp(`^[${rules.letters}${rules.punctuation}]+$`, "iu");
 
 if (course.id !== folder) fail("course", `is called ${course.id} but sits in ${folder}`);
@@ -82,8 +85,7 @@ for (const s of [...sentences, ...tests]) {
 		fail(s.id, "forms must hold the sentence itself and at least one more");
 	for (const text of [s.text, ...s.accept, ...(s.forms ?? [])]) {
 		if (!letters.test(text)) fail(s.id, `odd character in "${text}"`);
-		if (!/^[¿¡]*\p{Lu}/u.test(text) || !/[.?!]$/.test(text))
-			fail(s.id, `no capital or end mark: "${text}"`);
+		if (!start.test(text) || !/[.?!]$/.test(text)) fail(s.id, `no capital or end mark: "${text}"`);
 		for (const { regex, why } of banned) if (regex.test(text)) fail(s.id, `"${text}": ${why}`);
 	}
 }

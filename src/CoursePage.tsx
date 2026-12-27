@@ -188,9 +188,11 @@ export function CoursePage({ course, p, saved, voice, add, onGo, onClose }: Prop
 							: "Saved on this phone and on your home server."}
 					</p>
 				)}
-				<TextButton className="mt-2" onClick={() => onGo("speech-test")}>
-					Test how well it hears you
-				</TextButton>
+				{course.speechModel && (
+					<TextButton className="mt-2" onClick={() => onGo("speech-test")}>
+						Test how well it hears you
+					</TextButton>
+				)}
 			</Section>
 		</Screen>
 	);

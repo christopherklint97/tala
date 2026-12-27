@@ -21,7 +21,7 @@ docker exec "$container" bun -e '
 	const sync = await fetch(`${at}/api/sync`, {
 		method: "POST",
 		headers: { ...headers, "content-type": "application/json" },
-		body: JSON.stringify({ after: 0, events: [event] }),
+		body: JSON.stringify({ last: null, events: [event] }),
 	});
 	console.log("sync", sync.status, await sync.json());
 	if (!sync.ok) process.exit(1);

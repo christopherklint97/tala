@@ -1,7 +1,7 @@
 import { FSRS6_DEFAULT_WEIGHTS, FSRS6Model } from "ts-fsrs/models/fsrs-6";
 import type { Course, Sentence } from "../../shared/course.ts";
 import type { Event } from "../../shared/event.ts";
-import { addDays, daysBetween } from "./day.ts";
+import { addDays, daysBetween, isDay } from "./day.ts";
 
 /** A course with its sentences, in the order they are taught. */
 export type Path = Pick<Course, "id" | "topics" | "outsideCourse"> & { sentences: Sentence[] };
@@ -106,8 +106,14 @@ function follow(tries: { day: string; got: boolean }[]): Known | undefined {
 }
 
 export function progress(path: Path, all: Iterable<Event>, today: string): Progress {
-	const events = [...all]
-		.filter((event) => event.course === path.id)
+	const mine = [...all].filter((event) => event.course === path.id);
+	// Tomorrow is possible after a flight west. Later than that, the clock was wrong, and the event
+	// waits for its day: otherwise a sentence would be gone until then.
+	const latest = addDays(today, 1);
+	const days = new Set(mine.map(({ day }) => day));
+	for (const day of days) if (day > latest || !isDay(day)) days.delete(day);
+	const events = mine
+		.filter(({ day }) => days.has(day))
 		.sort((a, b) => a.at - b.at || (a.id < b.id ? -1 : 1));
 
 	const tries = new Map<string, { day: string; got: boolean }[]>();

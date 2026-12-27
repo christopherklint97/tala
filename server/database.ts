@@ -1,7 +1,7 @@
 import { Database } from "bun:sqlite";
 import { chmodSync, mkdirSync, readdirSync, rmSync } from "node:fs";
 import { dirname } from "node:path";
-import { type Event, MAX_EVENTS, type SyncAnswer } from "../shared/event.ts";
+import { type Event, MAX_EVENTS, type Place, type SyncAnswer } from "../shared/event.ts";
 
 /** Each runs once, in order. Add to the end; never change one that has been released. */
 const MIGRATIONS = [
@@ -17,8 +17,8 @@ const MIGRATIONS = [
 ];
 
 export type EventStore = {
-	/** Adds what is new and returns what came after `after`. Sending the same twice changes nothing. */
-	sync(after: number, events: Event[]): SyncAnswer;
+	/** Adds what is new and returns what came after `last`. Sending the same twice changes nothing. */
+	sync(last: Place | null, events: Event[]): SyncAnswer;
 	close(): void;
 };
 
@@ -38,24 +38,27 @@ export function openDatabase(path: string): EventStore {
 	const insert = db.query(
 		"insert into events (id, course, at, day, type, event) values ($id, $course, $at, $day, $type, $event) on conflict (id) do nothing",
 	);
-	const since = db.query<{ seq: number; event: string }, [number, number]>(
-		"select seq, event from events where seq > ? order by seq limit ?",
+	const since = db.query<Place & { event: string }, [number, number]>(
+		"select seq, id, event from events where seq > ? order by seq limit ?",
 	);
-	const count = db.query<{ total: number }, []>("select count(*) as total from events");
+	const idAt = db.query<{ id: string }, [number]>("select id from events where seq = ?");
 
 	return {
-		sync: db.transaction((after: number, events: Event[]) => {
+		sync: db.transaction((last: Place | null, events: Event[]): SyncAnswer => {
+			// Looked at before anything is added: new events may take the numbers that were lost.
+			if (last && idAt.get(last.seq)?.id !== last.id)
+				return { events: [], last: null, more: false, lost: true };
 			for (const event of events) {
 				const { id, course, at, day, type } = event;
 				insert.run({ id, course, at, day, type, event: JSON.stringify(event) });
 			}
-			const rows = since.all(after, MAX_EVENTS + 1);
+			const rows = since.all(last?.seq ?? 0, MAX_EVENTS + 1);
 			const page = rows.slice(0, MAX_EVENTS);
+			const end = page.at(-1);
 			return {
 				events: page.map((row) => JSON.parse(row.event)),
-				last: page.at(-1)?.seq ?? after,
+				last: end ? { seq: end.seq, id: end.id } : last,
 				more: rows.length > page.length,
-				total: count.get()?.total ?? 0,
 			};
 		}).immediate,
 		close: () => db.close(),

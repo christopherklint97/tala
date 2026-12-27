@@ -34,12 +34,15 @@ export const MAX_TEXT = 300;
 /** How many events one request may carry, either way. */
 export const MAX_EVENTS = 500;
 
-export type SyncRequest = { after: number; events: Event[] };
+/** An event's number in the server's list, with its id to show that it is still the same list. */
+export type Place = { seq: number; id: string };
+/** `last` is where the phone's last sync ended, or null for the first time. */
+export type SyncRequest = { last: Place | null; events: Event[] };
 export type SyncAnswer = {
 	events: Event[];
 	/** Where to go on from next time. */
-	last: number;
+	last: Place | null;
 	more: boolean;
-	/** How many the server has in all, so a phone can tell when the server lost some. */
-	total: number;
+	/** The server was put back from an older copy, took nothing in, and needs everything again. */
+	lost?: true;
 };

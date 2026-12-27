@@ -1,4 +1,5 @@
 import { expect, test } from "bun:test";
+import type { Event } from "../../shared/event.ts";
 import { ids, makeLog, makePath } from "./fixtures.ts";
 import { progress } from "./progress.ts";
 
@@ -93,4 +94,26 @@ test("an event from a newer version of the app is left alone", () => {
 	const log = makeLog().on("2027-01-04").got("s001");
 	const strange = { ...log.events[0], id: "x", type: "dance" } as never;
 	expect(progress(path, [...log.events, strange], "2027-01-04").known.size).toBe(1);
+});
+
+test("a phone whose clock was ahead doesn't freeze a sentence", () => {
+	const log = makeLog().on("2027-01-04").got("s001").on("2028-06-01").got("s001", "s002");
+	const p = progress(path, log.events, "2027-01-06");
+	expect(p.known.get("s001")).toMatchObject({ lastDay: "2027-01-04", due: "2027-01-06" });
+	expect(p.known.has("s002")).toBe(false);
+	expect(p.minutesToday).toBe(0);
+	// Tomorrow is only a time zone away.
+	const west = progress(path, log.events, "2028-05-31");
+	expect(west.known.get("s002")).toMatchObject({ lastDay: "2028-06-01" });
+});
+
+test("a day that doesn't exist is passed over", () => {
+	const log = makeLog().on("2027-01-04").got("s001", "s002");
+	const wrong = ["9999-99-99", "2026-02-30", "0000-00-00"].map((day, i) => ({
+		...(log.events[0] as Event),
+		id: `x${i}`,
+		day,
+	}));
+	const right = progress(path, log.events, "2027-01-06");
+	expect(progress(path, [...wrong, ...log.events], "2027-01-06")).toEqual(right);
 });

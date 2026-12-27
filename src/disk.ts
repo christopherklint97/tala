@@ -1,14 +1,14 @@
 import { type IDBPDatabase, openDB } from "idb";
-import type { Event } from "../shared/event.ts";
+import type { Event, Place } from "../shared/event.ts";
 
 export type Saved = {
 	events: Event[];
 	/** The ids the server hasn't confirmed yet. */
 	unsent: string[];
 	/** Where the last sync ended. */
-	last: number;
+	last: Place | null;
 };
-export type Change = { events?: Event[]; unsent?: string[]; sent?: string[]; last?: number };
+export type Change = { events?: Event[]; unsent?: string[]; sent?: string[]; last?: Place | null };
 export type Disk = {
 	load(): Promise<Saved>;
 	/** All of it or nothing. */
@@ -29,31 +29,41 @@ export function openDisk(): Disk {
 			terminated() {
 				opening = undefined;
 			},
-		}).catch((error) => {
-			opening = undefined;
-			throw error;
 		});
 		return opening;
 	};
+	/** After any failure the connection is let go, since Safari may keep a dead one. */
+	async function use<T>(work: (db: IDBPDatabase) => Promise<T>): Promise<T> {
+		const mine = open();
+		try {
+			return await work(await mine);
+		} catch (error) {
+			if (opening === mine) opening = undefined;
+			void mine.then((db) => db.close()).catch(() => {});
+			throw error;
+		}
+	}
 	return {
-		async load() {
-			const tx = (await open()).transaction(["events", "unsent", "sync"]);
-			const [events, unsent, last] = await Promise.all([
-				tx.objectStore("events").getAll(),
-				tx.objectStore("unsent").getAllKeys(),
-				tx.objectStore("sync").get("last"),
-			]);
-			return { events, unsent: unsent.map(String), last: last ?? 0 };
-		},
-		async write({ events = [], unsent = [], sent = [], last }) {
-			const tx = (await open()).transaction(["events", "unsent", "sync"], "readwrite");
-			await Promise.all([
-				...events.map((event) => tx.objectStore("events").put(event)),
-				...unsent.map((id) => tx.objectStore("unsent").put(true, id)),
-				...sent.map((id) => tx.objectStore("unsent").delete(id)),
-				...(last === undefined ? [] : [tx.objectStore("sync").put(last, "last")]),
-				tx.done,
-			]);
-		},
+		load: () =>
+			use(async (db) => {
+				const tx = db.transaction(["events", "unsent", "sync"]);
+				const [events, unsent, last] = await Promise.all([
+					tx.objectStore("events").getAll(),
+					tx.objectStore("unsent").getAllKeys(),
+					tx.objectStore("sync").get("last"),
+				]);
+				return { events, unsent: unsent.map(String), last: last ?? null };
+			}),
+		write: ({ events = [], unsent = [], sent = [], last }) =>
+			use(async (db) => {
+				const tx = db.transaction(["events", "unsent", "sync"], "readwrite");
+				await Promise.all([
+					...events.map((event) => tx.objectStore("events").put(event)),
+					...unsent.map((id) => tx.objectStore("unsent").put(true, id)),
+					...sent.map((id) => tx.objectStore("unsent").delete(id)),
+					...(last === undefined ? [] : [tx.objectStore("sync").put(last, "last")]),
+					tx.done,
+				]);
+			}),
 	};
 }

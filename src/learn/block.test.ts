@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { afterCard, type Card, cardsOf, withoutSentence } from "./block.ts";
+import { afterCard, type Card, cardsOf, nextAnswer, withoutSentence } from "./block.ts";
 import { makePath } from "./fixtures.ts";
 
 const { sentences } = makePath();
@@ -65,4 +65,15 @@ test("Not yet comes again a little later, but not for ever", () => {
 test("a sentence that sounds wrong leaves the block", () => {
 	const cards = cardsOf({ review: [], fresh: sentences.slice(0, 2) });
 	expect(show(withoutSentence(cards, "s001"))).toEqual(["hear 2", "2", "2"]);
+});
+
+test("a block over midnight stays on its day, one left open overnight goes on today", () => {
+	const at = (day: number, hour: number, minute = 0) => new Date(2027, 0, day, hour, minute);
+	const start = { day: "2027-01-04", at: at(4, 23, 50).getTime() };
+	const midnight = nextAnswer(start, at(5, 0, 10));
+	expect(midnight.day).toBe("2027-01-04");
+	expect(nextAnswer(midnight, at(5, 1, 10)).day).toBe("2027-01-04");
+	const morning = nextAnswer(midnight, at(5, 7));
+	expect(morning.day).toBe("2027-01-05");
+	expect(nextAnswer(morning, at(5, 7, 1)).day).toBe("2027-01-05");
 });

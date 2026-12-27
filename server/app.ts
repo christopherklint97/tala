@@ -62,7 +62,7 @@ export function createApp({ courses, speech, recordings, events, files }: Parts)
 			if (request.headers.get("content-type") !== "application/json")
 				return refuse(415, "not-json");
 			const wanted = readSync(await request.json().catch(() => null));
-			return wanted ? reply(events.sync(wanted.after, wanted.events)) : refuse(400, "not-events");
+			return wanted ? reply(events.sync(wanted.last, wanted.events)) : refuse(400, "not-events");
 		}
 
 		const course = courses.get(searchParams.get("course") ?? "");

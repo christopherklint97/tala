@@ -3,7 +3,14 @@ import type { Sentence } from "../shared/course.ts";
 import type { NewEvent } from "../shared/event.ts";
 import { hear } from "./api.ts";
 import type { OpenCourse } from "./course.ts";
-import { afterCard, type Card as BlockCard, cardsOf, withoutSentence } from "./learn/block.ts";
+import {
+	afterCard,
+	type Card as BlockCard,
+	cardsOf,
+	nextAnswer,
+	type Sitting,
+	withoutSentence,
+} from "./learn/block.ts";
 import type { Step } from "./learn/next.ts";
 import type { Progress } from "./learn/progress.ts";
 import { Mic, useMic } from "./Mic.tsx";
@@ -29,10 +36,9 @@ type Props = {
 };
 
 export function Practice({ course, p, step, voice, way, onWay, add, onClose }: Props) {
-	// Both stay as they were at the start: what is said on the way changes the next step, and a
-	// block over midnight belongs to the day it began.
+	// They stay as they were at the start: what is said on the way changes the next step.
 	const [cards, setCards] = useState(() => (step.do === "say" ? cardsOf(step) : []));
-	const [day] = useState(p.today);
+	const sitting = useRef<Sitting>({ day: p.today, at: Date.now() });
 	const [turn, setTurn] = useState(0);
 	const [takenOut, setTakenOut] = useState<{ sentence: Sentence; cards: BlockCard[] } | null>(null);
 	const wrong = useRef(new Map<string, number>());
@@ -44,6 +50,10 @@ export function Practice({ course, p, step, voice, way, onWay, add, onClose }: P
 		if (over) onClose();
 	}, [over, onClose]);
 
+	function save(event: NewEvent) {
+		sitting.current = nextAnswer(sitting.current);
+		add(event, sitting.current.day);
+	}
 	/** Straight from the tap, so the voice may start for a new sentence. */
 	function show(next: BlockCard[]) {
 		setCards(next);
@@ -60,16 +70,13 @@ export function Practice({ course, p, step, voice, way, onWay, add, onClose }: P
 		if (!card) return;
 		const { id } = card.sentence;
 		setTakenOut(null);
-		add(
-			{
-				type: "say",
-				sentence: id,
-				got,
-				aloud: way !== "silent",
-				seconds: Math.round(seconds + (heardFor.current.get(id) ?? 0)),
-			},
-			day,
-		);
+		save({
+			type: "say",
+			sentence: id,
+			got,
+			aloud: way !== "silent",
+			seconds: Math.round(seconds + (heardFor.current.get(id) ?? 0)),
+		});
 		heardFor.current.delete(id);
 		const tries = (wrong.current.get(id) ?? 0) + (got ? 0 : 1);
 		wrong.current.set(id, tries);
@@ -77,13 +84,13 @@ export function Practice({ course, p, step, voice, way, onWay, add, onClose }: P
 	}
 	function soundsWrong() {
 		if (!card) return;
-		add({ type: "out", sentence: card.sentence.id, out: true }, day);
+		save({ type: "out", sentence: card.sentence.id, out: true });
 		setTakenOut({ sentence: card.sentence, cards });
 		show(withoutSentence(cards, card.sentence.id));
 	}
 	function undo() {
 		if (!takenOut) return;
-		add({ type: "out", sentence: takenOut.sentence.id, out: false }, day);
+		save({ type: "out", sentence: takenOut.sentence.id, out: false });
 		setTakenOut(null);
 		show(takenOut.cards);
 	}
