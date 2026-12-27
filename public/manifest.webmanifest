@@ -1,0 +1,11 @@
+{
+	"name": "Tala",
+	"short_name": "Tala",
+	"start_url": "/",
+	"display": "standalone",
+	"background_color": "#faf6ee",
+	"theme_color": "#faf6ee",
+	"icons": [
+		{ "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+	]
+}
